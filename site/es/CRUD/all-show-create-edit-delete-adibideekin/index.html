@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="http://fptxurdinaga.eus/wp-content/uploads/2022/10/favicon-96x96-1.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
       
@@ -33,7 +33,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -3160,28 +3160,28 @@
 <h2 id="1-lista-de-estudiantes">1. Lista de estudiantes</h2>
 <h3 id="ruta">Ruta</h3>
 <div class="highlight"><pre><span></span><code><span class="x">// Lista de estudiantes</span>
-<span class="x">Route::get('/students', [StudentController::class, 'index'])-&gt;name('students.index');</span>
+<span class="x">Route::get(&#39;/students&#39;, [StudentController::class, &#39;index&#39;])-&gt;name(&#39;students.index&#39;);</span>
 </code></pre></div>
 <h3 id="controlador">Controlador</h3>
 <div class="highlight"><pre><span></span><code><span class="x">public function index(): View</span>
 <span class="x">{</span>
 <span class="x">    $students = Student::all();</span>
 
-<span class="x">    return view('students.index', compact('students'));</span>
+<span class="x">    return view(&#39;students.index&#39;, compact(&#39;students&#39;));</span>
 <span class="x">}</span>
 </code></pre></div>
 <h3 id="resourcesviewsstudentsindexbladephp">resources/views/students/index.blade.php</h3>
-<div class="highlight"><pre><span></span><code>@extends('layouts.app')
+<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
-@section('title', 'Estudiantes')
+@section(&#39;title&#39;, &#39;Estudiantes&#39;)
 
-@section('content')
+@section(&#39;content&#39;)
     &lt;h1&gt;Estudiantes&lt;/h1&gt;
-    &lt;a href="{{ route('students.create') }}"&gt;Nuevo estudiante&lt;/a&gt;
+    &lt;a href=&quot;{{ route(&#39;students.create&#39;) }}&quot;&gt;Nuevo estudiante&lt;/a&gt;
     &lt;ul&gt;
         @forelse ($students as $student)
             &lt;li&gt;
-                &lt;a href="{{ route('students.show', $student) }}"&gt;{{ $student-&gt;name }}&lt;/a&gt;
+                &lt;a href=&quot;{{ route(&#39;students.show&#39;, $student) }}&quot;&gt;{{ $student-&gt;name }}&lt;/a&gt;
                 · {{ $student-&gt;city }}
             &lt;/li&gt;
         @empty
@@ -3193,91 +3193,91 @@
 <h2 id="2-ficha-de-un-estudiante">2. Ficha de un estudiante</h2>
 <h3 id="ruta_1">Ruta</h3>
 <div class="highlight"><pre><span></span><code><span class="x">// Ver la ficha de un estudiante</span>
-<span class="x">Route::get('/students/{student}', [StudentController::class, 'show'])-&gt;name('students.show');</span>
+<span class="x">Route::get(&#39;/students/{student}&#39;, [StudentController::class, &#39;show&#39;])-&gt;name(&#39;students.show&#39;);</span>
 </code></pre></div>
 <h3 id="controlador_1">Controlador</h3>
 <div class="highlight"><pre><span></span><code><span class="x">public function show(Student $student): View</span>
 <span class="x">{</span>
-<span class="x">    return view('students.show', compact('student'));</span>
+<span class="x">    return view(&#39;students.show&#39;, compact(&#39;student&#39;));</span>
 <span class="x">}</span>
 </code></pre></div>
 <h3 id="resourcesviewsstudentsshowbladephp">resources/views/students/show.blade.php</h3>
-<div class="highlight"><pre><span></span><code>@extends('layouts.app')
+<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
-@section('title', 'Estudiante · Ficha')
+@section(&#39;title&#39;, &#39;Estudiante · Ficha&#39;)
 
-@section('content')
+@section(&#39;content&#39;)
     &lt;h1&gt;{{ $student-&gt;name }}&lt;/h1&gt;
     &lt;p&gt;Correo electrónico: {{ $student-&gt;email }}&lt;/p&gt;
     &lt;p&gt;Fecha de nacimiento: {{ $student-&gt;birth_date }}&lt;/p&gt;
     &lt;p&gt;Ciudad: {{ $student-&gt;city }}&lt;/p&gt;
-    &lt;a href="{{ route('students.edit', $student) }}"&gt;Editar&lt;/a&gt;
-    &lt;a href="{{ route('students.delete', $student) }}"&gt;Eliminar&lt;/a&gt;
-    &lt;a href="{{ route('students.index') }}"&gt;Volver a la lista&lt;/a&gt;
+    &lt;a href=&quot;{{ route(&#39;students.edit&#39;, $student) }}&quot;&gt;Editar&lt;/a&gt;
+    &lt;a href=&quot;{{ route(&#39;students.delete&#39;, $student) }}&quot;&gt;Eliminar&lt;/a&gt;
+    &lt;a href=&quot;{{ route(&#39;students.index&#39;) }}&quot;&gt;Volver a la lista&lt;/a&gt;
 @endsection
 </code></pre></div>
 <h2 id="3-crear-un-estudiante">3. Crear un estudiante</h2>
 <h3 id="rutas">Rutas</h3>
 <div class="highlight"><pre><span></span><code><span class="x">// Crear un estudiante</span>
-<span class="x">Route::get('/students/create', [StudentController::class, 'create'])-&gt;name('students.create');</span>
-<span class="x">Route::post('/students', [StudentController::class, 'store'])-&gt;name('students.store');</span>
+<span class="x">Route::get(&#39;/students/create&#39;, [StudentController::class, &#39;create&#39;])-&gt;name(&#39;students.create&#39;);</span>
+<span class="x">Route::post(&#39;/students&#39;, [StudentController::class, &#39;store&#39;])-&gt;name(&#39;students.store&#39;);</span>
 </code></pre></div>
 <h3 id="controlador_2">Controlador</h3>
 <div class="highlight"><pre><span></span><code><span class="x">public function create(): View</span>
 <span class="x">{</span>
-<span class="x">    return view('students.create');</span>
+<span class="x">    return view(&#39;students.create&#39;);</span>
 <span class="x">}</span>
 
 <span class="x">public function store(Request $request): RedirectResponse</span>
 <span class="x">{</span>
 <span class="x">    $student = Student::create($request-&gt;validate($this-&gt;rules()));</span>
 
-<span class="x">    return to_route('students.show', $student)-&gt;with('status', 'Estudiante guardado.');</span>
+<span class="x">    return to_route(&#39;students.show&#39;, $student)-&gt;with(&#39;status&#39;, &#39;Estudiante guardado.&#39;);</span>
 <span class="x">}</span>
 </code></pre></div>
 <h3 id="resourcesviewsstudentscreatebladephp">resources/views/students/create.blade.php</h3>
-<div class="highlight"><pre><span></span><code>@extends('layouts.app')
+<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
-@section('title', 'Nuevo estudiante')
+@section(&#39;title&#39;, &#39;Nuevo estudiante&#39;)
 
-@section('content')
+@section(&#39;content&#39;)
     &lt;h1&gt;Nuevo estudiante&lt;/h1&gt;
-    &lt;form method="POST" action="{{ route('students.store') }}"&gt;
+    &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#39;students.store&#39;) }}&quot;&gt;
         @csrf
-        @include('students._form')
-        &lt;button type="submit"&gt;Guardar&lt;/button&gt;
+        @include(&#39;students._form&#39;)
+        &lt;button type=&quot;submit&quot;&gt;Guardar&lt;/button&gt;
     &lt;/form&gt;
 @endsection
 </code></pre></div>
 <h3 id="resourcesviewsstudents_formbladephp">resources/views/students/_form.blade.php</h3>
 <div class="highlight"><pre><span></span><code>&lt;div&gt;
-    &lt;label for="name"&gt;Nombre y apellidos&lt;/label&gt;
-    &lt;input type="text" id="name" name="name" value="{{ old('name', $student-&gt;name ?? '') }}" required maxlength="100"&gt;
-    @error('name')
-        &lt;p class="error"&gt;{{ $message }}&lt;/p&gt;
+    &lt;label for=&quot;name&quot;&gt;Nombre y apellidos&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; value=&quot;{{ old(&#39;name&#39;, $student-&gt;name ?? &#39;&#39;) }}&quot; required maxlength=&quot;100&quot;&gt;
+    @error(&#39;name&#39;)
+        &lt;p class=&quot;error&quot;&gt;{{ $message }}&lt;/p&gt;
     @enderror
 &lt;/div&gt;
 &lt;div&gt;
-    &lt;label for="email"&gt;Correo electrónico&lt;/label&gt;
-    &lt;input type="email" id="email" name="email" value="{{ old('email', $student-&gt;email ?? '') }}" required maxlength="255"&gt;
-    @error('email')
-        &lt;p class="error"&gt;{{ $message }}&lt;/p&gt;
+    &lt;label for=&quot;email&quot;&gt;Correo electrónico&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; value=&quot;{{ old(&#39;email&#39;, $student-&gt;email ?? &#39;&#39;) }}&quot; required maxlength=&quot;255&quot;&gt;
+    @error(&#39;email&#39;)
+        &lt;p class=&quot;error&quot;&gt;{{ $message }}&lt;/p&gt;
     @enderror
 &lt;/div&gt;
 &lt;div&gt;
-    &lt;label for="birth_date"&gt;Fecha de nacimiento&lt;/label&gt;
-    &lt;input type="date" id="birth_date" name="birth_date"
-        value="{{ old('birth_date', $student-&gt;birth_date ?? '') }}" required&gt;
-    @error('birth_date')
-        &lt;p class="error"&gt;{{ $message }}&lt;/p&gt;
+    &lt;label for=&quot;birth_date&quot;&gt;Fecha de nacimiento&lt;/label&gt;
+    &lt;input type=&quot;date&quot; id=&quot;birth_date&quot; name=&quot;birth_date&quot;
+        value=&quot;{{ old(&#39;birth_date&#39;, $student-&gt;birth_date ?? &#39;&#39;) }}&quot; required&gt;
+    @error(&#39;birth_date&#39;)
+        &lt;p class=&quot;error&quot;&gt;{{ $message }}&lt;/p&gt;
     @enderror
 &lt;/div&gt;
 &lt;div&gt;
-    &lt;label for="city"&gt;Ciudad&lt;/label&gt;
-    &lt;input type="text" id="city" name="city"
-        value="{{ old('city', $student-&gt;city ?? '') }}" required maxlength="100"&gt;
-    @error('city')
-        &lt;p class="error"&gt;{{ $message }}&lt;/p&gt;
+    &lt;label for=&quot;city&quot;&gt;Ciudad&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;city&quot; name=&quot;city&quot;
+        value=&quot;{{ old(&#39;city&#39;, $student-&gt;city ?? &#39;&#39;) }}&quot; required maxlength=&quot;100&quot;&gt;
+    @error(&#39;city&#39;)
+        &lt;p class=&quot;error&quot;&gt;{{ $message }}&lt;/p&gt;
     @enderror
 &lt;/div&gt;
 </code></pre></div>
@@ -3285,69 +3285,69 @@
 <h2 id="4-editar-un-estudiante">4. Editar un estudiante</h2>
 <h3 id="rutas_1">Rutas</h3>
 <div class="highlight"><pre><span></span><code><span class="x">// Editar un estudiante</span>
-<span class="x">Route::get('/students/{student}/edit', [StudentController::class, 'edit'])-&gt;name('students.edit');</span>
-<span class="x">Route::put('/students/{student}', [StudentController::class, 'update'])-&gt;name('students.update');</span>
+<span class="x">Route::get(&#39;/students/{student}/edit&#39;, [StudentController::class, &#39;edit&#39;])-&gt;name(&#39;students.edit&#39;);</span>
+<span class="x">Route::put(&#39;/students/{student}&#39;, [StudentController::class, &#39;update&#39;])-&gt;name(&#39;students.update&#39;);</span>
 </code></pre></div>
 <h3 id="controlador_3">Controlador</h3>
 <div class="highlight"><pre><span></span><code><span class="x">public function edit(Student $student): View</span>
 <span class="x">{</span>
-<span class="x">    return view('students.edit', compact('student'));</span>
+<span class="x">    return view(&#39;students.edit&#39;, compact(&#39;student&#39;));</span>
 <span class="x">}</span>
 
 <span class="x">public function update(Request $request, Student $student): RedirectResponse</span>
 <span class="x">{</span>
 <span class="x">    $student-&gt;update($request-&gt;validate($this-&gt;rules($student)));</span>
 
-<span class="x">    return to_route('students.show', $student)-&gt;with('status', 'Estudiante guardado.');</span>
+<span class="x">    return to_route(&#39;students.show&#39;, $student)-&gt;with(&#39;status&#39;, &#39;Estudiante guardado.&#39;);</span>
 <span class="x">}</span>
 </code></pre></div>
 <h3 id="resourcesviewsstudentseditbladephp">resources/views/students/edit.blade.php</h3>
-<div class="highlight"><pre><span></span><code>@extends('layouts.app')
+<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
-@section('title', 'Editar estudiante')
+@section(&#39;title&#39;, &#39;Editar estudiante&#39;)
 
-@section('content')
+@section(&#39;content&#39;)
     &lt;h1&gt;Editar estudiante&lt;/h1&gt;
-    &lt;form method="POST" action="{{ route('students.update', $student) }}"&gt;
+    &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#39;students.update&#39;, $student) }}&quot;&gt;
         @csrf
-        @method('PUT')
-        @include('students._form')
-        &lt;button type="submit"&gt;Guardar&lt;/button&gt;
+        @method(&#39;PUT&#39;)
+        @include(&#39;students._form&#39;)
+        &lt;button type=&quot;submit&quot;&gt;Guardar&lt;/button&gt;
     &lt;/form&gt;
 @endsection
 </code></pre></div>
 <h2 id="5-eliminar-un-estudiante">5. Eliminar un estudiante</h2>
 <h3 id="rutas_2">Rutas</h3>
 <div class="highlight"><pre><span></span><code><span class="x">// Eliminar un estudiante</span>
-<span class="x">Route::get('/students/{student}/delete', [StudentController::class, 'delete'])-&gt;name('students.delete');</span>
-<span class="x">Route::delete('/students/{student}', [StudentController::class, 'destroy'])-&gt;name('students.destroy');</span>
+<span class="x">Route::get(&#39;/students/{student}/delete&#39;, [StudentController::class, &#39;delete&#39;])-&gt;name(&#39;students.delete&#39;);</span>
+<span class="x">Route::delete(&#39;/students/{student}&#39;, [StudentController::class, &#39;destroy&#39;])-&gt;name(&#39;students.destroy&#39;);</span>
 </code></pre></div>
 <h3 id="controlador_4">Controlador</h3>
 <div class="highlight"><pre><span></span><code><span class="x">public function delete(Student $student): View</span>
 <span class="x">{</span>
-<span class="x">    return view('students.delete', compact('student'));</span>
+<span class="x">    return view(&#39;students.delete&#39;, compact(&#39;student&#39;));</span>
 <span class="x">}</span>
 
 <span class="x">public function destroy(Student $student): RedirectResponse</span>
 <span class="x">{</span>
 <span class="x">    $student-&gt;delete();</span>
 
-<span class="x">    return to_route('students.index')-&gt;with('status', 'Estudiante eliminado.');</span>
+<span class="x">    return to_route(&#39;students.index&#39;)-&gt;with(&#39;status&#39;, &#39;Estudiante eliminado.&#39;);</span>
 <span class="x">}</span>
 </code></pre></div>
 <h3 id="resourcesviewsstudentsdeletebladephp">resources/views/students/delete.blade.php</h3>
-<div class="highlight"><pre><span></span><code>@extends('layouts.app')
+<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
-@section('title', 'Eliminar')
+@section(&#39;title&#39;, &#39;Eliminar&#39;)
 
-@section('content')
+@section(&#39;content&#39;)
     &lt;h1&gt;Eliminar&lt;/h1&gt;
     &lt;p&gt;¿Quieres eliminar a {{ $student-&gt;name }}?&lt;/p&gt;
-    &lt;form method="POST" action="{{ route('students.destroy', $student) }}"&gt;
+    &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#39;students.destroy&#39;, $student) }}&quot;&gt;
         @csrf
-        @method('DELETE')
-        &lt;button type="submit"&gt;Sí, eliminar&lt;/button&gt;
-        &lt;a href="{{ route('students.show', $student) }}"&gt;Cancelar&lt;/a&gt;
+        @method(&#39;DELETE&#39;)
+        &lt;button type=&quot;submit&quot;&gt;Sí, eliminar&lt;/button&gt;
+        &lt;a href=&quot;{{ route(&#39;students.show&#39;, $student) }}&quot;&gt;Cancelar&lt;/a&gt;
     &lt;/form&gt;
 @endsection
 </code></pre></div>
@@ -3355,11 +3355,11 @@
 <p>Para no tener que escribir todas las rutas, Laravel permite agrupar las rutas resource:</p>
 <div class="highlight"><pre><span></span><code><span class="x">use App\Http\Controllers\StudentController;</span>
 <span class="x">// Pantalla de confirmación de eliminación, que no incluye resource</span>
-<span class="x">Route::get('/students/{student}/delete', [StudentController::class, 'delete'])</span>
-<span class="x">    -&gt;name('students.delete');</span>
+<span class="x">Route::get(&#39;/students/{student}/delete&#39;, [StudentController::class, &#39;delete&#39;])</span>
+<span class="x">    -&gt;name(&#39;students.delete&#39;);</span>
 
 <span class="x">// Rutas CRUD de estudiantes</span>
-<span class="x">Route::resource('students', StudentController::class);</span>
+<span class="x">Route::resource(&#39;students&#39;, StudentController::class);</span>
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Pantalla de confirmación</p>
@@ -3422,7 +3422,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

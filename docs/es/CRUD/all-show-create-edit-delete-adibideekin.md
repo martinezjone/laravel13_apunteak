@@ -1,6 +1,6 @@
 # TxurdiGest · CRUD de estudiantes
 
-En el apartado anterior hemos creado la tabla `students` y algunos estudiantes de prueba.
+En el apartado anterior hemos creado la tabla `students` y estudiantes de prueba.
 
 Ahora, en cada paso, conectaremos **ruta → método del controlador → vista Blade**.
 
@@ -8,7 +8,7 @@ Ahora, en cada paso, conectaremos **ruta → método del controlador → vista B
 php artisan make:controller StudentController --resource
 ```
 
-Añade la importación al principio del archivo `routes/web.php` y ve incorporando las rutas según el paso que estés trabajando. Conserva la ruta inicial del apartado anterior.
+Añade la importación al principio del archivo `routes/web.php` y ve incorporando las rutas según el paso que estés realizando. Conserva la ruta inicial del apartado anterior.
 
 ```php
 use App\Http\Controllers\StudentController;
@@ -111,12 +111,12 @@ public function show(Student $student): View
 @endsection
 ```
 
-## 3. Crear un estudiante
+## 3. Dar de alta a un estudiante
 
 ### Rutas
 
 ```php
-// Crear un estudiante
+// Dar de alta a un estudiante
 Route::get('/students/create', [StudentController::class, 'create'])->name('students.create');
 Route::post('/students', [StudentController::class, 'store'])->name('students.store');
 ```
@@ -131,9 +131,21 @@ public function create(): View
 
 public function store(Request $request): RedirectResponse
 {
-    $student = Student::create($request->validate($this->rules()));
+    // Pasamos todo el array
+    $student = Student::create([
+        'name' => $request->name,
+        'email' => $request->email,
+        'birth_date' => $request->birth_date,
+        'city' => $request->city,
+    ]);
 
-    return to_route('students.show', $student)->with('status', 'Estudiante guardado.');
+    // Pasando la petición completa
+    $student = Student::create($request->all());
+
+    return to_route('students.index');
+
+    // Esta es la forma abreviada de la anterior
+    //return redirect()->route('students.index');
 }
 ```
 
@@ -160,43 +172,33 @@ public function store(Request $request): RedirectResponse
 <div>
     <label for="name">Nombre y apellidos</label>
     <input type="text" id="name" name="name" value="{{ old('name', $student->name ?? '') }}" required maxlength="100">
-    @error('name')
-        <p class="error">{{ $message }}</p>
-    @enderror
 </div>
 <div>
     <label for="email">Correo electrónico</label>
     <input type="email" id="email" name="email" value="{{ old('email', $student->email ?? '') }}" required maxlength="255">
-    @error('email')
-        <p class="error">{{ $message }}</p>
-    @enderror
 </div>
 <div>
     <label for="birth_date">Fecha de nacimiento</label>
     <input type="date" id="birth_date" name="birth_date"
         value="{{ old('birth_date', $student->birth_date ?? '') }}" required>
-    @error('birth_date')
-        <p class="error">{{ $message }}</p>
-    @enderror
+
 </div>
 <div>
     <label for="city">Ciudad</label>
     <input type="text" id="city" name="city"
         value="{{ old('city', $student->city ?? '') }}" required maxlength="100">
-    @error('city')
-        <p class="error">{{ $message }}</p>
-    @enderror
+
 </div>
 ```
 
-`old()` recupera el valor introducido en el último envío si la validación falla. La primera vez que se abre el formulario de edición, muestra el valor guardado en la base de datos.
+`old()` recupera el valor escrito en el último envío si la validación falla. Al abrir el formulario de edición por primera vez, muestra el valor de la base de datos.
 
-## 4. Editar un estudiante
+## 4. Modificar un estudiante
 
 ### Rutas
 
 ```php
-// Editar un estudiante
+// Modificar un estudiante
 Route::get('/students/{student}/edit', [StudentController::class, 'edit'])->name('students.edit');
 Route::put('/students/{student}', [StudentController::class, 'update'])->name('students.update');
 ```
@@ -211,9 +213,18 @@ public function edit(Student $student): View
 
 public function update(Request $request, Student $student): RedirectResponse
 {
-    $student->update($request->validate($this->rules($student)));
+    // Array con todos los parámetros
+    $student->update([
+        'name' => $request->name,
+        'email' => $request->email,
+        'birth_date' => $request->birth_date,
+        'city' => $request->city,
+    ]);
 
-    return to_route('students.show', $student)->with('status', 'Estudiante guardado.');
+    // O pasando la petición completa
+    $student->update($request->all());
+
+    return to_route('students.show', $student)->with('status', 'El estudiante se ha guardado.');
 }
 ```
 
@@ -234,6 +245,20 @@ public function update(Request $request, Student $student): RedirectResponse
     </form>
 @endsection
 ```
+
+!!! warning " @method('PUT')"
+    ¡Atención! Al enviar el formulario de UPDATE, tendremos que cambiar el método.
+
+
+!!! tip "directiva with()"
+    Como has visto, en esta ocasión hemos usado la directiva with() al hacer redirect(), lo que enviará un mensaje a la siguiente página para saber si la actualización se ha realizado correctamente. Pero para ello, mostraremos el mensaje en la página:
+
+        ```
+        @if (session('status'))
+            <p class="status">{{ session('status') }}</p>
+        @endif
+        ```
+
 
 ## 5. Eliminar un estudiante
 
@@ -257,7 +282,7 @@ public function destroy(Student $student): RedirectResponse
 {
     $student->delete();
 
-    return to_route('students.index')->with('status', 'Estudiante eliminado.');
+    return to_route('students.index')->with('status', 'El estudiante se ha eliminado.');
 }
 ```
 
@@ -280,13 +305,16 @@ public function destroy(Student $student): RedirectResponse
 @endsection
 ```
 
+!!! warning " @method('DELETE')"
+    Fíjate aquí también: hemos cambiado el método, ya que al enviar el formulario DELETE tendremos que cambiar el método.
+
 ## Rutas resource
 
-Para no tener que escribir todas las rutas, Laravel permite agrupar las rutas resource:
+Para no tener que escribir todas las rutas, Laravel nos da la opción de agrupar todas las vistas mediante resource:
 
 ```php
 use App\Http\Controllers\StudentController;
-// Pantalla de confirmación de eliminación, que no incluye resource
+// Elimina la pantalla de confirmación anterior
 Route::get('/students/{student}/delete', [StudentController::class, 'delete'])
     ->name('students.delete');
 
@@ -295,9 +323,9 @@ Route::resource('students', StudentController::class);
 ```
 
 !!! warning "Pantalla de confirmación"
-    Como se ve en el ejemplo anterior, la pantalla de confirmación de eliminación debe definirse por separado: `Route::resource` no la incluye, aunque sí genera las demás rutas.
+    Como se puede ver en el ejemplo anterior, hemos tenido que incluir por separado una pantalla de confirmación para eliminar, ya que resource no la proporciona; las demás rutas sí se generan.
 
-Para comprobar las rutas, ejecuta:
+Si quieres comprobarlo, utiliza:
 
 ```bash
 php artisan route:list

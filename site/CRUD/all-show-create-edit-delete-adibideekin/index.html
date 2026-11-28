@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="http://fptxurdinaga.eus/wp-content/uploads/2022/10/favicon-96x96-1.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
       
@@ -33,7 +33,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -3160,28 +3160,28 @@
 <h2 id="1-ikasleen-zerrenda">1. Ikasleen zerrenda</h2>
 <h3 id="ibilbidea">Ibilbidea</h3>
 <div class="highlight"><pre><span></span><code><span class="x">// Ikasleen zerrenda</span>
-<span class="x">Route::get('/students', [StudentController::class, 'index'])-&gt;name('students.index');</span>
+<span class="x">Route::get(&#39;/students&#39;, [StudentController::class, &#39;index&#39;])-&gt;name(&#39;students.index&#39;);</span>
 </code></pre></div>
 <h3 id="kontroladorea">Kontroladorea</h3>
 <div class="highlight"><pre><span></span><code><span class="x">public function index(): View</span>
 <span class="x">{</span>
 <span class="x">    $students = Student::all();</span>
 
-<span class="x">    return view('students.index', compact('students'));</span>
+<span class="x">    return view(&#39;students.index&#39;, compact(&#39;students&#39;));</span>
 <span class="x">}</span>
 </code></pre></div>
 <h3 id="resourcesviewsstudentsindexbladephp">resources/views/students/index.blade.php</h3>
-<div class="highlight"><pre><span></span><code>@extends('layouts.app')
+<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
-@section('title', 'Ikasleak')
+@section(&#39;title&#39;, &#39;Ikasleak&#39;)
 
-@section('content')
+@section(&#39;content&#39;)
     &lt;h1&gt;Ikasleak&lt;/h1&gt;
-    &lt;a href="{{ route('students.create') }}"&gt;Ikasle berria&lt;/a&gt;
+    &lt;a href=&quot;{{ route(&#39;students.create&#39;) }}&quot;&gt;Ikasle berria&lt;/a&gt;
     &lt;ul&gt;
         @forelse ($students as $student)
             &lt;li&gt;
-                &lt;a href="{{ route('students.show', $student) }}"&gt;{{ $student-&gt;name }}&lt;/a&gt;
+                &lt;a href=&quot;{{ route(&#39;students.show&#39;, $student) }}&quot;&gt;{{ $student-&gt;name }}&lt;/a&gt;
                 · {{ $student-&gt;city }}
             &lt;/li&gt;
         @empty
@@ -3193,177 +3193,207 @@
 <h2 id="2-ikasle-baten-fitxa">2. Ikasle baten fitxa</h2>
 <h3 id="ibilbidea_1">Ibilbidea</h3>
 <div class="highlight"><pre><span></span><code><span class="x">// Ikasle baten fitxa ikusteko</span>
-<span class="x">Route::get('/students/{student}', [StudentController::class, 'show'])-&gt;name('students.show');</span>
+<span class="x">Route::get(&#39;/students/{student}&#39;, [StudentController::class, &#39;show&#39;])-&gt;name(&#39;students.show&#39;);</span>
 </code></pre></div>
 <h3 id="kontroladorea_1">Kontroladorea</h3>
 <div class="highlight"><pre><span></span><code><span class="x">public function show(Student $student): View</span>
 <span class="x">{</span>
-<span class="x">    return view('students.show', compact('student'));</span>
+<span class="x">    return view(&#39;students.show&#39;, compact(&#39;student&#39;));</span>
 <span class="x">}</span>
 </code></pre></div>
 <h3 id="resourcesviewsstudentsshowbladephp">resources/views/students/show.blade.php</h3>
-<div class="highlight"><pre><span></span><code>@extends('layouts.app')
+<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
-@section('title', 'Ikaslea · Fitxa')
+@section(&#39;title&#39;, &#39;Ikaslea · Fitxa&#39;)
 
-@section('content')
+@section(&#39;content&#39;)
     &lt;h1&gt;{{ $student-&gt;name }}&lt;/h1&gt;
     &lt;p&gt;Helbide elektronikoa: {{ $student-&gt;email }}&lt;/p&gt;
     &lt;p&gt;Jaiotze-data: {{ $student-&gt;birth_date }}&lt;/p&gt;
     &lt;p&gt;Udalerria: {{ $student-&gt;city }}&lt;/p&gt;
-    &lt;a href="{{ route('students.edit', $student) }}"&gt;Editatu&lt;/a&gt;
-    &lt;a href="{{ route('students.delete', $student) }}"&gt;Ezabatu&lt;/a&gt;
-    &lt;a href="{{ route('students.index') }}"&gt;Itzuli zerrendara&lt;/a&gt;
+    &lt;a href=&quot;{{ route(&#39;students.edit&#39;, $student) }}&quot;&gt;Editatu&lt;/a&gt;
+    &lt;a href=&quot;{{ route(&#39;students.delete&#39;, $student) }}&quot;&gt;Ezabatu&lt;/a&gt;
+    &lt;a href=&quot;{{ route(&#39;students.index&#39;) }}&quot;&gt;Itzuli zerrendara&lt;/a&gt;
 @endsection
 </code></pre></div>
 <h2 id="3-ikasle-bati-alta-ematea">3. Ikasle bati alta ematea</h2>
 <h3 id="ibilbideak">Ibilbideak</h3>
 <div class="highlight"><pre><span></span><code><span class="x">// Ikasle bati alta emateko</span>
-<span class="x">Route::get('/students/create', [StudentController::class, 'create'])-&gt;name('students.create');</span>
-<span class="x">Route::post('/students', [StudentController::class, 'store'])-&gt;name('students.store');</span>
+<span class="x">Route::get(&#39;/students/create&#39;, [StudentController::class, &#39;create&#39;])-&gt;name(&#39;students.create&#39;);</span>
+<span class="x">Route::post(&#39;/students&#39;, [StudentController::class, &#39;store&#39;])-&gt;name(&#39;students.store&#39;);</span>
 </code></pre></div>
 <h3 id="kontroladorea_2">Kontroladorea</h3>
 <div class="highlight"><pre><span></span><code><span class="x">public function create(): View</span>
 <span class="x">{</span>
-<span class="x">    return view('students.create');</span>
+<span class="x">    return view(&#39;students.create&#39;);</span>
 <span class="x">}</span>
 
 <span class="x">public function store(Request $request): RedirectResponse</span>
 <span class="x">{</span>
-<span class="x">    $student = Student::create($request-&gt;validate($this-&gt;rules()));</span>
+<span class="x">    // Array osoa pasatzen</span>
+<span class="x">    $student = Student::create([</span>
+<span class="x">        &#39;name&#39; =&gt; $request-&gt;name,</span>
+<span class="x">        &#39;email&#39; =&gt; $request-&gt;email,</span>
+<span class="x">        &#39;birth_date&#39; =&gt; $request-&gt;birth_date,</span>
+<span class="x">        &#39;city&#39; =&gt; $request-&gt;city, </span>
+<span class="x">    ]);</span>
 
-<span class="x">    return to_route('students.show', $student)-&gt;with('status', 'Ikaslea gorde da.');</span>
+<span class="x">    // Request osoa pasatuz</span>
+<span class="x">    $student = Student::create($request-&gt;all());</span>
+
+<span class="x">    return to_route(&#39;students.index&#39;);</span>
+
+<span class="x">    // Aurreko honen modu laburtua da</span>
+<span class="x">    //return redirect()-&gt;route(&#39;students.index&#39;);</span>
+
 <span class="x">}</span>
 </code></pre></div>
 <h3 id="resourcesviewsstudentscreatebladephp">resources/views/students/create.blade.php</h3>
-<div class="highlight"><pre><span></span><code>@extends('layouts.app')
+<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
-@section('title', 'Ikasle berria')
+@section(&#39;title&#39;, &#39;Ikasle berria&#39;)
 
-@section('content')
+@section(&#39;content&#39;)
     &lt;h1&gt;Ikasle berria&lt;/h1&gt;
-    &lt;form method="POST" action="{{ route('students.store') }}"&gt;
+    &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#39;students.store&#39;) }}&quot;&gt;
         @csrf
-        @include('students._form')
-        &lt;button type="submit"&gt;Gorde&lt;/button&gt;
+        @include(&#39;students._form&#39;)
+        &lt;button type=&quot;submit&quot;&gt;Gorde&lt;/button&gt;
     &lt;/form&gt;
 @endsection
 </code></pre></div>
 <h3 id="resourcesviewsstudents_formbladephp">resources/views/students/_form.blade.php</h3>
 <div class="highlight"><pre><span></span><code>&lt;div&gt;
-    &lt;label for="name"&gt;Izen-abizenak&lt;/label&gt;
-    &lt;input type="text" id="name" name="name" value="{{ old('name', $student-&gt;name ?? '') }}" required maxlength="100"&gt;
-    @error('name')
-        &lt;p class="error"&gt;{{ $message }}&lt;/p&gt;
-    @enderror
+    &lt;label for=&quot;name&quot;&gt;Izen-abizenak&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; value=&quot;{{ old(&#39;name&#39;, $student-&gt;name ?? &#39;&#39;) }}&quot; required maxlength=&quot;100&quot;&gt;
 &lt;/div&gt;
 &lt;div&gt;
-    &lt;label for="email"&gt;Helbide elektronikoa&lt;/label&gt;
-    &lt;input type="email" id="email" name="email" value="{{ old('email', $student-&gt;email ?? '') }}" required maxlength="255"&gt;
-    @error('email')
-        &lt;p class="error"&gt;{{ $message }}&lt;/p&gt;
-    @enderror
+    &lt;label for=&quot;email&quot;&gt;Helbide elektronikoa&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; value=&quot;{{ old(&#39;email&#39;, $student-&gt;email ?? &#39;&#39;) }}&quot; required maxlength=&quot;255&quot;&gt;
 &lt;/div&gt;
 &lt;div&gt;
-    &lt;label for="birth_date"&gt;Jaiotze-data&lt;/label&gt;
-    &lt;input type="date" id="birth_date" name="birth_date"
-        value="{{ old('birth_date', $student-&gt;birth_date ?? '') }}" required&gt;
-    @error('birth_date')
-        &lt;p class="error"&gt;{{ $message }}&lt;/p&gt;
-    @enderror
+    &lt;label for=&quot;birth_date&quot;&gt;Jaiotze-data&lt;/label&gt;
+    &lt;input type=&quot;date&quot; id=&quot;birth_date&quot; name=&quot;birth_date&quot;
+        value=&quot;{{ old(&#39;birth_date&#39;, $student-&gt;birth_date ?? &#39;&#39;) }}&quot; required&gt;
+
 &lt;/div&gt;
 &lt;div&gt;
-    &lt;label for="city"&gt;Udalerria&lt;/label&gt;
-    &lt;input type="text" id="city" name="city"
-        value="{{ old('city', $student-&gt;city ?? '') }}" required maxlength="100"&gt;
-    @error('city')
-        &lt;p class="error"&gt;{{ $message }}&lt;/p&gt;
-    @enderror
+    &lt;label for=&quot;city&quot;&gt;Udalerria&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;city&quot; name=&quot;city&quot;
+        value=&quot;{{ old(&#39;city&#39;, $student-&gt;city ?? &#39;&#39;) }}&quot; required maxlength=&quot;100&quot;&gt;
+
 &lt;/div&gt;
 </code></pre></div>
 <p><code>old()</code>-ek azken bidalketan idatzitako balioa berreskuratzen du balidazioak huts egiten badu. Editatzeko formularioa lehen aldiz irekitzean, datu-baseko balioa erakusten du.</p>
 <h2 id="4-ikasle-bat-aldatzea">4. Ikasle bat aldatzea</h2>
 <h3 id="ibilbideak_1">Ibilbideak</h3>
 <div class="highlight"><pre><span></span><code><span class="x">// Ikasle bat aldatzeko</span>
-<span class="x">Route::get('/students/{student}/edit', [StudentController::class, 'edit'])-&gt;name('students.edit');</span>
-<span class="x">Route::put('/students/{student}', [StudentController::class, 'update'])-&gt;name('students.update');</span>
+<span class="x">Route::get(&#39;/students/{student}/edit&#39;, [StudentController::class, &#39;edit&#39;])-&gt;name(&#39;students.edit&#39;);</span>
+<span class="x">Route::put(&#39;/students/{student}&#39;, [StudentController::class, &#39;update&#39;])-&gt;name(&#39;students.update&#39;);</span>
 </code></pre></div>
 <h3 id="kontroladorea_3">Kontroladorea</h3>
 <div class="highlight"><pre><span></span><code><span class="x">public function edit(Student $student): View</span>
 <span class="x">{</span>
-<span class="x">    return view('students.edit', compact('student'));</span>
+<span class="x">    return view(&#39;students.edit&#39;, compact(&#39;student&#39;));</span>
 <span class="x">}</span>
 
 <span class="x">public function update(Request $request, Student $student): RedirectResponse</span>
 <span class="x">{</span>
-<span class="x">    $student-&gt;update($request-&gt;validate($this-&gt;rules($student)));</span>
+<span class="x">    // Array parametro guztiekin</span>
+<span class="x">    $student-&gt;update([</span>
+<span class="x">        &#39;name&#39; =&gt; $request-&gt;name,</span>
+<span class="x">        &#39;email&#39; =&gt; $request-&gt;email,</span>
+<span class="x">        &#39;birth_date&#39; =&gt; $request-&gt;birth_date,</span>
+<span class="x">        &#39;city&#39; =&gt; $request-&gt;city,     </span>
+<span class="x">    ]);</span>
 
-<span class="x">    return to_route('students.show', $student)-&gt;with('status', 'Ikaslea gorde da.');</span>
+<span class="x">    // Edo request osoa pasatuz</span>
+<span class="x">    $student-&gt;update($request-&gt;all());</span>
+
+<span class="x">    return to_route(&#39;students.show&#39;, $student)-&gt;with(&#39;status&#39;, &#39;Ikaslea gorde da.&#39;);</span>
 <span class="x">}</span>
 </code></pre></div>
 <h3 id="resourcesviewsstudentseditbladephp">resources/views/students/edit.blade.php</h3>
-<div class="highlight"><pre><span></span><code>@extends('layouts.app')
+<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
-@section('title', 'Ikaslea editatu')
+@section(&#39;title&#39;, &#39;Ikaslea editatu&#39;)
 
-@section('content')
+@section(&#39;content&#39;)
     &lt;h1&gt;Ikaslea editatu&lt;/h1&gt;
-    &lt;form method="POST" action="{{ route('students.update', $student) }}"&gt;
+    &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#39;students.update&#39;, $student) }}&quot;&gt;
         @csrf
-        @method('PUT')
-        @include('students._form')
-        &lt;button type="submit"&gt;Gorde&lt;/button&gt;
+        @method(&#39;PUT&#39;)
+        @include(&#39;students._form&#39;)
+        &lt;button type=&quot;submit&quot;&gt;Gorde&lt;/button&gt;
     &lt;/form&gt;
 @endsection
 </code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title"> @method('PUT')</p>
+<p>Kontuz!!! UPDATE formularioa bidaltzean, metodoa aldatu beharko dugu!!</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">with() direktiba</p>
+<p>Ikusi duzuenez, oraingo honetan redirect() egitean with() direktiba erabili dugu, horrek mezua bidaliko du hurrengo orrira jakiteko updatea ondo egin den ala ez. Baina horretarako, orrian mezua bistaratuko dugu:</p>
+<div class="highlight"><pre><span></span><code>´´´ 
+@if (session(&#39;status&#39;))
+    &lt;p class=&quot;status&quot;&gt;{{ session(&#39;status&#39;) }}&lt;/p&gt;
+@endif
+´´´
+</code></pre></div>
+</div>
 <h2 id="5-ikasle-bat-ezabatzea">5. Ikasle bat ezabatzea</h2>
 <h3 id="ibilbideak_2">Ibilbideak</h3>
 <div class="highlight"><pre><span></span><code><span class="x">// Ikasle bat ezabatzeko</span>
-<span class="x">Route::get('/students/{student}/delete', [StudentController::class, 'delete'])-&gt;name('students.delete');</span>
-<span class="x">Route::delete('/students/{student}', [StudentController::class, 'destroy'])-&gt;name('students.destroy');</span>
+<span class="x">Route::get(&#39;/students/{student}/delete&#39;, [StudentController::class, &#39;delete&#39;])-&gt;name(&#39;students.delete&#39;);</span>
+<span class="x">Route::delete(&#39;/students/{student}&#39;, [StudentController::class, &#39;destroy&#39;])-&gt;name(&#39;students.destroy&#39;);</span>
 </code></pre></div>
 <h3 id="kontroladorea_4">Kontroladorea</h3>
 <div class="highlight"><pre><span></span><code><span class="x">public function delete(Student $student): View</span>
 <span class="x">{</span>
-<span class="x">    return view('students.delete', compact('student'));</span>
+<span class="x">    return view(&#39;students.delete&#39;, compact(&#39;student&#39;));</span>
 <span class="x">}</span>
 
 <span class="x">public function destroy(Student $student): RedirectResponse</span>
 <span class="x">{</span>
 <span class="x">    $student-&gt;delete();</span>
 
-<span class="x">    return to_route('students.index')-&gt;with('status', 'Ikaslea ezabatu da.');</span>
+<span class="x">    return to_route(&#39;students.index&#39;)-&gt;with(&#39;status&#39;, &#39;Ikaslea ezabatu da.&#39;);</span>
 <span class="x">}</span>
 </code></pre></div>
 <h3 id="resourcesviewsstudentsdeletebladephp">resources/views/students/delete.blade.php</h3>
-<div class="highlight"><pre><span></span><code>@extends('layouts.app')
+<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
 
-@section('title', 'Ezabatu')
+@section(&#39;title&#39;, &#39;Ezabatu&#39;)
 
-@section('content')
+@section(&#39;content&#39;)
     &lt;h1&gt;Ezabatu&lt;/h1&gt;
     &lt;p&gt;{{ $student-&gt;name }} ezabatu nahi duzu?&lt;/p&gt;
-    &lt;form method="POST" action="{{ route('students.destroy', $student) }}"&gt;
+    &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#39;students.destroy&#39;, $student) }}&quot;&gt;
         @csrf
-        @method('DELETE')
-        &lt;button type="submit"&gt;Bai, ezabatu&lt;/button&gt;
-        &lt;a href="{{ route('students.show', $student) }}"&gt;Utzi&lt;/a&gt;
+        @method(&#39;DELETE&#39;)
+        &lt;button type=&quot;submit&quot;&gt;Bai, ezabatu&lt;/button&gt;
+        &lt;a href=&quot;{{ route(&#39;students.show&#39;, $student) }}&quot;&gt;Utzi&lt;/a&gt;
     &lt;/form&gt;
 @endsection
 </code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title"> @method('DELETE')</p>
+<p>Fijatu hemen ere, metodoa aldatu dugula, DELETE formularioa bidaltzean, metodoa aldatu beharko dugu!!</p>
+</div>
 <h2 id="ibilbideak-resource">Ibilbideak resource</h2>
 <p>Ruta guztiak ez izateko, Laravelen aukera ematen digu resource bista guztiak elkarrekin izateko:</p>
 <div class="highlight"><pre><span></span><code><span class="x">use App\Http\Controllers\StudentController;</span>
 <span class="x">// Ezabatu aurreko baieztapen-pantaila</span>
-<span class="x">Route::get('/students/{student}/delete', [StudentController::class, 'delete'])</span>
-<span class="x">    -&gt;name('students.delete');</span>
+<span class="x">Route::get(&#39;/students/{student}/delete&#39;, [StudentController::class, &#39;delete&#39;])</span>
+<span class="x">    -&gt;name(&#39;students.delete&#39;);</span>
 
 <span class="x">// Ikasleen CRUD ibilbideak</span>
-<span class="x">Route::resource('students', StudentController::class);</span>
+<span class="x">Route::resource(&#39;students&#39;, StudentController::class);</span>
 </code></pre></div>
 <div class="admonition warning baieztapen pantaila">
 <p class="admonition-title">Warning</p>
-<p>Aurreko abidibean ikusten duzuen moduan delete baieztapen pantaila aparte jarri behar izan dugu, rosourcek ez bait du egiten, gainontzeko guztiak bai.</p>
+<p>Aurreko abidibean ikusten duzuen moduan delete baieztapen pantaila aparte jarri behar izan dugu, resourcek ez bait du egiten, gainontzeko guztiak bai.</p>
 </div>
 <p>Konprobatu nahi izanez gero erabili:</p>
 <div class="highlight"><pre><span></span><code><span class="w">    </span>php<span class="w"> </span>artisan<span class="w"> </span>route:list
@@ -3422,7 +3452,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Arbelean kopiatuta", "clipboard.copy": "Kopiatu arbelean", "search.result.more.one": "Bat gehiago orri honetan", "search.result.more.other": "# gehiago orri honetan", "search.result.none": "Bat datorren dokumenturik ez", "search.result.one": "Bat datorren dokumentu bat", "search.result.other": "Bat datozen # dokumentu", "search.result.placeholder": "Idatzi bilatzen hasteko", "search.result.term.missing": "Falta da", "select.version": "Hautatu bertsioa"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

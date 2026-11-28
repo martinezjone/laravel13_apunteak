@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="http://fptxurdinaga.eus/wp-content/uploads/2022/10/favicon-96x96-1.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
       
@@ -33,7 +33,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -2778,19 +2778,19 @@ DB_PASSWORD=root //MAMP erabiltzen dugulako
 <span class="x">{</span>
 <span class="x">    public function up(): void</span>
 <span class="x">    {</span>
-<span class="x">        Schema::create('students', function (Blueprint $table) {</span>
+<span class="x">        Schema::create(&#39;students&#39;, function (Blueprint $table) {</span>
 <span class="x">            $table-&gt;id();</span>
-<span class="x">            $table-&gt;string('name', 100);</span>
-<span class="x">            $table-&gt;string('email')-&gt;unique();</span>
-<span class="x">            $table-&gt;date('birth_date');</span>
-<span class="x">            $table-&gt;string('city', 100);</span>
+<span class="x">            $table-&gt;string(&#39;name&#39;, 100);</span>
+<span class="x">            $table-&gt;string(&#39;email&#39;)-&gt;unique();</span>
+<span class="x">            $table-&gt;date(&#39;birth_date&#39;);</span>
+<span class="x">            $table-&gt;string(&#39;city&#39;, 100);</span>
 <span class="x">            $table-&gt;timestamps();</span>
 <span class="x">        });</span>
 <span class="x">    }</span>
 
 <span class="x">    public function down(): void</span>
 <span class="x">    {</span>
-<span class="x">        Schema::dropIfExists('students');</span>
+<span class="x">        Schema::dropIfExists(&#39;students&#39;);</span>
 <span class="x">    }</span>
 <span class="x">};</span>
 </code></pre></div>
@@ -2807,7 +2807,7 @@ DB_PASSWORD=root //MAMP erabiltzen dugulako
 <span class="x">    class Student extends Model</span>
 <span class="x">    {</span>
 <span class="x">        use HasFactory;</span>
-<span class="x">        protected $fillable = ['name', 'email', 'birth_date' , 'city'];</span>
+<span class="x">        protected $fillable = [&#39;name&#39;, &#39;email&#39;, &#39;birth_date&#39; , &#39;city&#39;];</span>
 <span class="x">    }</span>
 </code></pre></div>
 <p>Eloquentek <code>Student</code> modeloa <code>students</code> taularekin lotzen du. <code>$fillable</code> zerrendak <code>create()</code> eta <code>update()</code> deietan batera esleitu daitezkeen atributuak zehazten ditu.</p>
@@ -2828,17 +2828,17 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:factory<span clas
 <span class="x">    public function run(): void</span>
 <span class="x">    {</span>
 <span class="x">        Student::create([</span>
-<span class="x">            'name' =&gt; 'Jon Bilbao',</span>
-<span class="x">            'email' =&gt; 'jon@example.test',</span>
-<span class="x">            'birth_date' =&gt; '2006-03-15',</span>
-<span class="x">            'city' =&gt; 'Bilbo',</span>
+<span class="x">            &#39;name&#39; =&gt; &#39;Jon Bilbao&#39;,</span>
+<span class="x">            &#39;email&#39; =&gt; &#39;jon@example.test&#39;,</span>
+<span class="x">            &#39;birth_date&#39; =&gt; &#39;2006-03-15&#39;,</span>
+<span class="x">            &#39;city&#39; =&gt; &#39;Bilbo&#39;,</span>
 <span class="x">        ]);</span>
 
 <span class="x">        Student::create([</span>
-<span class="x">            'name' =&gt; 'Ane Etxeberria',</span>
-<span class="x">            'email' =&gt; 'ane@example.test',</span>
-<span class="x">            'birth_date' =&gt; '2005-11-08',</span>
-<span class="x">            'city' =&gt; 'Basauri',</span>
+<span class="x">            &#39;name&#39; =&gt; &#39;Ane Etxeberria&#39;,</span>
+<span class="x">            &#39;email&#39; =&gt; &#39;ane@example.test&#39;,</span>
+<span class="x">            &#39;birth_date&#39; =&gt; &#39;2005-11-08&#39;,</span>
+<span class="x">            &#39;city&#39; =&gt; &#39;Basauri&#39;,</span>
 <span class="x">        ]);</span>
 <span class="x">    }</span>
 <span class="x">}</span>
@@ -2854,10 +2854,10 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:factory<span clas
 <span class="x">    public function definition(): array</span>
 <span class="x">    {</span>
 <span class="x">        return [</span>
-<span class="x">            'name' =&gt; fake()-&gt;name(),</span>
-<span class="x">            'email' =&gt; Str::uuid() . '@example.test',</span>
-<span class="x">            'birth_date' =&gt; fake()-&gt;dateTimeBetween('-30 years', '-18 years')-&gt;format('Y-m-d'),</span>
-<span class="x">            'city' =&gt; fake()-&gt;randomElement(['Bilbo', 'Basauri', 'Barakaldo', 'Getxo', 'Galdakao']),</span>
+<span class="x">            &#39;name&#39; =&gt; fake()-&gt;name(),</span>
+<span class="x">            &#39;email&#39; =&gt; Str::uuid() . &#39;@example.test&#39;,</span>
+<span class="x">            &#39;birth_date&#39; =&gt; fake()-&gt;dateTimeBetween(&#39;-30 years&#39;, &#39;-18 years&#39;)-&gt;format(&#39;Y-m-d&#39;),</span>
+<span class="x">            &#39;city&#39; =&gt; fake()-&gt;randomElement([&#39;Bilbo&#39;, &#39;Basauri&#39;, &#39;Barakaldo&#39;, &#39;Getxo&#39;, &#39;Galdakao&#39;]),</span>
 <span class="x">        ];</span>
 <span class="x">    }</span>
 <span class="x">}</span>
@@ -2928,7 +2928,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:factory<span clas
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Arbelean kopiatuta", "clipboard.copy": "Kopiatu arbelean", "search.result.more.one": "Bat gehiago orri honetan", "search.result.more.other": "# gehiago orri honetan", "search.result.none": "Bat datorren dokumenturik ez", "search.result.one": "Bat datorren dokumentu bat", "search.result.other": "Bat datozen # dokumentu", "search.result.placeholder": "Idatzi bilatzen hasteko", "search.result.term.missing": "Falta da", "select.version": "Hautatu bertsioa"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>
