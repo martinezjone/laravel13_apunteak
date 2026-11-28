@@ -131,9 +131,22 @@ public function create(): View
 
 public function store(Request $request): RedirectResponse
 {
-    $student = Student::create($request->validate($this->rules()));
+    // Array osoa pasatzen
+    $student = Student::create([
+        'name' => $request->name,
+        'email' => $request->email,
+        'birth_date' => $request->birth_date,
+        'city' => $request->city, 
+    ]);
 
-    return to_route('students.show', $student)->with('status', 'Ikaslea gorde da.');
+    // Request osoa pasatuz
+    $student = Student::create($request->all());
+
+    return to_route('students.index');
+    
+    // Aurreko honen modu laburtua da
+    //return redirect()->route('students.index');
+
 }
 ```
 
@@ -160,32 +173,22 @@ public function store(Request $request): RedirectResponse
 <div>
     <label for="name">Izen-abizenak</label>
     <input type="text" id="name" name="name" value="{{ old('name', $student->name ?? '') }}" required maxlength="100">
-    @error('name')
-        <p class="error">{{ $message }}</p>
-    @enderror
 </div>
 <div>
     <label for="email">Helbide elektronikoa</label>
     <input type="email" id="email" name="email" value="{{ old('email', $student->email ?? '') }}" required maxlength="255">
-    @error('email')
-        <p class="error">{{ $message }}</p>
-    @enderror
 </div>
 <div>
     <label for="birth_date">Jaiotze-data</label>
     <input type="date" id="birth_date" name="birth_date"
         value="{{ old('birth_date', $student->birth_date ?? '') }}" required>
-    @error('birth_date')
-        <p class="error">{{ $message }}</p>
-    @enderror
+
 </div>
 <div>
     <label for="city">Udalerria</label>
     <input type="text" id="city" name="city"
         value="{{ old('city', $student->city ?? '') }}" required maxlength="100">
-    @error('city')
-        <p class="error">{{ $message }}</p>
-    @enderror
+
 </div>
 ```
 
@@ -211,7 +214,16 @@ public function edit(Student $student): View
 
 public function update(Request $request, Student $student): RedirectResponse
 {
-    $student->update($request->validate($this->rules($student)));
+    // Array parametro guztiekin
+    $student->update([
+        'name' => $request->name,
+        'email' => $request->email,
+        'birth_date' => $request->birth_date,
+        'city' => $request->city,     
+    ]);
+
+    // Edo request osoa pasatuz
+    $student->update($request->all());
 
     return to_route('students.show', $student)->with('status', 'Ikaslea gorde da.');
 }
@@ -234,6 +246,19 @@ public function update(Request $request, Student $student): RedirectResponse
     </form>
 @endsection
 ```
+!!! warning " @method('PUT')"
+    Kontuz!!! UPDATE formularioa bidaltzean, metodoa aldatu beharko dugu!!
+
+
+!!! tip "with() direktiba"
+    Ikusi duzuenez, oraingo honetan redirect() egitean with() direktiba erabili dugu, horrek mezua bidaliko du hurrengo orrira jakiteko updatea ondo egin den ala ez. Baina horretarako, orrian mezua bistaratuko dugu:
+
+        ´´´ 
+        @if (session('status'))
+            <p class="status">{{ session('status') }}</p>
+        @endif
+        ´´´
+
 
 ## 5. Ikasle bat ezabatzea
 
@@ -280,6 +305,9 @@ public function destroy(Student $student): RedirectResponse
 @endsection
 ```
 
+!!! warning " @method('DELETE')"
+    Fijatu hemen ere, metodoa aldatu dugula, DELETE formularioa bidaltzean, metodoa aldatu beharko dugu!!
+
 ## Ibilbideak resource
 
 Ruta guztiak ez izateko, Laravelen aukera ematen digu resource bista guztiak elkarrekin izateko:
@@ -295,7 +323,7 @@ Route::resource('students', StudentController::class);
 ```
 
 !!! Warning Baieztapen pantaila
-    Aurreko abidibean ikusten duzuen moduan delete baieztapen pantaila aparte jarri behar izan dugu, rosourcek ez bait du egiten, gainontzeko guztiak bai.
+    Aurreko abidibean ikusten duzuen moduan delete baieztapen pantaila aparte jarri behar izan dugu, resourcek ez bait du egiten, gainontzeko guztiak bai.
 
 Konprobatu nahi izanez gero erabili:
 
