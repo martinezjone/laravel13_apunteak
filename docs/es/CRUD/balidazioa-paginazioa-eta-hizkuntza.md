@@ -1,224 +1,260 @@
-# Ejemplo escolar
+# TxurdiGest · Paginación, validación, idioma e imágenes
 
-## 1. Paginación
+## Consultas de estudiantes con Eloquent
 
-Laravel creó una forma muy sencilla de paginar en su versión 9. Esta vez, al obtener nuestros estudiantes, en lugar de llamar al método all(), llamaremos al método paginate().
-
-1. En el método index de PupilController, cambiaremos el método all() por el método paginate():
+Incluiremos algunos ejemplos para trabajar con Eloquent. La tabla `students` tiene las columnas `birth_date` y `city`. Calcularemos la edad a partir de la fecha de nacimiento y utilizaremos `city` para buscar por municipio.
 
 ```php
-$pupils = Pupil::paginate();
+use App\Models\Student;
+
+// Obtener todos los estudiantes ordenados por nombre.
+$students = Student::orderBy('name')->get();
+
+// Obtener todos los estudiantes ordenados por nombre, en orden descendente.
+$students = Student::orderBy('name', 'desc')->get();
+
+// Obtener únicamente el nombre y la fecha de nacimiento de todos los estudiantes.
+$students = Student::select('name', 'birth_date')->get();
+
+// Obtener los estudiantes de Bilbao.
+$students = Student::where('city', 'Bilbo')->get();
+
+// Obtener los estudiantes de Bilbao o Basauri.
+$students = Student::where('city', 'Bilbo')
+    ->orWhere('city', 'Basauri')
+    ->get();
+
+// Obtener los estudiantes cuyo nombre contiene «Jon».
+$students = Student::where('name', 'like', '%Jon%')->get();
+
+// Obtener el primer estudiante que cumple la misma condición, ordenado por ID.
+// Si no existe ninguno, el método first() devuelve null.
+$student = Student::where('city', 'Basauri')
+    ->orderBy('id')
+    ->first();
+
+// Contar el número de estudiantes.
+$studentCount = Student::count();
+
+// Obtener los primeros 10 estudiantes, ordenados por ID.
+$students = Student::orderBy('id')->limit(10)->get();
 ```
 
-Con lo anterior solo hemos indicado que queremos obtener los estudiantes por grupos; por defecto, obtendrá los registros de la base de datos de 15 en 15, en nuestro caso los de estudiantes.
+## Paginación
 
-Pero podemos cambiarlo indicando como parámetro del método paginate cuántos registros queremos obtener:
+En el método `StudentController::index()`, sustituye la consulta `Student::all()`. Ordenaremos los estudiantes por nombre y mostraremos como máximo diez por página.
 
 ```php
-$pupils = Pupil::paginate(10);
+public function index(): View
+{
+    $students = Student::orderBy('name')->paginate(10);
+
+    return view('students.index', compact('students'));
+}
 ```
 
-Otro método que podemos usar es orderBy, que podemos combinar con otros métodos, por ejemplo:
+Utiliza la vista existente `resources/views/students/index.blade.php`. El bucle de la lista mostrará los estudiantes de la página actual. Añade esta llamada debajo de la lista para crear los enlaces entre páginas.
+
+```blade
+{{ $students->links() }}
+```
+
+Abre `/students` y prueba el enlace a la segunda página. Para que aparezcan los enlaces debe haber más de diez estudiantes.
+
+### Estilos de paginación
+
+La llamada `links()` crea los enlaces. Las vistas predeterminadas de Laravel utilizan clases de Tailwind para definir su aspecto. En el ejercicio podemos añadir los estilos básicos al archivo `public/css/app.css`, que ya cargamos. Para ello, envuelve la llamada en un elemento con la clase `students-pagination`.
+
+```blade
+<div class="students-pagination">
+    {{ $students->links() }}
+</div>
+```
+
+Añade este CSS para separar la lista de los enlaces y ajustar el tamaño de las flechas.
+
+```css
+.students-pagination {
+    margin-top: 1rem;
+}
+
+.students-pagination svg {
+    width: 1rem;
+    height: 1rem;
+    vertical-align: middle;
+}
+```
+
+## Validación
+
+Ya tenemos preparados los formularios para crear y editar estudiantes. Ahora comprobaremos en el servidor los datos enviados antes de guardarlos en la base de datos.
+
+### 1. Validar un estudiante nuevo
+
+En el archivo `app/Http/Controllers/StudentController.php`, sustituye el método `store()`. Introduce las reglas de validación en el array que pasamos a la llamada `$request->validate()`. Cada clave debe coincidir con el atributo `name` de un campo del formulario.
 
 ```php
-$pupils = Pupil::orderBy('id','desc')->paginate();
+public function store(Request $request): RedirectResponse
+{
+    $validated = $request->validate([
+        'name' => ['required', 'string', 'max:100'],
+        'email' => ['required', 'email', 'max:255', 'unique:students,email'],
+        'birth_date' => ['required', 'date'],
+        'city' => ['required', 'string', 'max:100'],
+    ]);
+
+    Student::create($validated);
+
+    return to_route('students.index');
+}
 ```
 
-2. En la vista index.blade.php pondremos los enlaces de paginación usando la siguiente directiva:
+| Campo | Qué se valida |
+| --- | --- |
+| `name` | Texto obligatorio, de 100 caracteres como máximo. |
+| `email` | Dirección de correo válida y única en la tabla correspondiente. Al editar, se debe aceptar la dirección del registro actual. |
+| `birth_date` | Fecha válida obligatoria. |
+| `city` | Texto obligatorio, de 100 caracteres como máximo. |
+
+Si la validación es correcta, el método `validate()` devuelve el array con los datos validados y lo pasamos a `create()`. Si falla, Laravel devuelve al usuario al formulario, con los mensajes de error y los valores enviados guardados en la sesión. En ese caso no se ejecuta la llamada `create()`.
+
+### 2. Validar el estudiante editado
+
+Añade `use Illuminate\Validation\Rule;` entre las importaciones del controlador. Después, sustituye el método `update()`.
 
 ```php
-{{ $pupils ->links() }}
+public function update(Request $request, Student $student): RedirectResponse
+{
+    $validated = $request->validate([
+        'name' => ['required', 'string', 'max:100'],
+        'email' => [
+            'required',
+            'email',
+            'max:255',
+            Rule::unique('students', 'email')->ignore($student),
+        ],
+        'birth_date' => ['required', 'date'],
+        'city' => ['required', 'string', 'max:100'],
+    ]);
+
+    $student->update($validated);
+
+    return to_route('students.show', $student)->with('status', 'Estudiante guardado.');
+}
 ```
 
-3. Con eso, la paginación ya estará hecha.
+La llamada `ignore($student)` excluye al estudiante que estamos editando al comprobar que el correo electrónico sea único. De este modo, el estudiante puede mantener su propia dirección y, si utiliza la dirección de otro estudiante, la validación fallará.
 
-## 2. Validación
+### 3. Mostrar los mensajes de error en el formulario
 
-Laravel tiene varias funciones que nos ayudarán a validar datos.
+Las vistas de creación y edición comparten `resources/views/students/_form.blade.php`. Puedes elegir una de estas dos formas para mostrar los errores.
 
-Antes que nada, comprobaremos qué datos son obligatorios en nuestra base de datos, qué tipo tienen, etc.
+**Campo por campo.** Añade el bloque `@error` debajo del campo correspondiente. Por ejemplo, en el campo `email`, coloca este bloque después de la etiqueta `<input>`.
 
-![](../../assets/images/Balidazioa%20paginazioa%20eta%20hizkuntza/be04c2230966cf48a0e364ae9578d7fe.jpg)
-
-1. Controlaremos los errores dentro del método store(). Usamos como parámetro del método store() el objeto Request, que recoge todos los datos del formulario. Después, pasamos al método validate() un array donde se especifican los campos del formulario y sus reglas de validación.
-
-Laravel indica que, si en algún momento no se cumple una validación, no se pasará a la siguiente línea de código y se mostrará un error. En cambio, cuando todas las validaciones sean correctas, se continuará.
-
-En nuestro caso, escribiremos esto en el método store() para validar todos nuestros datos:
-
-```php
-$validated = $request->validate([
-    'name' => 'required|string|max:75',
-    'age' => 'required|integer|min:0',
-    'phone' => 'required|string|max:20',
-    'address' => 'required|string|max:75',
-]);
-
-Pupil::create($validated);
-```
-
-Mostrar los errores en mensajes
-
-2. Ahora veremos nuestros formularios. En ellos imprimiremos mensajes cuando haya errores de validación definidos en nuestros controladores para los campos del formulario.
-
-3. Antes de empezar a validar los formularios, añadiremos código CSS a todas nuestras vistas para dar estilo a los mensajes de error.
-```html
-p { color: red; }
-```
-
-Validar el formulario en la vista de estudiantes
-
-4. En la vista create.blade.php añadiremos todas las validaciones.
-
-En el campo Nombre y apellidos situado debajo del elemento Input, añadiremos el código de validación de ese campo con la directiva que nos ofrece Blade. La opción @error permite imprimir el mensaje de error correspondiente a ese campo.
-
-```php
-@error('name')
-    <p class="error-message">{{ $message }}</p>
+```blade
+@error('email')
+    <p class="error" role="alert">{{ $message }}</p>
 @enderror
 ```
 
-5. Añadiremos al input el método old(), una directiva de Blade. Así conseguiremos conservar el dato introducido antes de la validación.
+Repite el bloque en los demás campos, sustituyendo `email` por `name`, `birth_date` o `city`.
 
-```php
-<input type="text" name="name" placeholder="Izena" value="{{ old('name') }}">
-```
+**Todos los errores en una lista.** Coloca este bloque al principio de `_form.blade.php`, antes del primer campo.
 
-6. Haremos lo mismo con el campo de edad:
-
-```php
-<label>Adina:</label>
-
-<input type="text" name="age" placeholder="Adina" value="{{ old('age') }}">
-
-@error('age')
-    <p class="error-message">{{ $message }}</p><br>
-@enderror
-```
-
-7. También conservaremos el teléfono y la dirección introducidos:
-
-```php
-<label>Telefonoa:</label>
-<input type="text" name="phone" placeholder="Telefonoa" value="{{ old('phone') }}">
-<label>Helbidea:</label>
-<input type="text" name="address" placeholder="Helbidea" value="{{ old('address') }}">
-```
-
-8. ¿Qué ocurre si hacemos la validación al editar? En ese caso, la primera vez que accedamos al formulario queremos obtener el dato de la base de datos y, si hay un error, el valor que nos devuelve el método old. Para hacerlo, pasaremos un segundo parámetro al método old:
-
-```php
-<label>Telefonoa:</label>
-
-<input type="text" name="phone" placeholder="Telefonoa" value="{{ old('phone', $pupil->phone) }}">
-```
-
-Como vemos, los mensajes aparecerán en inglés. Si queremos cambiarlo, tendremos que cambiar el idioma.
-
-9. Hay otra forma de mostrar todos los errores desde el principio:
-
-```php
+```blade
 @if ($errors->any())
-    Errors:
-
-    <ul>
+    <ul class="error" role="alert">
         @foreach ($errors->all() as $error)
-
-         <li>{{ $error }}</li>
-
+            <li>{{ $error }}</li>
         @endforeach
-
     </ul>
-
 @endif
 ```
 
-## 3. Idioma
+La llamada `old('email', $student->email ?? '')` de la vista recupera la dirección del último envío. Al abrir el formulario por primera vez, muestra la dirección del estudiante al editar y queda vacía al crear uno nuevo.
 
-Al probar los mensajes de error de nuestro formulario, veremos que aparecen en inglés. Para cambiarlo, debemos configurar el idioma en Laravel.
+## Idioma
 
-1. Publicar los archivos de idioma
+### Mensajes de validación en euskera
 
-Ejecuta en el terminal:
+Al probar el formulario, los mensajes de validación aparecerán en inglés de forma predeterminada. Utilizaremos Laravel-Lang para instalar las traducciones al euskera de los mensajes de Laravel. [Laravel-Lang · Idiomas disponibles](https://laravel-lang.com/available-locales)
 
-```bash
-php artisan lang:publish
-```
-
-Esto creará una carpeta en en dentro de lang.
-
-2. Instalar los idiomas
-
-No tenemos que copiarlos y traducirlos manualmente; es más fácil añadir los idiomas usando Laravel-Lang:
+**1. Instalar las traducciones.** Ejecuta este comando en la raíz del proyecto.
 
 ```bash
-composer require laravel-lang/common --dev
+composer require --dev laravel-lang/lang
+php artisan lang:add eu
 ```
 
-Después añadimos los idiomas que queramos:
+El comando `lang:add eu` crea la carpeta `lang/eu`, incluido el archivo `validation.php`. Si también quieres editar los archivos en inglés, puedes utilizar `php artisan lang:publish`. [Laravel-Lang · Instalar traducciones](https://laravel-lang.com/translations)
 
-```bash
-php artisan lang:add es    // Gaztelera
-
-php artisan lang:add eu    // Euskara
-```
-
-Esto creará las carpetas lang/es y lang/eu completamente traducidas.
-
-3. Indicar a Laravel qué idioma debe usar
-
-En el archivo .env cambiaremos lo siguiente:
+**2. Elegir el idioma de la aplicación.** Cambia estos valores en el archivo `.env`.
 
 ```dotenv
 APP_LOCALE=eu
-
-APP_FALLBACK_LOCALE=eu
+APP_FALLBACK_LOCALE=en
 ```
 
-Después de esto, la aplicación estará en euskera.
+Si quieres utilizar el español como idioma alternativo, ejecuta `php artisan lang:add es` y establece `APP_FALLBACK_LOCALE=es`. Si la configuración está almacenada en caché, ejecuta `php artisan config:clear`. [Laravel · Configuración del idioma](https://laravel.com/docs/13.x/localization#configuring-the-locale)
 
-4. Personalizar los nombres de los campos de los formularios
-
-En los mensajes de validación, Laravel usa automáticamente los nombres de los campos de los formularios (name, email, izen\_abizen, etc.).
-
-Si queremos que estos campos se muestren de forma más “amable”,
-
-iremos al archivo lang/eu/validation.php y los escribiremos en la sección attributes, situada al final:
+**3. Personalizar los nombres de los campos.** En el archivo `lang/eu/validation.php`, añade estos nombres dentro de la sección `attributes` que ya existe.
 
 ```php
 'attributes' => [
-'izen\_abizen' => 'Izen Abizenak',
-'email' => 'Posta Elektronikoa',
-'password' => 'Pasahitza',
-'name' => 'Izena',
+    'name' => 'nombre y apellidos',
+    'email' => 'correo electrónico',
+    'birth_date' => 'fecha de nacimiento',
+    'city' => 'ciudad',
+],
+```
+
+Si el mensaje contiene `:attribute`, Laravel colocará el nombre correspondiente en su lugar. Prueba el formulario de nuevo con una dirección de correo electrónico que ya hayas utilizado. Para traducir textos escritos directamente en las plantillas Blade, utiliza las claves de traducción de la siguiente sección.
+
+### Pasar los textos de la interfaz al archivo de traducciones
+
+En lugar de escribir directamente «Guardar» como texto de interfaz, usaremos una clave de traducción. Las claves se escribirán en inglés. Para empezar, añade `lang/eu/ui.php`:
+
+```php
+<?php
+
+return [
+    'home' => 'Hasiera',
+    'students' => 'Ikasleak',
+    'teachers' => 'Irakasleak',
+    'modules' => 'Moduluak',
+    'save' => 'Gorde',
+    'cancel' => 'Utzi',
+    'student_saved' => 'Ikaslea gorde da.',
 ];
 ```
 
-Así, los mensajes de error aparecerán traducidos y con el formato adecuado.
-
-No hay que hacer nada más (ni actualizar JSON ni volver a cargar nada).
-
-5. Idioma de reserva recomendado
-
-Si también está instalado el español, puede ser recomendable:
-
-```dotenv
-APP_FALLBACK_LOCALE=es
-```
-
-Así, si falta algún texto en euskera, se usará el español y no el inglés.
-
-## Resumen
-
-```bash
-php artisan lang:publish
-composer require laravel-lang/common --dev
-php artisan lang:add es, php artisan lang:add eu
-```
-
+En el archivo `lang/es/ui.php`, utiliza las mismas claves:
 
 ```php
-.env → APP\_LOCALE=eu
+<?php
+
+return [
+    'home' => 'Inicio',
+    'students' => 'Alumnado',
+    'teachers' => 'Profesorado',
+    'modules' => 'Módulos',
+    'save' => 'Guardar',
+    'cancel' => 'Cancelar',
+    'student_saved' => 'Se ha guardado el registro del alumno.',
+];
 ```
 
-validation.php → personalizar los nombres de los campos en la sección attributes
+Por ejemplo, sustituye el botón por `<button type="submit">{{ __('ui.save') }}</button>`. Al guardar el estudiante, utiliza `->with('status', __('ui.student_saved'))`. Prueba la traducción desde Tinker sin cambiar permanentemente la configuración:
+
+```php
+__('ui.save', [], 'eu');
+__('ui.save', [], 'es');
+```
+
+En clase, pasa los textos de navegación y los títulos a sus claves correspondientes. El archivo en castellano es un ejemplo para añadir un segundo idioma. El idioma predeterminado de la interfaz del ejercicio es el euskera.
+
+
+
+[Laravel 13 · Paginación](https://laravel.com/docs/13.x/pagination) · [Validación](https://laravel.com/docs/13.x/validation) · [Idioma](https://laravel.com/docs/13.x/localization)
+
+[Anterior · Relación N:M y matrículas](erlazioak-n-m.md)

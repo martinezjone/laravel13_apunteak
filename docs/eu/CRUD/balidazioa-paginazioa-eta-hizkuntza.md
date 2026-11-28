@@ -1,54 +1,165 @@
 # TxurdiGest · Paginazioa, balidazioa, hizkuntza eta irudiak
 
-## 1. Paginazioa
+## Ikasleen kontsultak Eloquentekin
 
-`StudentController::index()` metodoan ordezkatu `Student::all()` kontsulta:
+Eloquentekin egiteko adibide batzuk jarriko ditugu. `students` taulak `birth_date` eta `city` zutabeak ditu. Adina jaiotze-datatik kalkulatuko dugu, eta udalerriaren arabera bilatzeko `city` erabiliko dugu.
 
 ```php
-$students = Student::query()->orderBy('name')->orderBy('id')->paginate(10);
+use App\Models\Student;
+
+// Ikasle guztiak izenaren arabera ordenatu.
+$students = Student::orderBy('name')->get();
+
+// Ikasle guztiak izenaren arabera ordenatu, orden desc.
+$students = Student::orderBy('name', 'desc')->get();
+
+// Ikasle guztien izena eta jaiotze-data bakarrik eskuratu.
+$students = Student::select('name', 'birth_date')->get();
+
+// Bilboko ikasleak eskuratu.
+$students = Student::where('city', 'Bilbo')->get();
+
+// Bilboko edo Basauriko ikasleak eskuratu.
+$students = Student::where('city', 'Bilbo')
+    ->orWhere('city', 'Basauri')
+    ->get();
+
+// Izenean «Jon» duten ikasleak eskuratu.
+$students = Student::where('name', 'like', '%Jon%')->get();
+
+// Baldintza bera betetzen duen lehen ikaslea eskuratu, IDaren arabera.
+// Bat ere ez badago, first() metodoak null itzultzen du.
+$student = Student::where('city', 'Basauri')
+    ->orderBy('id')
+    ->first();
+
+// Ikasle kopurua zenbatu.
+$studentCount = Student::count();
+
+// Lehen 10 ikasleak eskuratu, IDaren arabera.
+$students = Student::orderBy('id')->limit(10)->get();
 ```
 
-`paginate(10)` metodoak orriko hamar ikasle berreskuratzen ditu. Izen bera duten ikasleak IDaren arabera ordenatzen dira. Gehitu ondokoa `resources/views/students/index.blade.php` fitxategian, zerrendaren azpian:
+## Paginazioa
+
+`StudentController::index()` metodoan, ordezkatu `Student::all()` kontsulta. Ikasleak izenaren arabera ordenatuko ditugu, orriko gehienez hamar erakusteko.
+
+```php
+public function index(): View
+{
+    $students = Student::orderBy('name')->paginate(10);
+
+    return view('students.index', compact('students'));
+}
+```
+
+Erabili lehendik dugun `resources/views/students/index.blade.php` bista. Zerrendako begiztak oraingo orriko ikasleak erakutsiko ditu. Gehitu dei hau zerrendaren azpian, orrien arteko estekak sortzeko.
 
 ```blade
-{{ $students->links('pagination.simple') }}
+{{ $students->links() }}
 ```
 
-Ariketan CSS propioa erabili dugu. Sortu `resources/views/pagination/simple.blade.php` izeneko bista estekak euskaraz eta Tailwinden beharrik gabe erakusteko:
+Ireki `/students` eta probatu bigarren orriko esteka. Estekak agertzeko, hamar ikasle baino gehiago egon behar dira.
+
+### Paginazioaren estiloak
+
+`links()` deiak estekak sortzen ditu. Laravelen bista lehenetsiak Tailwind klaseak erabiltzen ditu itxura emateko. Ariketan, oinarrizko estiloak lehendik kargatzen dugun `public/css/app.css` fitxategian gehi ditzakegu. Horretarako, bildu deia `students-pagination` klasea duen elementu batean.
 
 ```blade
-@if ($paginator->hasPages())
-    <nav class="pagination" aria-label="Paginazioa">
-        @if ($paginator->previousPageUrl())
-            <a href="{{ $paginator->previousPageUrl() }}" rel="prev">Aurrekoa</a>
-        @endif
-        <span>{{ $paginator->currentPage() }} / {{ $paginator->lastPage() }}</span>
-        @if ($paginator->nextPageUrl())
-            <a href="{{ $paginator->nextPageUrl() }}" rel="next">Hurrengoa</a>
-        @endif
-    </nav>
-@endif
+<div class="students-pagination">
+    {{ $students->links() }}
+</div>
 ```
 
-Bista hau `paginate()` itzultzen duen orri kopurua dakien paginadorearekin erabiltzen da. Konprobatu bigarren orria seederrak sortutako ikasleekin. Bilaketa bat gehitzen baduzu, `->withQueryString()` erabil dezakezu iragazkia orri batetik bestera mantentzeko.
+Gehitu CSS hau zerrendaren eta esteken artean tartea uzteko eta gezien tamaina doitzeko.
 
-## 2. Balidazioa
+```css
+.students-pagination {
+    margin-top: 1rem;
+}
 
-TxurdiGestek hasieratik erabiltzen du `$request->validate()`. Hemen bere portaera aztertuko dugu. $request objektutik jasotako eremu guztien ordez, metodotik itzulitako eremu baliozkotuak bakarrik pasatzen zaizkie `create()` eta `update()` metodoei.
+.students-pagination svg {
+    width: 1rem;
+    height: 1rem;
+    vertical-align: middle;
+}
+```
+
+## Balidazioa
+
+Ikasleak sortzeko eta editatzeko formularioak prest ditugu. Orain, zerbitzarian egiaztatuko ditugu bidalitako datuak, datu-basean gorde aurretik.
+
+### 1. Ikasle berria balidatu
+
+`app/Http/Controllers/StudentController.php` fitxategian, ordezkatu `store()` metodoa. Jarri balidazio-arauak `$request->validate()` deiari pasatzen diogun arrayan. Gako bakoitzak formularioko eremu baten `name` atributuarekin bat egin behar du.
+
+```php
+public function store(Request $request): RedirectResponse
+{
+    $validated = $request->validate([
+        'name' => ['required', 'string', 'max:100'],
+        'email' => ['required', 'email', 'max:255', 'unique:students,email'],
+        'birth_date' => ['required', 'date'],
+        'city' => ['required', 'string', 'max:100'],
+    ]);
+
+    Student::create($validated);
+
+    return to_route('students.index');
+}
+```
 
 | Eremua | Zer egiaztatzen da |
 | --- | --- |
 | `name` | Derrigorrezko testua, 100 karaktere gehienez. |
 | `email` | Helbide elektroniko balioduna eta dagokion taulan bakarra. Edizioan, uneko erregistroaren helbidea onartu behar da. |
-| `code` | Modulu-kode derrigorrezkoa eta bakarra, gehienez 20 karakterekoa. |
-| `teacher_id` | Existitzen den irakasle baten IDa. |
-| `module_id.*` | Bidalitako ID bakoitza osoa eta bakarra da zerrendan, eta modulu bati dagokio. |
+| `birth_date` | Derrigorrezko data balioduna. |
+| `city` | Derrigorrezko testua, 100 karaktere gehienez. |
 
-`Rule::unique('students', 'email')->ignore($student)` erabiltzean, salbuespena ibilbidetik kargatutako ikaslea da. Horrela, Jonen izena bakarrik aldatzeak ez du bikoiztasun-errorerik ematen. Migrazioetako `unique()` murriztapenek datu-basean ere bermatzen dute bakartasuna.
+Balidazioa ondo badoa, `validate()` metodoak balidatutako datuen arraya itzultzen du eta `create()` deiari pasatzen diogu. Huts egiten badu, Laravelek formulariora itzultzen du erabiltzailea, errore-mezuak eta bidalitako balioak saioan gordeta. Kasu horretan, `create()` deia ez da exekutatzen.
 
-Balidazioak huts egiten badu, Laravelek formulariora itzultzen du erabiltzailea. `@error('email')` direktibak eremuaren mezua erakusten du, eta `old('email', $student->email ?? '')` deiak bidalitako balioa leheneratzen du. Balidatu gabeko hasierako edizioan, bigarren argumentuko balioa erakutsiko da.
+### 2. Editatutako ikaslea balidatu
 
-Akats guztiak batera erakutsi nahi badituzu, jarri kode hau formularioaren hasieran. Eremuen azpiko mezuek errorea non gertatu den adierazten dute.
+Gehitu `use Illuminate\Validation\Rule;` kontroladoreko inportazioen artean. Ondoren, ordezkatu `update()` metodoa.
+
+```php
+public function update(Request $request, Student $student): RedirectResponse
+{
+    $validated = $request->validate([
+        'name' => ['required', 'string', 'max:100'],
+        'email' => [
+            'required',
+            'email',
+            'max:255',
+            Rule::unique('students', 'email')->ignore($student),
+        ],
+        'birth_date' => ['required', 'date'],
+        'city' => ['required', 'string', 'max:100'],
+    ]);
+
+    $student->update($validated);
+
+    return to_route('students.show', $student)->with('status', 'Ikaslea gorde da.');
+}
+```
+
+`ignore($student)` deiak editatzen ari garen ikaslea baztertzen du emailaren bakartasuna egiaztatzean. Horrela, ikasleak bere helbidea mantendu dezake, eta beste ikasle baten helbidea erabiltzen badu, balidazioak huts egingo du.
+
+### 3. Errore-mezuak formularioan erakutsi
+
+Sortzeko eta editatzeko bistek `resources/views/students/_form.blade.php` partekatzen dute. Aukeratu erroreak erakusteko bi modu hauetako bat.
+
+**Eremuz eremu.** Gehitu `@error` blokea dagokion sarreraren azpian. Adibidez, `email` eremuan, jarri bloke hau `<input>` etiketaren ondoren.
+
+```blade
+@error('email')
+    <p class="error" role="alert">{{ $message }}</p>
+@enderror
+```
+
+Errepikatu blokea gainerako eremuetan, `email` gakoaren ordez `name`, `birth_date` edo `city` erabilita.
+
+**Errore guztiak zerrenda batean.** Jarri bloke hau `_form.blade.php` fitxategiaren hasieran, lehen eremuaren aurretik.
 
 ```blade
 @if ($errors->any())
@@ -60,55 +171,44 @@ Akats guztiak batera erakutsi nahi badituzu, jarri kode hau formularioaren hasie
 @endif
 ```
 
-Gelan, probatu helbide elektroniko bikoiztu batekin eta editatu ikasle bat posta aldatu gabe. Nabigatzaileko `required` edo `type="email"` atributuek balio bat bidaltzea eragozten badute, erabili aldi baterako `novalidate` formularioan zerbitzariko mezuak ikusteko.
+Bistako `old('email', $student->email ?? '')` deiak azken bidalketako helbidea berreskuratzen du. Formularioa lehen aldiz irekitzean, ikaslearen helbidea erakusten du edizioan, eta hutsik uzten du ikasle berria sortzean.
 
-## 3. Hizkuntza
+## Hizkuntza
 
 ### Balidazio-mezuak euskaraz
 
+Formularioa probatzean, balidazio-mezuak ingelesez agertuko dira lehenetsita. Laravel-Lang erabiliko dugu Laravelen mezuen euskarazko itzulpenak instalatzeko. [Laravel-Lang · Hizkuntzak](https://laravel-lang.com/available-locales)
+
+**1. Instalatu itzulpenak.** Exekutatu proiektuaren erroan.
+
 ```bash
-php artisan lang:publish
+composer require --dev laravel-lang/lang
+php artisan lang:add eu
 ```
 
-Ziurtatu `.env` fitxategian `APP_LOCALE=eu` eta `APP_FALLBACK_LOCALE=en` daudela. Sortu `lang/eu/validation.php`. Hona hemen ariketako arauetarako hiztegia, irudien ataleko arauak barne:
+`lang:add eu` komandoak `lang/eu` karpeta sortzen du, `validation.php` fitxategia barne. Ingelesezko fitxategiak ere editatu nahi badituzu, `php artisan lang:publish` erabil dezakezu. [Laravel-Lang · Itzulpenak instalatu](https://laravel-lang.com/translations)
+
+**2. Aukeratu aplikazioaren hizkuntza.** Aldatu balio hauek `.env` fitxategian.
+
+```dotenv
+APP_LOCALE=eu
+APP_FALLBACK_LOCALE=en
+```
+
+Gaztelania ordezko hizkuntza gisa erabili nahi baduzu, exekutatu `php artisan lang:add es` eta jarri `APP_FALLBACK_LOCALE=es`. Konfigurazioa cachean badago, exekutatu `php artisan config:clear`. [Laravel · Hizkuntzaren konfigurazioa](https://laravel.com/docs/13.x/localization#configuring-the-locale)
+
+**3. Pertsonalizatu eremuen izenak.** `lang/eu/validation.php` fitxategian, gehitu izen hauek lehendik dagoen `attributes` atalera.
 
 ```php
-<?php
-
-return [
-    'required' => ':attribute eremua bete behar da.',
-    'string' => ':attribute eremuak testua izan behar du.',
-    'email' => 'Idatzi baliozko helbide elektroniko bat.',
-    'max' => [
-        'string' => ':attribute eremuak gehienez :max karaktere izan ditzake.',
-        'file' => 'Fitxategiak gehienez :max KB izan ditzake.',
-    ],
-    'between' => [
-        'numeric' => ':attribute eremuak :min eta :max artekoa izan behar du.',
-    ],
-    'unique' => ':attribute hori dagoeneko erabilita dago.',
-    'integer' => ':attribute eremuak zenbaki osoa izan behar du.',
-    'exists' => 'Hautatutako :attribute ez da existitzen.',
-    'array' => ':attribute eremuak zerrenda bat izan behar du.',
-    'list' => ':attribute eremuak zerrenda ordenatua izan behar du.',
-    'distinct' => ':attribute ezin da errepikatu.',
-    'image' => 'Aukeratu irudi-fitxategi bat.',
-    'mimes' => 'Aukeratu formatu hauetako fitxategi bat: :values.',
-    'uploaded' => 'Ezin izan da fitxategia igo.',
-    'attributes' => [
-        'name' => 'izena',
-        'email' => 'helbide elektronikoa',
-        'code' => 'kodea',
-        'teacher_id' => 'irakaslea',
-        'module_id' => 'moduluen hautapena',
-        'module_id.*' => 'modulua',
-        'grade' => 'kalifikazioa',
-        'photo_path' => 'argazkia',
-    ],
-];
+'attributes' => [
+    'name' => 'izen-abizenak',
+    'email' => 'helbide elektronikoa',
+    'birth_date' => 'jaiotze-data',
+    'city' => 'udalerria',
+],
 ```
 
-Exekutatu `php artisan config:clear` eta probatu berriz posta bikoiztua. Mezuak euskaraz agertu behar du, nahiz eta zutabearen eta formulario-eremuaren izen teknikoa `email` izan.
+Mezuak `:attribute` badu, Laravelek dagokion izena jarriko du haren lekuan. Probatu berriro formularioa lehendik erabilitako helbide elektroniko batekin. Blade txantiloietan zuzenean idatzitako testuak itzultzeko, erabili hurrengo ataleko itzulpen-gakoak.
 
 ### Interfazeko testuak itzulpen-fitxategira eraman
 
@@ -153,146 +253,8 @@ __('ui.save', [], 'es');
 
 Gelan, eraman nabigazioko testuak eta izenburuak dagozkien gakoetara. Gaztelaniazko fitxategia bigarren hizkuntza gehitzeko adibidea da. Ariketaren interfazearen lehenetsitako hizkuntza euskara da.
 
-## 4. Aukerako hedapena · Ikaslearen argazkia
 
-Gelan, erabili probako irudi asmatuak. Ariketa honetan `public` diskoa erabiliko dugu; disko horretako argazkiak URL zuzena duen edonork ikus ditzake.
 
-```bash
-php artisan make:migration add_photo_path_to_students_table --table=students
-```
-
-```php
-public function up(): void
-{
-    Schema::table('students', function (Blueprint $table) {
-        $table->string('photo_path')->nullable();
-    });
-}
-
-public function down(): void
-{
-    Schema::table('students', function (Blueprint $table) {
-        $table->dropColumn('photo_path');
-    });
-}
-```
-
-```bash
-php artisan migrate
-php artisan storage:link
-php artisan make:controller StudentPhotoController --invokable
-```
-
-`routes/web.php` fitxategian gehitu inportazioa eta ibilbidea:
-
-```php
-use App\Http\Controllers\StudentPhotoController;
-
-Route::post('/students/{student}/photo', StudentPhotoController::class)
-    ->name('students.photo.store');
-```
-
-`app/Http/Controllers/StudentPhotoController.php`
-
-```php
-<?php
-
-namespace App\Http\Controllers;
-
-use App\Models\Student;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\ValidationException;
-use Throwable;
-
-class StudentPhotoController extends Controller
-{
-    public function __invoke(Request $request, Student $student): RedirectResponse
-    {
-        $request->validate([
-            'photo_path' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-        ]);
-
-        $newPath = $request->file('photo_path')->store('students', 'public');
-
-        if ($newPath === false) {
-            throw ValidationException::withMessages([
-                'photo_path' => 'Ezin izan da argazkia gorde.',
-            ]);
-        }
-
-        try {
-            $previousPath = DB::transaction(function () use ($student, $newPath) {
-                $lockedStudent = Student::query()->lockForUpdate()->findOrFail($student->id);
-                $previousPath = $lockedStudent->photo_path;
-                $lockedStudent->photo_path = $newPath;
-                $lockedStudent->save();
-
-                return $previousPath;
-            });
-        } catch (Throwable $exception) {
-            Storage::disk('public')->delete($newPath);
-
-            throw $exception;
-        }
-
-        if ($previousPath !== null) {
-            Storage::disk('public')->delete($previousPath);
-        }
-
-        return to_route('students.show', $student)->with('status', 'Argazkia gorde da.');
-    }
-}
-```
-
-Gehitu argazki-formularioa `students/edit.blade.php` fitxategian, ikaslearen datuen formularioa itxi eta gero:
-
-```blade
-<h2>Ikaslearen argazkia</h2>
-<form method="POST" enctype="multipart/form-data" action="{{ route('students.photo.store', $student) }}">
-    @csrf
-    <label for="photo_path">Argazkia</label>
-    <input type="file" id="photo_path" name="photo_path" accept="image/jpeg,image/png,image/webp" required>
-    @error('photo_path')
-        <p class="error">{{ $message }}</p>
-    @enderror
-    <button type="submit">Igo argazkia</button>
-</form>
-```
-
-Gehitu irudia ikaslearen fitxan:
-
-```blade
-@if ($student->photo_path)
-    <img src="{{ asset('storage/' . $student->photo_path) }}" alt="{{ $student->name }} · Argazkia" width="160">
-@endif
-```
-
-Ikaslea ezabatzean argazkia ere kentzeko, gehitu `use Illuminate\Support\Facades\DB;` eta `use Illuminate\Support\Facades\Storage;` `StudentController` fitxategian eta ordezkatu `destroy()` metodoa:
-
-```php
-public function destroy(Student $student): RedirectResponse
-{
-    $photoPath = DB::transaction(function () use ($student) {
-        $lockedStudent = Student::query()->lockForUpdate()->findOrFail($student->id);
-        $photoPath = $lockedStudent->photo_path;
-        $lockedStudent->delete();
-
-        return $photoPath;
-    });
-
-    if ($photoPath !== null) {
-        Storage::disk('public')->delete($photoPath);
-    }
-
-    return to_route('students.index')->with('status', 'Ikaslea ezabatu da.');
-}
-```
-
-`photo_path` zutabean bidea gordetzen da; fitxategia diskoan gordetzen da. Probatu irudi bat igotzen, beste batekin ordezkatzen eta ikaslea ezabatzen. Erabili 2 MB baino gehiagoko irudi bat ere, balidazioa egiaztatzeko.
-
-[Laravel 13 · Paginazioa](https://laravel.com/docs/13.x/pagination) · [Balidazioa](https://laravel.com/docs/13.x/validation) · [Hizkuntza](https://laravel.com/docs/13.x/localization) · [Fitxategiak](https://laravel.com/docs/13.x/filesystem)
+[Laravel 13 · Paginazioa](https://laravel.com/docs/13.x/pagination) · [Balidazioa](https://laravel.com/docs/13.x/validation) · [Hizkuntza](https://laravel.com/docs/13.x/localization) 
 
 [Aurrekoa · N:M erlazioa eta matrikulak](erlazioak-n-m.md)
