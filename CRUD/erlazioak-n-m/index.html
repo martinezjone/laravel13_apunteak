@@ -2736,6 +2736,7 @@
 </code></pre></div>
 <p>Eloquentek <code>module_student</code> izena ondorioztatzen du bi modeloen izen singularrak ordena alfabetikoan elkartuta.</p>
 <h2 id="matrikulen-seederra">Matrikulen seederra</h2>
+<p>Seederra exekutatu aurretik, ziurtatu <code>DWS</code> eta <code>DWC</code> kodeko moduluak sortuta dituzula. Behar izanez gero, sortu moduluen CRUDeko formularioan eta esleitu irakasle bat bakoitzari.</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span class="w"> </span>EnrollmentSeeder
 </code></pre></div>
 <p><code>database/seeders/EnrollmentSeeder.php</code></p>
@@ -2773,7 +2774,7 @@
     @endforelse
 &lt;/ul&gt;
 </code></pre></div>
-<p><code>ModuleController::show()</code> metodoan ordezkatu <code>$module-&gt;load('teacher');</code> lerroa <code>$module-&gt;load(['teacher', 'students']);</code> lerroarekin. Gehitu moduluaren fitxan:</p>
+<p><code>ModuleController::show()</code> metodoan, gehitu <code>$module-&gt;load(['teacher', 'students']);</code> lerroa <code>return</code> aurretik. Gehitu moduluaren fitxan:</p>
 <div class="highlight"><pre><span></span><code>&lt;h2&gt;Matrikulatutako ikasleak&lt;/h2&gt;
 &lt;ul&gt;
     @forelse ($module-&gt;students as $student)
