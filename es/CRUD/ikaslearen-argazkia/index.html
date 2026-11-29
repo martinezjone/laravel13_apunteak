@@ -29,7 +29,7 @@
     
     
       
-        <title>Ikaslearen argazkia - DWS Apuntes de Laravel 13 - 2026-2027</title>
+        <title>Imagen del estudiante - DWS Apuntes de Laravel 13 - 2026-2027</title>
       
     
     
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#txurdigest-foto-del-estudiante" class="md-skip">
+        <a href="#txurdigest-imagen-del-estudiante" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Ikaslearen argazkia
+              Imagen del estudiante
             
           </span>
         </div>
@@ -1896,7 +1896,7 @@
   <span class="md-ellipsis">
     
   
-    Ikaslearen argazkia
+    Imagen del estudiante
   
 
     
@@ -1914,7 +1914,7 @@
   <span class="md-ellipsis">
     
   
-    Ikaslearen argazkia
+    Imagen del estudiante
   
 
     
@@ -2706,7 +2706,7 @@
 
 
 
-<h1 id="txurdigest-foto-del-estudiante">TxurdiGest · Foto del estudiante</h1>
+<h1 id="txurdigest-imagen-del-estudiante">TxurdiGest · Imagen del estudiante</h1>
 <p>Al crear o editar un estudiante, podremos subir una foto de forma opcional. Guardaremos el archivo en el disco <code>public</code> de Laravel y en la base de datos almacenaremos únicamente su ruta relativa, por ejemplo, <code>students/abc123.jpg</code>.</p>
 <h2 id="1-preparar-la-base-de-datos-y-el-disco-publico">1. Preparar la base de datos y el disco público</h2>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>add_photo_path_to_students_table<span class="w"> </span>--table<span class="o">=</span>students
@@ -2761,7 +2761,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>storage:link
 <p>En el archivo <code>resources/views/students/show.blade.php</code>, añade:</p>
 <div class="highlight"><pre><span></span><code>@if ($student-&gt;photo_path)
     &lt;img src=&quot;{{ asset(&#39;storage/&#39; . $student-&gt;photo_path) }}&quot;
-        alt=&quot;Foto del estudiante {{ $student-&gt;name }}&quot; width=&quot;160&quot;&gt;
+        alt=&quot;Imagen del estudiante {{ $student-&gt;name }}&quot; width=&quot;160&quot;&gt;
 @endif
 </code></pre></div>
 <h2 id="5-sustituir-o-eliminar-la-foto">5. Sustituir o eliminar la foto</h2>
