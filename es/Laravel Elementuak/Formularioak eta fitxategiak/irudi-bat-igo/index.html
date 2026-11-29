@@ -1453,10 +1453,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#anadir-un-campo-nuevo-en-la-tabla-ikasles" class="md-nav__link">
+  <a href="#preparar-el-almacenamiento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Añadir un campo nuevo (en la tabla ikasles)
+        Preparar el almacenamiento
       
     </span>
   </a>
@@ -1464,10 +1464,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#almacenamiento-de-archivos" class="md-nav__link">
+  <a href="#enviar-el-archivo-desde-el-formulario" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Almacenamiento de archivos
+        Enviar el archivo desde el formulario
       
     </span>
   </a>
@@ -1475,10 +1475,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#subir-una-imagen-vista-y-controlador-storage" class="md-nav__link">
+  <a href="#guardar-el-archivo-y-su-ruta" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Subir una imagen (vista y controlador) - Storage
+        Guardar el archivo y su ruta
       
     </span>
   </a>
@@ -1486,10 +1486,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#subir-una-imagen-controlador-move" class="md-nav__link">
+  <a href="#mostrar-la-foto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Subir una imagen (controlador) - move
+        Mostrar la foto
       
     </span>
   </a>
@@ -1971,6 +1971,34 @@
     
   
     Relaciones (N-M)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CRUD/ikaslearen-argazkia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ikaslearen argazkia
   
 
     
@@ -2616,10 +2644,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#anadir-un-campo-nuevo-en-la-tabla-ikasles" class="md-nav__link">
+  <a href="#preparar-el-almacenamiento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Añadir un campo nuevo (en la tabla ikasles)
+        Preparar el almacenamiento
       
     </span>
   </a>
@@ -2627,10 +2655,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#almacenamiento-de-archivos" class="md-nav__link">
+  <a href="#enviar-el-archivo-desde-el-formulario" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Almacenamiento de archivos
+        Enviar el archivo desde el formulario
       
     </span>
   </a>
@@ -2638,10 +2666,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#subir-una-imagen-vista-y-controlador-storage" class="md-nav__link">
+  <a href="#guardar-el-archivo-y-su-ruta" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Subir una imagen (vista y controlador) - Storage
+        Guardar el archivo y su ruta
       
     </span>
   </a>
@@ -2649,10 +2677,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#subir-una-imagen-controlador-move" class="md-nav__link">
+  <a href="#mostrar-la-foto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Subir una imagen (controlador) - move
+        Mostrar la foto
       
     </span>
   </a>
@@ -2677,69 +2705,50 @@
 
 
 <h1 id="subir-una-imagen">Subir una imagen</h1>
-<h2 id="anadir-un-campo-nuevo-en-la-tabla-ikasles">Añadir un campo nuevo (en la tabla ikasles)</h2>
-<p>Para subir la foto del alumno utilizaremos el ejemplo que hemos desarrollado hasta ahora. Para ello, modificaremos la tabla pupils de nuestra base de datos añadiendo un nuevo campo llamado "photo".</p>
-<p>Recuerda que para hacerlo hay que crear una nueva migración. Esta vez también utilizaremos las convenciones de Laravel: igual que para crear una tabla utilizábamos create_xxx_table, para añadir columnas nuevas utilizaremos este formato:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>add_photo_to_pupils_table
+<p>Usaremos la foto de un estudiante de TxurdiGest como ejemplo. Guardaremos el archivo en el disco público y su ruta relativa en la base de datos.</p>
+<h2 id="preparar-el-almacenamiento">Preparar el almacenamiento</h2>
+<p>Crea una migración para añadir <code>photo_path</code> a la tabla <code>students</code>. La foto es opcional, por eso la columna admite <code>null</code>.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>add_photo_path_to_students_table<span class="w"> </span>--table<span class="o">=</span>students
 </code></pre></div>
-<p>Como vemos, la migración está lista para añadir el campo correspondiente. Lo añadiremos en el método up() y lo eliminaremos en el método down().</p>
-<div class="highlight"><pre><span></span><code><span class="x">$table-&gt;string(&#39;photo&#39;)-&gt;nullable()-&gt;after(&#39;address&#39;);</span>
+<ul>
+<li><code>up()</code>: <code>$table-&gt;string('photo_path')-&gt;nullable();</code></li>
+<li><code>down()</code>: <code>$table-&gt;dropColumn('photo_path');</code></li>
+</ul>
+<p>Añade <code>photo_path</code> a <code>$fillable</code> en el modelo <code>Student</code> y ejecuta estos comandos.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>migrate
+php<span class="w"> </span>artisan<span class="w"> </span>storage:link
 </code></pre></div>
-<p>Con esto indicamos que se cree un campo nuevo llamado "photo"; indicamos nullable() porque puede ser null (para que los datos anteriores no den error) y after('address') para añadirlo después del campo address y antes de timestamps.</p>
-<p>En el método down() especificamos la acción inversa; en este caso, eliminamos la columna que añadimos en el método up():</p>
-<div class="highlight"><pre><span></span><code><span class="x">$table-&gt;dropColumn(&#39;photo&#39;);</span>
+<p>El disco <code>public</code> guarda los archivos en <code>storage/app/public</code>. <code>storage:link</code> crea el enlace <code>public/storage</code> para acceder a las imágenes desde el navegador. Indicaremos el disco en la llamada a <code>store()</code> sin cambiar el disco predeterminado de <code>config/filesystems.php</code>. <a href="https://laravel.com/docs/13.x/filesystem#the-public-disk">Laravel · Public disk</a></p>
+<h2 id="enviar-el-archivo-desde-el-formulario">Enviar el archivo desde el formulario</h2>
+<p>Añade <code>enctype="multipart/form-data"</code> a las etiquetas <code>&lt;form&gt;</code> para crear y editar estudiantes. Añade el campo <code>photo</code> en <code>resources/views/students/_form.blade.php</code>.</p>
+<div class="highlight"><pre><span></span><code>&lt;label for=&quot;photo&quot;&gt;Foto (opcional)&lt;/label&gt;
+&lt;input type=&quot;file&quot; id=&quot;photo&quot; name=&quot;photo&quot; accept=&quot;image/jpeg,image/png,image/webp&quot;&gt;
+@error(&#39;photo&#39;)
+    &lt;p class=&quot;error&quot;&gt;{{ $message }}&lt;/p&gt;
+@enderror
 </code></pre></div>
-<p><img alt="" src="../../../../assets/images/Irudi%20bat%20igo/e5469230605c1f9ba765a0cf3d64f7ff.jpg" /></p>
-<h2 id="almacenamiento-de-archivos">Almacenamiento de archivos</h2>
-<p>Documentación de Laravel: <a href="https://laravel.com/framework/docs/13.x/filesystem#main-content">https://laravel.com/framework/docs/13.x/filesystem#main-content</a></p>
-<p>La integración Flysystem proporciona a Laravel muchos controladores para trabajar con archivos. Storage nos permitirá trabajar con archivos.</p>
-<p>La configuración se realiza en el archivo config/filesystems.php. Aquí encontraremos distintos discos, lo que nos permite trabajar con varios sistemas diferentes.</p>
-<p>Cada disco representa un controlador de almacenamiento y una ubicación de almacenamiento específicos.</p>
-<p>En nuestro archivo se indica que, de forma predeterminada, se utilizará el disco local, pero lo cambiaremos a public:</p>
-<p>'default' =&gt; env('FILESYSTEM_DISK', 'public'),</p>
-<p>Ahora tendremos que saber dónde guardar nuestras imágenes. Al principio podríamos guardarlas en cualquier sitio, pero Laravel ya tiene preparada la carpeta "storage" para guardar nuestros archivos, así que también las guardaremos ahí, dentro de la carpeta storage/app/public.</p>
-<p>Pero esto plantea un problema, porque, como sabemos, el navegador solo puede leer la carpeta public. Para solucionarlo, podemos crear un "enlace simbólico" a la carpeta storage dentro de nuestra carpeta public. Podemos hacerlo desde el terminal.</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>storage:link
+<p>El atributo <code>accept</code> indica los formatos al selector de archivos. En el servidor, añade esta regla a la validación de <code>store()</code> y <code>update()</code> en <code>StudentController</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="x">&#39;photo&#39; =&gt; [&#39;nullable&#39;, &#39;image&#39;, &#39;mimes:jpg,jpeg,png,webp&#39;, &#39;max:2048&#39;],</span>
 </code></pre></div>
-<p>Así se enlazará public/storage → storage/app/public.</p>
-<h2 id="subir-una-imagen-vista-y-controlador-storage">Subir una imagen (vista y controlador) - Storage</h2>
-<p>Primero daremos la opción de subir un archivo en la vista "pupils.create":</p>
-<p>Foto: <input type="file" name="photo" id="photo" accept="image/\*"></p>
-<p>Recuerda que en la etiqueta form siempre tendremos que incluir enctype="multipart/form-data".</p>
-<p>Como habrás observado, aquí hemos indicado con accept que solo se pueden subir imágenes, pero esto no es suficiente; también tendremos que validar en el controlador. En nuestro caso lo haremos en PupilController.php:</p>
-<div class="highlight"><pre><span></span><code><span class="x">$request-&gt;validate([</span>
-</code></pre></div>
-<p>'name' =&gt; 'required|max:75',</p>
-<p>'age' =&gt; 'required|integer',</p>
-<p>'phone' =&gt; 'required|max:35',</p>
-<p>'address' =&gt; 'required|max:75',</p>
-<p>]);</p>
-<p>Al escribir ambas cosas nos aseguraremos de que en nuestra base de datos solo se suban imágenes.</p>
-<p>Para poder utilizar Storage Facade, recuerda que hay que añadir: use Illuminate\Support\Facades\Storage;</p>
-<p>En la vista también utilizaremos el método url() para ver nuestra imagen:</p>
-<div class="highlight"><pre><span></span><code><span class="x">&lt;img src=&quot;{{ url(&#39;storage/&#39; . $pupil-&gt;photo)}}&quot; alt=&quot;&quot; width=&quot;80px&quot; height=&quot;80px&quot;/&gt;</span>
-</code></pre></div>
-<h2 id="subir-una-imagen-controlador-move">Subir una imagen (controlador) - move</h2>
-<div class="highlight"><pre><span></span><code><span class="x">public function store(StorePupil $request){</span>
-</code></pre></div>
-<p>$new_pupil = $request-&gt;validated();</p>
-<p>// Irudia igoko dugu</p>
-<p>if ($request-&gt;hasFile('photo')) {</p>
-<div class="highlight"><pre><span></span><code><span class="x">$file = $request-&gt;file(&#39;photo&#39;);</span>
+<h2 id="guardar-el-archivo-y-su-ruta">Guardar el archivo y su ruta</h2>
+<p>En <code>store()</code>, después de la validación y antes del <code>return</code>, sustituye la línea anterior <code>Student::create($validated)</code> por este bloque.</p>
+<div class="highlight"><pre><span></span><code><span class="x">unset($validated[&#39;photo&#39;]);</span>
 
-<span class="x">$destinationPath = public_path(&#39;storage/pupils&#39;);</span>
-
-<span class="x">$filename = $file-&gt;getClientOriginalName();</span>
-
-<span class="x">$file-&gt;move($destinationPath, $filename);</span>
-</code></pre></div>
-<p>$new_pupil['photo'] = 'pupils/' . $filename; // Bide erlatiboa gordetzen dugu</p>
-<p>}</p>
-<p>Pupil::create($new_pupil);</p>
-<div class="highlight"><pre><span></span><code><span class="x">return redirect()-&gt;route(&#39;pupils.index&#39;)-&gt;with(&#39;success&#39;, &#39;Ikaslea ondo sortu da.&#39;);</span>
-
+<span class="x">if ($request-&gt;hasFile(&#39;photo&#39;)) {</span>
+<span class="x">    $validated[&#39;photo_path&#39;] = $request-&gt;file(&#39;photo&#39;)-&gt;store(&#39;students&#39;, &#39;public&#39;) ?: null;</span>
 <span class="x">}</span>
+
+<span class="x">Student::create($validated);</span>
 </code></pre></div>
+<p><code>hasFile('photo')</code> comprueba si se ha enviado una foto. <code>store('students', 'public')</code> genera el nombre, guarda el archivo en <code>storage/app/public/students</code> y devuelve una ruta relativa, por ejemplo <code>students/abc123.jpg</code>. <a href="https://laravel.com/docs/13.x/filesystem#file-uploads">Laravel · File uploads</a></p>
+<h2 id="mostrar-la-foto">Mostrar la foto</h2>
+<p>En la ficha del estudiante, muestra la imagen cuando haya un valor en <code>photo_path</code>.</p>
+<div class="highlight"><pre><span></span><code>@if ($student-&gt;photo_path)
+    &lt;img src=&quot;{{ asset(&#39;storage/&#39; . $student-&gt;photo_path) }}&quot;
+        alt=&quot;Foto de {{ $student-&gt;name }}&quot; width=&quot;160&quot;&gt;
+@endif
+</code></pre></div>
+<p>Consulta <a href="../../../CRUD/ikaslearen-argazkia/">Foto del estudiante</a> para los pasos de sustitución y borrado de archivos.</p>
 
 
 
