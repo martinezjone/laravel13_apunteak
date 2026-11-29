@@ -2,7 +2,11 @@
 
 Ikasle batek hainbat modulu egin ditzake, eta modulu bakoitzean hainbat ikasle egon daitezke. Lotura bakoitza `module_student` tarteko taulako errenkada bat da.
 
-## Tarteko taula eta Eloquent erlazioak
+## 1. Sortu matrikulen tarteko taula
+
+Laravelen konbentzioaren arabera, tarteko taula (`pivot` taula) izendatzeko, hartu bi modeloen izenak singularrean eta letra xehez, ordenatu alfabetikoki eta elkartu azpimarra batekin. `Module` eta `Student` modeloetan, `module` doa lehenengo eta `student` bigarren. Horregatik, taularen izena `module_student` da.
+
+Migrazioa izendatzeko, jarri taularen izena `create_` eta `_table` artean. Kasu honetan, `create_module_student_table`.
 
 ```bash
 php artisan make:migration create_module_student_table
@@ -11,7 +15,7 @@ php artisan make:migration create_module_student_table
 Migrazioaren metodoak:
 
 ```php
-public function up(): void
+public function up()
 {
     Schema::create('module_student', function (Blueprint $table) {
         $table->foreignId('module_id')->constrained()->cascadeOnDelete();
@@ -20,101 +24,41 @@ public function up(): void
     });
 }
 
-public function down(): void
+public function down()
 {
     Schema::dropIfExists('module_student');
 }
 ```
 
-Gako konposatuak matrikula bikoiztuak saihesten ditu. Ikasle edo modulu bat ezabatzean, bere matrikula-errenkadak ere ezabatuko dira. Beste aldeko erregistro nagusiak gordeko dira.
+`module_id` eta `student_id` batera dira gako nagusia. Horrela, ikasle bera ezin da modulu berean bi aldiz matrikulatu.
 
-Exekutatu `php artisan migrate`. Gehitu `use Illuminate\Database\Eloquent\Relations\BelongsToMany;` bi modeloetan.
+Ikasle edo modulu bat ezabatzean, `cascadeOnDelete()` aukerak haren matrikula-errenkadak kentzen ditu. Beste aldeko erregistro nagusiak gordetzen dira.
 
-`Student` modeloan:
+Exekutatu `php artisan migrate`.
+
+## 2. Definitu erlazioa bi modeloetan
+
+Gehitu `modules()` metodoa `app/Models/Student.php` fitxategian.
 
 ```php
-public function modules(): BelongsToMany
+public function modules()
 {
     return $this->belongsToMany(Module::class);
 }
 ```
 
-`Module` modeloan:
+Gehitu `students()` metodoa `app/Models/Module.php` fitxategian.
 
 ```php
-public function students(): BelongsToMany
+public function students()
 {
     return $this->belongsToMany(Student::class);
 }
 ```
 
-Eloquentek `module_student` izena ondorioztatzen du bi modeloen izen singularrak ordena alfabetikoan elkartuta.
+## 3. Matrikulatu ikasleak moduluetan
 
-## Matrikulen seederra
-
-Seederra exekutatu aurretik, ziurtatu `DWS` eta `DWC` kodeko moduluak sortuta dituzula. Behar izanez gero, sortu moduluen CRUDeko formularioan eta esleitu irakasle bat bakoitzari.
-
-```bash
-php artisan make:seeder EnrollmentSeeder
-```
-
-`database/seeders/EnrollmentSeeder.php`
-
-```php
-<?php
-
-namespace Database\Seeders;
-
-use App\Models\Module;
-use App\Models\Student;
-use Illuminate\Database\Seeder;
-
-class EnrollmentSeeder extends Seeder
-{
-    public function run(): void
-    {
-        $jon = Student::where('email', 'jon@example.test')->firstOrFail();
-        $ane = Student::where('email', 'ane@example.test')->firstOrFail();
-        $server = Module::where('code', 'DWS')->firstOrFail();
-        $client = Module::where('code', 'DWC')->firstOrFail();
-
-        $jon->modules()->syncWithoutDetaching([$server->id, $client->id]);
-        $ane->modules()->syncWithoutDetaching([$client->id]);
-    }
-}
-```
-
-Gehitu `$this->call(EnrollmentSeeder::class);` `DatabaseSeeder::run()` metodoaren bukaeran, ikasleak eta moduluak sortu ondoren. Exekutatu `php artisan db:seed`. Seederra berriz exekutatzean probako matrikulak berriz agertuko dira, eskuz kendu badituzu.
-
-## Ikaslearen eta moduluaren fitxak
-
-`StudentController::show()` metodoan, `return` aurretik, gehitu `$student->load('modules');`. Gehitu ondokoa `students/show.blade.php` fitxategiko edukiaren barruan:
-
-```blade
-<h2>Matrikulatutako moduluak</h2>
-<ul>
-    @forelse ($student->modules as $module)
-        <li><a href="{{ route('modules.show', $module) }}">{{ $module->name }}</a></li>
-    @empty
-        <li>Ikaslea ez dago modulurik egiten.</li>
-    @endforelse
-</ul>
-```
-
-`ModuleController::show()` metodoan, gehitu `$module->load(['teacher', 'students']);` lerroa `return` aurretik. Gehitu moduluaren fitxan:
-
-```blade
-<h2>Matrikulatutako ikasleak</h2>
-<ul>
-    @forelse ($module->students as $student)
-        <li><a href="{{ route('students.show', $student) }}">{{ $student->name }}</a></li>
-    @empty
-        <li>Ez dago matrikulatutako ikaslerik.</li>
-    @endforelse
-</ul>
-```
-
-## Matrikulak editatu
+`StudentController` ikaslearen datuak kudeatzeko erabiltzen dugu. Matrikulek beren formularioa eta ibilbideak dituztenez, `EnrollmentController` erabiliko dugu ikaslearen eta moduluen arteko loturak kudeatzeko. `edit()` metodoak formularioa erakusten du, eta `update()` metodoak aukeratutako moduluen zerrenda gordetzen du.
 
 ```bash
 php artisan make:controller EnrollmentController
@@ -132,7 +76,15 @@ Route::put('/students/{student}/enrollments', [EnrollmentController::class, 'upd
     ->name('students.enrollments.update');
 ```
 
-`app/Http/Controllers/EnrollmentController.php`
+Ikasleen zerrendatik abiatuko gara. `resources/views/students/index.blade.php` fitxategian, gehitu esteka hau ikasle bakoitzaren ekintzen ondoan, begiztaren barruan.
+
+```blade
+<a href="{{ route('students.enrollments.edit', $student) }}">Matrikulak editatu</a>
+```
+
+Estekak ikasle horren matrikula-formularioa irekitzen du. Erakutsi modulu bakoitza laukitxo batekin, eta markatu ikaslea dagoeneko matrikulatuta dagoen moduluak. Horrela, formulario berean matrikulak gehitu eta kendu daitezke.
+
+`app/Http/Controllers/EnrollmentController.php` fitxategian, `edit()` metodoak modulu guztiak eta ikasleak aukeratuta dituen moduluen IDak pasatzen dizkio bistari. `update()` metodoak `sync()` bidez matrikulak eguneratzen ditu eta ikaslearen fitxara itzultzen da.
 
 ```php
 <?php
@@ -141,14 +93,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Module;
 use App\Models\Student;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
 
 class EnrollmentController extends Controller
 {
-    public function edit(Student $student): View
+    public function edit(Student $student)
     {
         $modules = Module::orderBy('name')->get();
         $enrolledModuleIds = $student->modules()->pluck('modules.id')->all();
@@ -156,24 +105,18 @@ class EnrollmentController extends Controller
         return view('enrollments.edit', compact('student', 'modules', 'enrolledModuleIds'));
     }
 
-    public function update(Request $request, Student $student): RedirectResponse
+    public function update(Request $request, Student $student)
     {
-        $validated = $request->validate([
-            'module_id' => ['sometimes', 'array', 'list'],
-            'module_id.*' => ['required', 'integer', 'distinct', 'exists:modules,id'],
-        ]);
-
-        DB::transaction(function () use ($student, $validated) {
-            $lockedStudent = Student::query()->lockForUpdate()->findOrFail($student->id);
-            $lockedStudent->modules()->sync($validated['module_id'] ?? []);
-        });
+        $student->modules()->sync($request->input('module_id', []));
 
         return to_route('students.show', $student)->with('status', 'Matrikulak gorde dira.');
     }
 }
 ```
 
-`module_id[]` izenak moduluko IDen zerrenda bidaltzen du eta `module_id` zutabearen izena mantentzen du. `student_id` ibilbidetik dator, `Student $student` parametroaren bidez. Laukitxo guztiak desmarkatzean nabigatzaileak `module_id` bidali gabe uzten du. Kasu horretan, `sync([])` deiak ikaslearen matrikula guztiak kentzen ditu. Transakzioak aldaketak batera gordetzen ditu; ikaslearen blokeoak ikasle beraren aldibereko formulario-bidalketak ordenatzen ditu.
+`pluck('modules.id')` deiak ikasleari lotutako moduluen IDak bakarrik eskuratzen ditu. `all()` deiak bilduma array bihurtzen du (adibidez, `[2, 5]`). Bistak array hori erabiltzen du dagoeneko esleituta dauden moduluen laukitxoak markatzeko.
+
+`module_id[]` izeneko laukitxoek hautatutako moduluen IDak bidaltzen dituzte. Ikaslea ibilbidetik dator, `Student $student` parametroaren bidez. Laukitxo guztiak desmarkatzean, eskaerak ez du `module_id` bidaltzen. Orduan, `input('module_id', [])` deiak array hutsa ematen du eta `sync([])` deiak ikaslearen matrikula guztiak kentzen ditu.
 
 `resources/views/enrollments/edit.blade.php`
 
@@ -185,23 +128,16 @@ class EnrollmentController extends Controller
 @section('content')
     <h1>{{ $student->name }} · Matrikulak editatu</h1>
 
-    @php
-        $selectedModuleIds = old('enrollment_form')
-            ? collect(old('module_id', []))->filter(fn ($id) => is_scalar($id))->map(fn ($id) => (int) $id)->all()
-            : $enrolledModuleIds;
-    @endphp
-
     <form method="POST" action="{{ route('students.enrollments.update', $student) }}">
         @csrf
         @method('PUT')
-        <input type="hidden" name="enrollment_form" value="1">
 
         <fieldset>
             <legend>Moduluak</legend>
             @forelse ($modules as $module)
                 <label for="module_id_{{ $module->id }}">
                     <input type="checkbox" id="module_id_{{ $module->id }}" name="module_id[]"
-                        value="{{ $module->id }}" @checked(in_array($module->id, $selectedModuleIds))>
+                        value="{{ $module->id }}" @checked(in_array($module->id, $enrolledModuleIds))>
                     {{ $module->code }} · {{ $module->name }}
                 </label>
             @empty
@@ -209,74 +145,122 @@ class EnrollmentController extends Controller
             @endforelse
         </fieldset>
 
-        @foreach ($errors->all() as $error)
-            <p class="error">{{ $error }}</p>
-        @endforeach
-
         <button type="submit">Gorde</button>
         <a href="{{ route('students.show', $student) }}">Utzi</a>
     </form>
 @endsection
 ```
 
-`enrollment_form` ez da datu-baseko eremu bat. Aurretik formularioa bidali den jakiteko marka da, balidazio-errore baten ondoren hautapena leheneratzeko.
+### Matrikulak kudeatzeko metodoak
 
-Gehitu esteka ikaslearen fitxan:
+Metodo hauek `$student->modules()` erlazioan erabiltzen dira. Formularioak `sync()` erabiltzen du, hautatutako moduluen zerrenda osoa jasotzen duelako.
 
-```blade
-<a href="{{ route('students.enrollments.edit', $student) }}">Matrikulak editatu</a>
-```
-
-## attach(), detach() eta sync()
+`sync()` metodoak zerrenda hori ikaslearen uneko matrikulekin alderatzen du. Falta diren loturak gehitzen ditu (`attach`), zerrendan agertzen ez direnak kentzen ditu (`detach`) eta bietan daudenak mantentzen ditu. Adibidez, ikaslea 2. eta 5. moduluetan matrikulatuta badago, `sync([5, 8])` deiak 2. moduluko matrikula kendu, 5.ekoa mantendu eta 8.ekoa gehitzen du.
 
 | Metodoa | Eragina |
 | --- | --- |
-| `attach($moduleId)` | Matrikula bat gehitu. Lotura dagoeneko existitzen bada, gako konposatuak bikoizketa eragozten du. |
-| `detach($moduleId)` | Adierazitako lotura kendu. |
-| `sync([$firstId, $secondId])` | Zerrendako loturak mantendu edo sortu, eta gainerakoak kendu. |
-| `syncWithoutDetaching([$moduleId])` | Lotura erantsi falta bada, aurreko matrikulak gordez. |
+| `attach($moduleId)` | Ikaslea adierazitako moduluan matrikulatu. Lotura lehendik badago, datu-baseak txertaketa baztertzen du. |
+| `detach($moduleId)` | Ikaslearen eta adierazitako moduluaren arteko lotura kendu. |
+| `sync([$moduleId, $otherModuleId])` | Ikaslea zerrendako moduluetan matrikulatuta utzi eta gainerako matrikulak kendu. |
+| `syncWithoutDetaching([$moduleId])` | Moduluaren matrikula gehitu falta bada, lehendik dituenak mantenduta. |
 
-Probatu Joni modulu bat kentzen, berriz eransten eta biak kentzen. Begiratu aldaketa moduluaren fitxan ere.
+### Probako matrikulak seeder batekin
 
-## Aukerako hedapena · Kalifikazioa eta matrikula-data
+Sortu `EnrollmentSeeder` komando honekin.
 
 ```bash
-php artisan make:migration add_enrollment_details_to_module_student_table --table=module_student
+php artisan make:seeder EnrollmentSeeder
+```
+
+`database/seeders/EnrollmentSeeder.php` fitxategian, inportatu `App\Models\Module` eta `App\Models\Student`, eta osatu `run()` metodoa. Adibideak aurretik sortutako Jon eta Ane ikasleak eta `DWS` eta `DWC` moduluak erabiltzen ditu.
+
+```php
+public function run()
+{
+    $jon = Student::where('email', 'jon@example.test')->firstOrFail();
+    $ane = Student::where('email', 'ane@example.test')->firstOrFail();
+    $dws = Module::where('code', 'DWS')->firstOrFail();
+    $dwc = Module::where('code', 'DWC')->firstOrFail();
+
+    $dws->students()->attach([$jon->id, $ane->id]);
+    $dwc->students()->attach([$jon->id]);
+}
+```
+
+Exekutatu `php artisan db:seed --class=EnrollmentSeeder` matrikula horiek oraindik sortu gabe daudenean. `attach()` deiari ikasle-IDen arraya pasatzen diogu modulutik abiatuta. Seederra berriz exekutatu nahi baduzu, erabili `syncWithoutDetaching()` `attach()`-en ordez dauden loturak mantentzeko eta bikoizketak saihesteko.
+
+## 4. Erakutsi matrikulak bi fitxetan
+
+Gehitu moduluen zerrenda `resources/views/students/show.blade.php` fitxategian.
+
+```blade
+<h2>Matrikulatutako moduluak</h2>
+<ul>
+    @forelse ($student->modules as $module)
+        <li><a href="{{ route('modules.show', $module) }}">{{ $module->name }}</a></li>
+    @empty
+        <li>Ikaslea ez dago inongo modulutan matrikulatuta.</li>
+    @endforelse
+</ul>
+```
+
+Gehitu ikasleen zerrenda `resources/views/modules/show.blade.php` fitxategian.
+
+```blade
+<h2>Matrikulatutako ikasleak</h2>
+<ul>
+    @forelse ($module->students as $student)
+        <li><a href="{{ route('students.show', $student) }}">{{ $student->name }}</a></li>
+    @empty
+        <li>Ez dago matrikulatutako ikaslerik.</li>
+    @endforelse
+</ul>
+```
+
+## Gehitu nota tarteko taulan
+
+Orain arte, `module_student` tarteko taulak ikaslea eta modulua lotzen zituen. Orain `grade` zutabea gehituko diogu, matrikula bakoitzaren nota gordetzeko. Ikasle berak nota desberdina izan dezake modulu bakoitzean. Zutabeak `null` onartuko du, nota oraindik jarri gabe egon daitekeelako.
+
+```bash
+php artisan make:migration add_grade_to_module_student_table --table=module_student
 ```
 
 ```php
-public function up(): void
+public function up()
 {
     Schema::table('module_student', function (Blueprint $table) {
-        $table->date('enrolled_at')->nullable();
         $table->unsignedTinyInteger('grade')->nullable();
     });
 }
 
-public function down(): void
+public function down()
 {
     Schema::table('module_student', function (Blueprint $table) {
-        $table->dropColumn(['enrolled_at', 'grade']);
+        $table->dropColumn('grade');
     });
 }
 ```
 
-Exekutatu `php artisan migrate`. Gehitu `->withPivot('enrolled_at', 'grade')` bi `belongsToMany()` deien bukaeran. Lehendik dauden matrikulek `null` izango dute bi eremuetan.
+Exekutatu `php artisan migrate`. Gehitu `->withPivot('grade')` bi `belongsToMany()` deien bukaeran. Lehendik dauden matrikulek `null` izango dute nota-eremuan.
 
-Tinkerren, erabili dagoeneko matrikulatuta dagoen ikasle bat eta bere modulu baten IDa. `updateExistingPivot()` metodoak lotura horren datuak eguneratzen ditu:
+Adibidez, `app/Models/Student.php` fitxategian, `modules()` metodoa honela geratuko da.
 
 ```php
-$student = App\Models\Student::where('email', 'jon@example.test')->firstOrFail();
-$module = $student->modules()->firstOrFail();
-
-$student->modules()->updateExistingPivot($module->id, [
-    'enrolled_at' => now()->toDateString(),
-    'grade' => 8,
-]);
+public function modules()
+{
+    return $this->belongsToMany(Module::class)
+        ->withPivot('grade');
+}
 ```
 
-Ikaslearen fitxako moduluen begiztan erabil daiteke `{{ $module->pivot->grade ?? 'Kalifikatu gabe' }}`. Nota 0 izan daiteke; horregatik erabiltzen dugu `??`. Kalifikazio-formularioa gehituz gero, `name="grade"` erabili eta balidatu `nullable|integer|between:0,10`. Dagoeneko matrikulatuta dagoen modulua mantentzen bada, matrikula-formularioaren `sync()` deiak nota gordetzen du. Matrikula kentzean, haren nota ere ezabatzen da.
+Egin aldaketa bera `Module` modeloko `students()` metodoan. `withPivot()`-i esker, ikaslearen moduluen begiztan `$module->pivot->grade` erabil dezakegu nota irakurtzeko. Matrikula mantentzen bada, `sync()` deiak haren nota gordetzen du. Matrikula kentzean, nota ere ezabatzen da.
+
+### Gelako praktika · Ikaslearen noten pantaila
+
+1. Gehitu **Notak** esteka ikaslearen fitxan. Estekak ikasle horren noten pantaila irekiko du.
+2. Prestatu ibilbidea, kontroladorearen metodoa eta Blade bista. Erakutsi ikaslearen izena eta, matrikula bakoitzeko, moduluaren izena eta nota. Nota `null` bada, erakutsi «Kalifikatu gabe». `0` baliozko nota da.
+3. Pantailatik nota editatzeko, prestatu formularioa eta gordetzeko metodoa. Egiaztatu modulua ikasleari esleituta dagoela, balidatu nota 0 eta 10 arteko zenbaki oso gisa eta erabili `updateExistingPivot()` dagoeneko existitzen den matrikularen nota eguneratzeko.
 
 [Laravel 13 · N:M erlazioak](https://laravel.com/docs/13.x/eloquent-relationships#many-to-many)
 
-[Aurrekoa · 1:N erlazioa](erlazioak-1-n.md) | [Hurrengoa · Paginazioa, balidazioa, hizkuntza eta irudiak](balidazioa-paginazioa-eta-hizkuntza.md)
+[Aurrekoa · 1:N erlazioa](erlazioak-1-n.md) | [Hurrengoa · Ikaslearen argazkia](ikaslearen-argazkia.md)
