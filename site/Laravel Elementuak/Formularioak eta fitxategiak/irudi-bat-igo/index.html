@@ -1453,10 +1453,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#eremu-berri-bat-sartzen-ikasles-taulan" class="md-nav__link">
+  <a href="#prestatu-biltegiratzea" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Eremu berri bat sartzen (ikasles taulan)
+        Prestatu biltegiratzea
       
     </span>
   </a>
@@ -1464,10 +1464,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#file-storage" class="md-nav__link">
+  <a href="#bidali-fitxategia-formulariotik" class="md-nav__link">
     <span class="md-ellipsis">
       
-        File Storage
+        Bidali fitxategia formulariotik
       
     </span>
   </a>
@@ -1475,10 +1475,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#irudia-igo-bista-eta-kontroladorea-storage" class="md-nav__link">
+  <a href="#gorde-fitxategia-eta-haren-bidea" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Irudia igo (Bista eta kontroladorea) - Storage
+        Gorde fitxategia eta haren bidea
       
     </span>
   </a>
@@ -1486,10 +1486,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#irudia-igo-kontroladorea-move" class="md-nav__link">
+  <a href="#erakutsi-argazkia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Irudia igo (Kontroladorea) - move
+        Erakutsi argazkia
       
     </span>
   </a>
@@ -1971,6 +1971,34 @@
     
   
     Erlazioak (N-M)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CRUD/ikaslearen-argazkia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ikaslearen argazkia
   
 
     
@@ -2616,10 +2644,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#eremu-berri-bat-sartzen-ikasles-taulan" class="md-nav__link">
+  <a href="#prestatu-biltegiratzea" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Eremu berri bat sartzen (ikasles taulan)
+        Prestatu biltegiratzea
       
     </span>
   </a>
@@ -2627,10 +2655,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#file-storage" class="md-nav__link">
+  <a href="#bidali-fitxategia-formulariotik" class="md-nav__link">
     <span class="md-ellipsis">
       
-        File Storage
+        Bidali fitxategia formulariotik
       
     </span>
   </a>
@@ -2638,10 +2666,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#irudia-igo-bista-eta-kontroladorea-storage" class="md-nav__link">
+  <a href="#gorde-fitxategia-eta-haren-bidea" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Irudia igo (Bista eta kontroladorea) - Storage
+        Gorde fitxategia eta haren bidea
       
     </span>
   </a>
@@ -2649,10 +2677,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#irudia-igo-kontroladorea-move" class="md-nav__link">
+  <a href="#erakutsi-argazkia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Irudia igo (Kontroladorea) - move
+        Erakutsi argazkia
       
     </span>
   </a>
@@ -2677,69 +2705,50 @@
 
 
 <h1 id="irudi-bat-igo">Irudi bat igo</h1>
-<h2 id="eremu-berri-bat-sartzen-ikasles-taulan">Eremu berri bat sartzen (ikasles taulan)</h2>
-<p>Ikaslearen argazkia igotzeko orain arte egindako adibidea erabiliko dugu. Horretarako gure datu baseko pupils taula aldatuko dugu "photo" izeneko eremu berria gehituz.</p>
-<p>Gogoratu hori egin ahal izateko migrazio berri bat sortu behar dugula. Oraingoan ere Laraveleko konbentzioak erabiliko ditugu: Taula sortzeko create_xxx_table erabiltzen genuen bezala, zutabe berriak gehitzeko, formatu hau erabiliko dugu:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>add_photo_to_pupils_table
+<p>TxurdiGesteko ikaslearen argazkia erabiliko dugu adibide gisa. Fitxategia disko publikoan gordeko dugu, eta datu-basean haren bide erlatiboa.</p>
+<h2 id="prestatu-biltegiratzea">Prestatu biltegiratzea</h2>
+<p>Sortu migrazio bat <code>students</code> taulan <code>photo_path</code> zutabea gehitzeko. Argazkia aukerakoa denez, zutabeak <code>null</code> onartuko du.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>add_photo_path_to_students_table<span class="w"> </span>--table<span class="o">=</span>students
 </code></pre></div>
-<p>Ikusten dugunez, migrazioa prest dago dagokion eremua gehitzeko. up() metodoan gehituko dugu eta down() metodoan ezabatu.</p>
-<div class="highlight"><pre><span></span><code><span class="x">$table-&gt;string(&#39;photo&#39;)-&gt;nullable()-&gt;after(&#39;address&#39;);</span>
+<ul>
+<li><code>up()</code>: <code>$table-&gt;string('photo_path')-&gt;nullable();</code></li>
+<li><code>down()</code>: <code>$table-&gt;dropColumn('photo_path');</code></li>
+</ul>
+<p>Gehitu <code>photo_path</code> <code>Student</code> modeloko <code>$fillable</code> zerrendara eta exekutatu komando hauek.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>migrate
+php<span class="w"> </span>artisan<span class="w"> </span>storage:link
 </code></pre></div>
-<p>Honekin esaten diogu "photo" izeneko eremu berria sortzea, nullable() esaten diogu, null izan daitekelako (lehengo datuek ez dezaten akatsik eman) eta after('address'), address eremuaren ondoren gehitzeko timestamps eremuak baino lehen.</p>
-<p>Down() metodoan, alderantzizko ekintza zehazten dugu; kasu horretan, ezabatu up() metodoan gehitu dugun zutabea:</p>
-<div class="highlight"><pre><span></span><code><span class="x">$table-&gt;dropColumn(&#39;photo&#39;);</span>
+<p><code>public</code> diskoak fitxategiak <code>storage/app/public</code> barruan gordetzen ditu. <code>storage:link</code> komandoak <code>public/storage</code> esteka sortzen du, irudiak nabigatzailetik eskuratu ahal izateko. <code>store()</code> deian diskoa berariaz adieraziko dugu, <code>config/filesystems.php</code> fitxategiko disko lehenetsia aldatu gabe. <a href="https://laravel.com/docs/13.x/filesystem#the-public-disk">Laravel · Public disk</a></p>
+<h2 id="bidali-fitxategia-formulariotik">Bidali fitxategia formulariotik</h2>
+<p>Gehitu <code>enctype="multipart/form-data"</code> sortzeko eta editatzeko formularioen <code>&lt;form&gt;</code> etiketei. Gehitu <code>photo</code> eremua <code>resources/views/students/_form.blade.php</code> fitxategian.</p>
+<div class="highlight"><pre><span></span><code>&lt;label for=&quot;photo&quot;&gt;Argazkia (aukerakoa)&lt;/label&gt;
+&lt;input type=&quot;file&quot; id=&quot;photo&quot; name=&quot;photo&quot; accept=&quot;image/jpeg,image/png,image/webp&quot;&gt;
+@error(&#39;photo&#39;)
+    &lt;p class=&quot;error&quot;&gt;{{ $message }}&lt;/p&gt;
+@enderror
 </code></pre></div>
-<p><img alt="" src="../../../assets/images/Irudi%20bat%20igo/e5469230605c1f9ba765a0cf3d64f7ff.jpg" /></p>
-<h2 id="file-storage">File Storage</h2>
-<p>Laravel dokumentazioa: <a href="https://laravel.com/framework/docs/13.x/filesystem#main-content">https://laravel.com/framework/docs/13.x/filesystem#main-content</a></p>
-<p>Flysystem integrazioak, ematen dio Laraveleri fitxategiekin lan egiteko kontroladore pilo. Storage-k emango digu aukera beraz fitxategiekin lan egiteko.</p>
-<p>Konfigurazioa config/filesystems.php fitxategian egiten dira. Hemen topatuko ditugu diska desberdinak, honek balio digu hainbat sistema ezberdinekin lan egiteko.</p>
-<p>Disko bakoitzak biltegiratze-kontrolatzaile bat eta biltegiratze-kokaleku partikular bat irudikatzen ditu.</p>
-<p>Gure fitxategian, default moduan locale  diska erabiliko duela esaten du, baina guk hori public izatera aldatuko dugu:</p>
-<p>'default' =&gt; env('FILESYSTEM_DISK', 'public'),</p>
-<p>Orain gauza izango litzateke jakitea non gorde behar ditugun gure irudiak. Hasiera baten guk edozein lekutan gorde ditzakegu, baina berez Laravelek badu prestatuta "storage" karpeta gure fitxategian gordetzeko, beraz hor gordeko ditugu guk ere.  Eta storage barruan app/public karpeta barruan.</p>
-<p>Baina horregaz arazo bat sortzen zaigu, zeren eta guk dakigun bezala, nabigatzaileek public karpeta irakurri dezake soilik. Hori konpontzeko badago aukera bat, eta izango da gure public karpetan storage karpetaren "enlace simbólico" bat sortzea. Hori gure terminalaren bidez egin dezakegu.</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>storage:link
+<p><code>accept</code> atributuak formatuak iradokitzen ditu fitxategi-hautatzailean. Zerbitzarian, gehitu hurrengo araua <code>StudentController</code>-eko <code>store()</code> eta <code>update()</code> metodoetako balidazioari.</p>
+<div class="highlight"><pre><span></span><code><span class="x">&#39;photo&#39; =&gt; [&#39;nullable&#39;, &#39;image&#39;, &#39;mimes:jpg,jpeg,png,webp&#39;, &#39;max:2048&#39;],</span>
 </code></pre></div>
-<p>Horrela public/storage → storage/app/public lotuko du.</p>
-<h2 id="irudia-igo-bista-eta-kontroladorea-storage">Irudia igo (Bista eta kontroladorea) - Storage</h2>
-<p>Lehenengo eta behin "pupils.create" bistan fitxategia igotzeko aukera emango dugu:</p>
-<p>Argazkia: <input type="file" name="photo" id="photo" accept="image/\*"></p>
-<p>Gogoratu ere form etiketan beti jarri beharko dugula enctype="multipart/form-data"</p>
-<p>Konturatu zarienez, hemen, accept-en esan diogu irudiak soilik igo ditzakeela, baina honegaz bakarrik ez da  nahiko izango, kontroladorean ere balidazioa egin beharko genuke. Gure kasuan PupilController.php-en egingo dugu:</p>
-<div class="highlight"><pre><span></span><code><span class="x">$request-&gt;validate([</span>
-</code></pre></div>
-<p>'name' =&gt; 'required|max:75',</p>
-<p>'age' =&gt; 'required|integer',</p>
-<p>'phone' =&gt; 'required|max:35',</p>
-<p>'address' =&gt; 'required|max:75',</p>
-<p>]);</p>
-<p>Gauza biak idatzita, ziurtatuko dugu gure datu basean irudian bakarrik igoko dituztela.</p>
-<p>Storage Facade erabili ahal izateko, gogoratu, gehitu behar dugula: use Illuminate\Support\Facades\Storage;</p>
-<p>Bistan, gure irudia ikusteko url() metodoa ereabiliko dugu:</p>
-<div class="highlight"><pre><span></span><code><span class="x">&lt;img src=&quot;{{ url(&#39;storage/&#39; . $pupil-&gt;photo)}}&quot; alt=&quot;&quot; width=&quot;80px&quot; height=&quot;80px&quot;/&gt;</span>
-</code></pre></div>
-<h2 id="irudia-igo-kontroladorea-move">Irudia igo (Kontroladorea) - move</h2>
-<div class="highlight"><pre><span></span><code><span class="x">public function store(StorePupil $request){</span>
-</code></pre></div>
-<p>$new_pupil = $request-&gt;validated();</p>
-<p>// Irudia igoko dugu</p>
-<p>if ($request-&gt;hasFile('photo')) {</p>
-<div class="highlight"><pre><span></span><code><span class="x">$file = $request-&gt;file(&#39;photo&#39;);</span>
+<h2 id="gorde-fitxategia-eta-haren-bidea">Gorde fitxategia eta haren bidea</h2>
+<p><code>store()</code> metodoan, balidazioaren ondoren eta <code>return</code> aurretik, ordezkatu lehengo <code>Student::create($validated)</code> lerroa bloke honekin.</p>
+<div class="highlight"><pre><span></span><code><span class="x">unset($validated[&#39;photo&#39;]);</span>
 
-<span class="x">$destinationPath = public_path(&#39;storage/pupils&#39;);</span>
-
-<span class="x">$filename = $file-&gt;getClientOriginalName();</span>
-
-<span class="x">$file-&gt;move($destinationPath, $filename);</span>
-</code></pre></div>
-<p>$new_pupil['photo'] = 'pupils/' . $filename; // Bide erlatiboa gordetzen dugu</p>
-<p>}</p>
-<p>Pupil::create($new_pupil);</p>
-<div class="highlight"><pre><span></span><code><span class="x">return redirect()-&gt;route(&#39;pupils.index&#39;)-&gt;with(&#39;success&#39;, &#39;Ikaslea ondo sortu da.&#39;);</span>
-
+<span class="x">if ($request-&gt;hasFile(&#39;photo&#39;)) {</span>
+<span class="x">    $validated[&#39;photo_path&#39;] = $request-&gt;file(&#39;photo&#39;)-&gt;store(&#39;students&#39;, &#39;public&#39;) ?: null;</span>
 <span class="x">}</span>
+
+<span class="x">Student::create($validated);</span>
 </code></pre></div>
+<p><code>hasFile('photo')</code> deiak argazkirik bidali den egiaztatzen du. <code>store('students', 'public')</code> deiak izena sortzen du, fitxategia <code>storage/app/public/students</code> karpetan gordetzen du eta bide erlatiboa itzultzen du, adibidez <code>students/abc123.jpg</code>. <a href="https://laravel.com/docs/13.x/filesystem#file-uploads">Laravel · File uploads</a></p>
+<h2 id="erakutsi-argazkia">Erakutsi argazkia</h2>
+<p>Ikaslearen fitxan, erakutsi irudia <code>photo_path</code> balioa dagoenean.</p>
+<div class="highlight"><pre><span></span><code>@if ($student-&gt;photo_path)
+    &lt;img src=&quot;{{ asset(&#39;storage/&#39; . $student-&gt;photo_path) }}&quot;
+        alt=&quot;{{ $student-&gt;name }} ikaslearen argazkia&quot; width=&quot;160&quot;&gt;
+@endif
+</code></pre></div>
+<p>Argazkia editatzean eta ikaslea ezabatzean jarraitu beharreko urratsak <a href="../../../CRUD/ikaslearen-argazkia/">Ikaslearen argazkia</a> atalean daude.</p>
 
 
 

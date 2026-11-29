@@ -74,6 +74,7 @@ plugins:
         'Balidazioa, paginazioa eta hizkuntza': 'Validación, paginación e idioma'
         'Erlazioak (1-N)': 'Relaciones (1-N)'
         'Erlazioak (N-M)': 'Relaciones (N-M)'
+        Ikaslearen argazkia: Imagen del estudiante
         Sarrera: Introducción
         'API REST eta JSON': 'API REST y JSON'
         'API ibilbideak': 'Rutas de API'

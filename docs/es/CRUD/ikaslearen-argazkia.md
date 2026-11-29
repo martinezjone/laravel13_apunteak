@@ -1,4 +1,4 @@
-# TxurdiGest · Foto del estudiante
+# TxurdiGest · Imagen del estudiante
 
 Al crear o editar un estudiante, podremos subir una foto de forma opcional. Guardaremos el archivo en el disco `public` de Laravel y en la base de datos almacenaremos únicamente su ruta relativa, por ejemplo, `students/abc123.jpg`.
 
@@ -84,7 +84,7 @@ En el archivo `resources/views/students/show.blade.php`, añade:
 ```blade
 @if ($student->photo_path)
     <img src="{{ asset('storage/' . $student->photo_path) }}"
-        alt="Foto del estudiante {{ $student->name }}" width="160">
+        alt="Imagen del estudiante {{ $student->name }}" width="160">
 @endif
 ```
 

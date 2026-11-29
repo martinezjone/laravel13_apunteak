@@ -67,4 +67,4 @@ En la ficha del estudiante, muestra la imagen cuando haya un valor en `photo_pat
 @endif
 ```
 
-Consulta [Foto del estudiante](../../CRUD/ikaslearen-argazkia.md) para los pasos de sustitución y borrado de archivos.
+Consulta [Imagen del estudiante](../../CRUD/ikaslearen-argazkia.md) para los pasos de sustitución y borrado de archivos.

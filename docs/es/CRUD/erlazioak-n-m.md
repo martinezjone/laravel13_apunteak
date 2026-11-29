@@ -263,4 +263,4 @@ Haz el mismo cambio en el método `students()` del modelo `Module`. Gracias a `w
 
 [Laravel 13 · Relaciones N:M](https://laravel.com/docs/13.x/eloquent-relationships#many-to-many)
 
-[Anterior · Relación 1:N](erlazioak-1-n.md) | [Siguiente · Foto del estudiante](ikaslearen-argazkia.md)
+[Anterior · Relación 1:N](erlazioak-1-n.md) | [Siguiente · Imagen del estudiante](ikaslearen-argazkia.md)
