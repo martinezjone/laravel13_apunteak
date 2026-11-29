@@ -197,14 +197,14 @@ APP_FALLBACK_LOCALE=en
 
 Si quieres utilizar el español como idioma alternativo, ejecuta `php artisan lang:add es` y establece `APP_FALLBACK_LOCALE=es`. Si la configuración está almacenada en caché, ejecuta `php artisan config:clear`. [Laravel · Configuración del idioma](https://laravel.com/docs/13.x/localization#configuring-the-locale)
 
-**3. Personalizar los nombres de los campos.** En el archivo `lang/eu/validation.php`, añade estos nombres dentro de la sección `attributes` que ya existe.
+**3. Personalizar los nombres de los campos.** En el archivo `lang/eu/validation.php`, añade estos nombres en euskera dentro de la sección `attributes` que ya existe.
 
 ```php
 'attributes' => [
-    'name' => 'nombre y apellidos',
-    'email' => 'correo electrónico',
-    'birth_date' => 'fecha de nacimiento',
-    'city' => 'ciudad',
+    'name' => 'izen-abizenak',
+    'email' => 'helbide elektronikoa',
+    'birth_date' => 'jaiotze-data',
+    'city' => 'udalerria',
 ],
 ```
 

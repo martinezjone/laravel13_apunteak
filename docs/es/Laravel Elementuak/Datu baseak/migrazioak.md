@@ -10,6 +10,8 @@ También podemos utilizar las migraciones para gestionar las tablas de la base d
 
 Las migraciones se guardan en la carpeta ```database>migrations```.
 
+### Métodos up() y down()
+
 Cada migración está en un archivo PHP que contiene una clase Migration con dos métodos: ```up() y down()```. Al ejecutar la migración, se invoca el método ```up()```; al hacer reset, refresh u operaciones similares, se invoca el método ```down()```.
 
 - **up()**: se utiliza para aplicar cambios en la base de datos (crear una tabla, añadir una columna...).

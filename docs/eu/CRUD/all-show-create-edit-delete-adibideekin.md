@@ -253,11 +253,11 @@ public function update(Request $request, Student $student): RedirectResponse
 !!! tip "with() direktiba"
     Ikusi duzuenez, oraingo honetan redirect() egitean with() direktiba erabili dugu, horrek mezua bidaliko du hurrengo orrira jakiteko updatea ondo egin den ala ez. Baina horretarako, orrian mezua bistaratuko dugu:
 
-        ´´´ 
-        @if (session('status'))
-            <p class="status">{{ session('status') }}</p>
-        @endif
-        ´´´
+    ```blade
+    @if (session('status'))
+        <p class="status">{{ session('status') }}</p>
+    @endif
+    ```
 
 
 ## 5. Ikasle bat ezabatzea

@@ -16,7 +16,7 @@ DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=txurdigest
 DB_USERNAME=root
-DB_PASSWORD=root //MAMP erabiltzen dugulako
+DB_PASSWORD=root
 ```
 
 ## Migrazioa
@@ -24,10 +24,10 @@ DB_PASSWORD=root //MAMP erabiltzen dugulako
 Behin datu basearen konfigurazioa eginda dugula, migrazioa sortuko dugu, aurrekoan ikusi genuen bezela, horrela egingo genuke:
 
 ```bash
-php artisan make:migration create_students_taula
+php artisan make:migration create_students_table
 ```
 
-Baina artisanek beste aukera bat ematen digu, modeloa eta migrazioa aldi bereaz sortzea, horretarako, modeloa sortuko dugu eta "-m" jartzean bere migrazioa ere sortuko du:
+Bestela, sortu modeloa eta migrazioa batera `-m` aukerarekin. Migrazioa aurreko komandoarekin sortu baduzu, erabili `php artisan make:model Student` modeloa bakarrik sortzeko.
 
 ```bash
 php artisan make:model Student -m
@@ -35,7 +35,7 @@ php artisan make:model Student -m
 
 ### create_students_table.php migrazioa
 
-`database/migrations/…_create_students_table.php` fitxategia hartu eta ondorengo elementuak sartuko ditugu: name eta emaila
+Osatu `database/migrations/…_create_students_table.php` fitxategia `students` taulako zutabeekin.
 
 ```php
 use Illuminate\Database\Migrations\Migration;
