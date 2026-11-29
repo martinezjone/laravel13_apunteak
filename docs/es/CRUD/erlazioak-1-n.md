@@ -1,283 +1,188 @@
-# Ejemplo escolar
+# TxurdiGest · Relación 1:N
 
-Una vez visto cómo se crea un proyecto y cómo podemos trabajar con él, seguiremos adelante...
+Recuerda cómo está diseñada la base de datos de la aplicación TxurdiGest.
 
-Relacionaremos nuestra tabla "Pupil" con las tablas "Teacher" y "Course", siguiendo el siguiente diagrama entidad-relación...
+![Diagrama entidad-relación de TxurdiGest](../../images/TxurdiGest_ER_eguneratua.png)
 
-Para seguir este ejemplo usaremos nombres de tablas en inglés y también sus propiedades.
+Un profesor puede tener varios módulos. Cada módulo necesita un profesor. Por eso, colocaremos la clave externa `teacher_id` en la tabla `modules`.
 
-![Diagrama entidad-relación](../../assets/images/Erlazioak%201-N/b31d03fcf0611b3ad5a7fb5f976b6b03.jpg)
+Para crear la relación, tenemos que crear las migraciones de `teachers` y `modules`, y sus modelos.
 
-## Relación 1-N
+## 1. Migración de profesores (Teacher), modelo, controlador y rutas
 
-## Migración de Teacher
-
-Empezaremos creando la migración Teacher y, al mismo tiempo, también el modelo. Como vemos, siguiendo la convención de Laravel, la tabla será "teachers".
-
-## Generar un modelo y una migración, un factory, un seeder y un controlador...
+Usaremos los mismos pasos que seguimos con los estudiantes. Por ahora, prepara la estructura y deja las vistas para más adelante.
 
 ```bash
-php artisan make:model Teacher -mfsc
+php artisan make:model Teacher -m
+php artisan make:controller TeacherController --model=Teacher --resource
 ```
 
-En la migración especificaremos cómo queremos que sea nuestra tabla:
+1. Completa la migración de la tabla `teachers`. Añade `id`, `name` (máximo 100 caracteres), `email` (único) y las marcas de tiempo.
+2. Añade `name` y `email` a la lista `$fillable` del modelo `Teacher`.
+3. Importa `TeacherController` al principio de `routes/web.php` y registra las rutas del recurso.
 
 ```php
-$table->string('fullName', 75);
-
-$table->string('profession', 100);
-
-$table->string('academicDegree', 35)->nullable();
-
-$table->string('phone', 35)->nullable();
+Route::resource('teachers', TeacherController::class);
 ```
 
-## Modelo Teacher
+## 2. Migración de módulos y clave externa (Module)
 
-Una vez hecha la migración, crearemos nuestro modelo:
+Crea el modelo `Module` y su migración después de la migración de profesores, porque la columna `modules.teacher_id` hará referencia a `teachers.id`.
+
+```bash
+php artisan make:model Module -m
+```
+
+En la migración de módulos, completa los métodos `up()` y `down()`.
 
 ```php
-use HasFactory;
+public function up()
+{
+    Schema::create('modules', function (Blueprint $table) {
+        $table->id();
+        $table->string('name', 100);
+        $table->string('code', 20)->unique();
+        $table->foreignId('teacher_id')->constrained()->restrictOnDelete();
+        $table->timestamps();
+    });
+}
 
-protected $fillable = ['fullName', 'profession', 'academicDegree', 'phone'];
+public function down()
+{
+    Schema::dropIfExists('modules');
+}
 ```
 
-Esta vez ejecutaremos las migraciones con fresh.
+La llamada `foreignId('teacher_id')` crea la columna. La llamada `constrained()` la vincula con la columna `teachers.id`, porque Laravel deduce la tabla a partir del nombre `teacher_id`.
+
+| Opción | ¿Qué ocurre al eliminar al profesor? |
+| --- | --- |
+| `restrictOnDelete()` | La base de datos impide la eliminación si el profesor tiene algún módulo asignado. |
+| `cascadeOnDelete()` | Se eliminan el profesor y todos los módulos que tiene asignados. |
+| `nullOnDelete()` | Se elimina el profesor, se conservan los módulos y el valor de `teacher_id` pasa a ser `null`. Usa `->nullable()` antes de `->constrained()`. |
+| `noActionOnDelete()` | La base de datos impide la eliminación cuando comprueba la clave externa si algún módulo todavía hace referencia al profesor. |
+
+En TxurdiGest usamos `restrictOnDelete()`. Como cada módulo necesita un profesor, antes de eliminar a un profesor asigna sus módulos a otro.
+
+[Laravel · Claves externas](https://laravel.com/docs/13.x/migrations#foreign-key-constraints)
 
 ```bash
 php artisan migrate
 ```
 
-## Migración de Course
+## 3. Definir la relación en ambos modelos
 
-Primero crearemos el modelo, en este caso con el nombre Course:
-
-## Generar un modelo y una migración, un factory, un seeder y un controlador...
-
-```bash
-php artisan make:model Course -mfsc
-```
-
-En la migración especificaremos cómo queremos que sea nuestra tabla. En este caso tenemos un campo especial, teacher\_id, que será una clave foránea del id de la tabla teachers; para indicarlo lo escribiremos como en el siguiente ejemplo:
+En el archivo `app/Models/Module.php`, añade `name`, `code` y `teacher_id` a la lista `$fillable`. Añade este método dentro de la clase `Module`.
 
 ```php
-$table->string('name', 75);
-
-$table->string('level', 35);
-
-$table->string('academicHours', 35)->nullable();
-
-// 1-N erlazioa egiteko (Modu 1)
-
-$table->unsignedBigInteger('teacher_id');
-
-$table->foreign('teacher_id')->references('id')->on('teachers');
-
-// 1-N erlazioa egiteko (Modu 2, modernoagoa)
-
-$table->foreignId('teacher_id')
-
-->nullable()
-
-->constrained()
-
-->cascadeOnDelete(); // o nullOnDelete()
-```
-
-## Modelo Course
-
-Ahora modificaremos el modelo:
-
-```php
-use HasFactory;
-
-protected $fillable = ['name', 'level', 'academicHours', 'teacher_id'];
-```
-
-Volveremos a ejecutar nuestras migraciones:
-
-```bash
-php artisan migrate
-```
-
-Como vemos, ha creado las dos tablas y también la relación entre ellas.
-
-Ahora nos faltaría crear la relación entre estudiantes y cursos; en este caso tendremos que hacerlo de otra forma, porque es una relación N-M.
-
-![Relación entre estudiantes y cursos](../../assets/images/Erlazioak%201-N/1e58eab060ff47b7ec7256d75f44bc31.jpg)
-
-## Relaciones Eloquent en los modelos
-
-También debemos indicar las relaciones en los modelos. Para ello, debemos tener en cuenta varias cosas:
-
-- Un profesor puede impartir varios cursos y cada curso solo puede ser impartido por un profesor; por tanto, tenemos una relación 1-N.
-
-![Relación profesor-cursos](../../assets/images/Erlazioak%201-N/153805d26b6892e6777d46992039a966.jpg)
-
-Para definirla, usaremos el método hasMany en el modelo Teacher, ya que este método define relaciones 1-N.
-
-```php
-public function courses(){
-
-return $this->hasMany(Course::class);
-
+public function teacher()
+{
+    return $this->belongsTo(Teacher::class);
 }
 ```
 
-![Relación Eloquent en Teacher](../../assets/images/Erlazioak%201-N/c230cf1368baaf0302d958ffb337baa4.jpg)
-
-![Relación Eloquent en Course](../../assets/images/Erlazioak%201-N/11e3f6a1513fd3911c0f0c1f78ec1ac7.jpg)
-
-Y para definir la relación inversa, usaremos el método belongsTo en el modelo Course:
+En el archivo `app/Models/Teacher.php`, añade este método dentro de la clase `Teacher`.
 
 ```php
-public function teacher(){
-
-return $this->belongsTo(Teacher::class);
-
+public function modules()
+{
+    return $this->hasMany(Module::class);
 }
 ```
 
-## Factory - relaciones
+La propiedad `$module->teacher` devuelve un profesor. La propiedad `$teacher->modules` devuelve la colección de módulos asignados a ese profesor; puede estar vacía.
 
-Factory de Teacher
+## 4. Preparar los CRUD de profesores y módulos
 
-Crearemos nuestro Factory para tener más datos:
+Crea el controlador de módulos.
 
 ```bash
-php artisan make:factory TeacherFactory
+php artisan make:controller ModuleController --model=Module --resource
 ```
 
-En el método definition de ese Factory definiremos todos los campos de nuestra tabla:
+Importa `ModuleController` al principio de `routes/web.php` y añade sus rutas.
 
 ```php
-public function definition(){
-
-return [
+Route::resource('modules', ModuleController::class);
 ```
 
-'fullName' => $this->faker->name(),
+Ahora debéis crear los CRUD completos de `Teacher` y `Module`.
 
-'profession' => $this->faker->jobTitle(),
+En el formulario de profesores, usa `name` y `email`. En el formulario de módulos, además de los campos `name` y `code`, usa un `<select>` llamado `teacher_id`.
 
-'academicDegree'=>$this->faker->randomElement(['Ing. Sistemas', 'Ing. Informatico', 'Adm. Empresas']),
+Pasa la lista de profesores a la vista desde los métodos `create()` y `edit()` de `ModuleController`. Muestra el nombre del profesor en cada opción y envía su ID. En el formulario de edición, deja seleccionado el profesor asignado.
 
-'phone' => $this->faker->optional()->phoneNumber(),
+## 5. Mostrar los datos relacionados en las fichas
 
-];
+### Lista de todos los módulos con sus profesores
 
+Al igual que en la lista de estudiantes, en el método `index()` podemos obtener únicamente los módulos.
+
+```php
+public function index()
+{
+    $modules = Module::orderBy('name')->get();
+
+    return view('modules.index', compact('modules'));
 }
-
-Ahora modificaremos nuestro DataBaseSeeder para poder usar TeacherFactory:
-
-Teacher::factory(10)->create();
-
-Factory de Pupil
-
-Crearemos nuestro Factory para tener más datos:
-
-```bash
-php artisan make:factory PupilFactory
 ```
 
-El código será el siguiente:
+Cuando el bucle de la vista usa `$module->teacher->name`, Eloquent carga el profesor de cada módulo. Por ejemplo, si hay 10 módulos, hará una consulta para obtener los módulos y otras 10 consultas para obtener los profesores uno por uno. Esto se conoce como el **problema de las consultas N+1**.
+
+En el método `ModuleController::index()`, usa `with('teacher')` para cargar de una vez los profesores de todos los módulos. Así, la vista puede mostrar el nombre del profesor de cada módulo sin hacer otra consulta por cada uno.
 
 ```php
-return [
+public function index()
+{
+    $modules = Module::with('teacher')->orderBy('name')->get();
 
-// Ikasle taulan datuak sartzeko erregistroa
+    return view('modules.index', compact('modules'));
+}
 ```
 
-'name'=> $this->faker->firstName() . ' '. $this->faker->lastName(),
+En el archivo `resources/views/modules/index.blade.php`, añade el nombre del profesor dentro del bucle `@foreach ($modules as $module)` que ya tienes.
 
-'age'=>$this->faker->randomElement([18,19,20,21]),
-
-'phone'=>$this->faker->phoneNumber(),
-
-'adress'=>$this->faker->address()
-
-];
-
-Modificaremos DataBaseSeeder:
-
-Pupil::factory(50)->create();
-
-Factory de Course
-
-```bash
-php artisan make:factory CourseFactory
+```blade
+{{ $module->teacher->name }}
 ```
 
-Como en los casos anteriores, insertaremos los datos de nuestra tabla:
+### El profesor en la ficha del módulo
+
+El método `ModuleController::show()` pasa el módulo a la vista. Cuando la vista usa `$module->teacher` por primera vez, Eloquent cargará el profesor correspondiente.
 
 ```php
-return [
+public function show(Module $module)
+{
+    return view('modules.show', compact('module'));
+}
 ```
 
-'name' => $this->faker->word(),
+En el archivo `resources/views/modules/show.blade.php`, añade el nombre del profesor y un enlace a su ficha.
 
-'level' => $this->faker->randomElement(['Basic', 'Intermediate', 'Advanced']),
-
-'academicHours' => $this->faker->randomElement(['10 Hours', '40 Hours', '80 Hours']),
-
-'teacher\_id' => Teacher::inRandomOrder()->first()->id,
-
-];
-
-Como vemos, en la última sentencia, para insertar un teacher\_id, obtendremos todos los datos del modelo Teacher y elegiremos uno de ellos aleatoriamente.
-
-Para ello, debemos añadir el modelo: use App\Models\Teacher;
-
-Modificaremos DataBaseSeeder:
-
-Course::factory(10)->create();
-
-Una vez hecho todo esto, ejecutaremos los Seeders:
-
-```bash
-php artisan db:seed
+```blade
+<p>
+    Profesor:
+    <a href="{{ route('teachers.show', $module->teacher) }}">
+        {{ $module->teacher->name }}
+    </a>
+</p>
 ```
 
-## Obtener el Teacher de un Course
+### Todos los módulos del profesor en su ficha
 
-Al crear los modelos Course y Teacher, hemos creado dos métodos para establecer la relación entre ambos. Por eso, cuando estamos en un Course, podemos averiguar quién es su teacher llamando al método teacher() de forma muy sencilla:
+En el archivo `resources/views/teachers/show.blade.php`, añade esta lista.
 
-```php
-IKASTAROA {{$course->name}}
-
-Maila: {{$course->level}} <br>
-
-Ordu akademikoak: {{$course->academicHours}}<br>
-
-Irakaslea: {{$course->teacher->fullName}}
-```
-
-## Obtener todos los cursos de un Teacher
-
-En este caso veremos si nuestros profesores tienen algún curso y, si es así, los mostraremos todos.
-
-```php
-@if ($teacher->courses->isNotEmpty())
-
+```blade
+<h2>Módulos asignados</h2>
 <ul>
-
-@foreach ($teacher->courses as $course)
-
-<li>
-
-<a href="{{ route('teachers.show', $course) }}">
-
-{{ $course->name }}
-
-</a>
-
-</li>
-```
-
-@endforeach
-
-```php
+    @forelse ($teacher->modules as $module)
+        <li><a href="{{ route('modules.show', $module) }}">{{ $module->name }}</a></li>
+    @empty
+        <li>El profesor no tiene ningún módulo asignado.</li>
+    @endforelse
 </ul>
-
-@endif
 ```
+
+[Laravel 13 · Relaciones Eloquent](https://laravel.com/docs/13.x/eloquent-relationships)
+
+[Anterior · CRUD de estudiantes](all-show-create-edit-delete-adibideekin.md) | [Siguiente · Relación N:M y matrículas](erlazioak-n-m.md)

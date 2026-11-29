@@ -52,6 +52,8 @@ Eloquentek `module_student` izena ondorioztatzen du bi modeloen izen singularrak
 
 ## Matrikulen seederra
 
+Seederra exekutatu aurretik, ziurtatu `DWS` eta `DWC` kodeko moduluak sortuta dituzula. Behar izanez gero, sortu moduluen CRUDeko formularioan eta esleitu irakasle bat bakoitzari.
+
 ```bash
 php artisan make:seeder EnrollmentSeeder
 ```
@@ -99,7 +101,7 @@ Gehitu `$this->call(EnrollmentSeeder::class);` `DatabaseSeeder::run()` metodoare
 </ul>
 ```
 
-`ModuleController::show()` metodoan ordezkatu `$module->load('teacher');` lerroa `$module->load(['teacher', 'students']);` lerroarekin. Gehitu moduluaren fitxan:
+`ModuleController::show()` metodoan, gehitu `$module->load(['teacher', 'students']);` lerroa `return` aurretik. Gehitu moduluaren fitxan:
 
 ```blade
 <h2>Matrikulatutako ikasleak</h2>

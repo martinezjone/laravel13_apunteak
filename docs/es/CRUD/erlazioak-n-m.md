@@ -1,356 +1,282 @@
-# Ejemplo escolar
+# TxurdiGest · Relación N:M y matrículas
 
-## Relación N-M
+Un estudiante puede cursar varios módulos y cada módulo puede tener varios estudiantes. Cada relación es una fila de la tabla intermedia `module_student`.
 
-Continuando con la base de datos anterior, podemos ver que la relación entre los cursos y los estudiantes es N-M; es decir, un estudiante puede cursar varios cursos y, a su vez, un curso tendrá varios estudiantes.
-
-Por tanto, en este caso necesitaremos otra tabla: una tabla pivote.
-
-Para ello crearemos una nueva migración. Siguiendo la convención de Laravel, tendrá los nombres de las dos tablas relacionadas en singular y ordenados alfabéticamente. Como vamos a relacionar pupils y courses, la tabla será course\_pupil.
-
-Para crear la migración:
+## Tabla intermedia y relaciones Eloquent
 
 ```bash
-php artisan make:migration create_course_pupil_table
+php artisan make:migration create_module_student_table
 ```
 
-En la migración crearemos ambos id e indicaremos que son claves foráneas:
+Métodos de la migración:
 
 ```php
-Schema::create('course_pupil', function (Blueprint $table) {
+public function up(): void
+{
+    Schema::create('module_student', function (Blueprint $table) {
+        $table->foreignId('module_id')->constrained()->cascadeOnDelete();
+        $table->foreignId('student_id')->constrained()->cascadeOnDelete();
+        $table->primary(['module_id', 'student_id']);
+    });
+}
 
-$table->id();
-
-// N-M erlazioa (Modu 1 - zaharra)
-
-$table->unsignedBigInteger('course_id');
-
-$table->foreign('course_id')->references('id')->on('courses')->onDelete('cascade');
-
-$table->unsignedBigInteger('pupil_id');
-
-$table->foreign('pupil_id')->references('id')->on('pupils')->onDelete('cascade');
-
-// N-M erlazioa (Modu 2 - modernoa)
-
-$table->foreignId('course_id')->constrained()->onDelete('cascade');
-
-$table->foreignId('pupil_id')->constrained()->onDelete('cascade');
-
-$table->timestamps();
-
-});
+public function down(): void
+{
+    Schema::dropIfExists('module_student');
+}
 ```
 
-Fijaos en que en este caso, al configurar onDelete(), hemos puesto "cascade", porque queremos que, al eliminar un curso o un estudiante, también se eliminen sus registros de esta tabla.
+La clave compuesta evita matrículas duplicadas. Al eliminar un estudiante o un módulo, también se eliminarán sus filas de matrícula. Los registros principales del otro lado se conservarán.
 
-Una vez hecho, recordad ejecutarla.
+Ejecuta `php artisan migrate`. Añade `use Illuminate\Database\Eloquent\Relations\BelongsToMany;` en ambos modelos.
+
+En el modelo `Student`:
+
+```php
+public function modules(): BelongsToMany
+{
+    return $this->belongsToMany(Module::class);
+}
+```
+
+En el modelo `Module`:
+
+```php
+public function students(): BelongsToMany
+{
+    return $this->belongsToMany(Student::class);
+}
+```
+
+Eloquent deduce el nombre `module_student` al unir los nombres singulares de ambos modelos en orden alfabético.
+
+## Seeder de matrículas
+
+Antes de ejecutar el seeder, asegúrate de que ya existen módulos con los códigos `DWS` y `DWC`. Si es necesario, créalos en el formulario del CRUD de módulos y asigna un profesor a cada uno.
 
 ```bash
-php artisan migrate
+php artisan make:seeder EnrollmentSeeder
 ```
 
-![Tabla pivote](../../assets/images/Erlazioak%20N-M/d3f908b413f8c5df0204ed448148b720.jpg)
-
-## Relaciones Eloquent
-
-También debemos indicar las relaciones en los modelos. Para ello, debemos tener en cuenta varias cosas:
-
-- Un estudiante puede estar matriculado en varios cursos y cada curso tiene varios estudiantes; por tanto, tenemos una relación N-M.
-
-![Relación entre estudiantes y cursos](../../assets/images/Erlazioak%20N-M/454d84617f4971038fa4301bef27836b.jpg)
-
-Para definirla, usaremos el método belongsToMany en el modelo Pupil, ya que este método define relaciones N-M.
+`database/seeders/EnrollmentSeeder.php`
 
 ```php
-public function courses(){
+<?php
 
-return $this->belongsToMany(Course::class);
+namespace Database\Seeders;
 
+use App\Models\Module;
+use App\Models\Student;
+use Illuminate\Database\Seeder;
+
+class EnrollmentSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $jon = Student::where('email', 'jon@example.test')->firstOrFail();
+        $ane = Student::where('email', 'ane@example.test')->firstOrFail();
+        $server = Module::where('code', 'DWS')->firstOrFail();
+        $client = Module::where('code', 'DWC')->firstOrFail();
+
+        $jon->modules()->syncWithoutDetaching([$server->id, $client->id]);
+        $ane->modules()->syncWithoutDetaching([$client->id]);
+    }
 }
 ```
 
-Del mismo modo, definiremos también en el modelo Course la relación con los estudiantes:
+Añade `$this->call(EnrollmentSeeder::class);` al final del método `DatabaseSeeder::run()`, después de crear a los estudiantes y los módulos. Ejecuta `php artisan db:seed`. Si ejecutas de nuevo el seeder, volverán a aparecer las matrículas de prueba que hayas eliminado manualmente.
 
-```php
-public function pupils(){
+## Fichas del estudiante y del módulo
 
-return $this->belongsToMany(Pupil::class);
+En el método `StudentController::show()`, antes de `return`, añade `$student->load('modules');`. Añade lo siguiente dentro del contenido de `students/show.blade.php`:
 
-}
+```blade
+<h2>Módulos en los que está matriculado</h2>
+<ul>
+    @forelse ($student->modules as $module)
+        <li><a href="{{ route('modules.show', $module) }}">{{ $module->name }}</a></li>
+    @empty
+        <li>El estudiante no está cursando ningún módulo.</li>
+    @endforelse
+</ul>
 ```
 
-## Seeders - pupil\_course
+En el método `ModuleController::show()`, antes de `return`, añade la línea `$module->load(['teacher', 'students']);`. Añade esto en la ficha del módulo:
 
-Seeder de "Courses"
+```blade
+<h2>Estudiantes matriculados</h2>
+<ul>
+    @forelse ($module->students as $student)
+        <li><a href="{{ route('students.show', $student) }}">{{ $student->name }}</a></li>
+    @empty
+        <li>No hay estudiantes matriculados.</li>
+    @endforelse
+</ul>
+```
+
+## Editar matrículas
 
 ```bash
-php artisan make:seeder CourseSeeder
+php artisan make:controller EnrollmentController
 ```
 
-Recordad que debemos añadir los dos modelos.
+Añade la importación y las dos rutas en `routes/web.php`:
 
 ```php
-use App\Models\Course;
+use App\Http\Controllers\EnrollmentController;
 
-use App\Models\Pupil;
+Route::get('/students/{student}/enrollments/edit', [EnrollmentController::class, 'edit'])
+    ->name('students.enrollments.edit');
+
+Route::put('/students/{student}/enrollments', [EnrollmentController::class, 'update'])
+    ->name('students.enrollments.update');
 ```
 
-Para insertar datos en la tabla pivote, en nuestro caso course\_pupil, Eloquent tiene sus propias funciones; entre ellas está attach().
+`app/Http/Controllers/EnrollmentController.php`
 
 ```php
-$course1->pupils()->attach([1, 2, 3]);
+<?php
 
-$course2->pupils()->attach([2, 4]);
+namespace App\Http\Controllers;
 
-$course3->pupils()->attach([1, 3, 5]);
+use App\Models\Module;
+use App\Models\Student;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
+
+class EnrollmentController extends Controller
+{
+    public function edit(Student $student): View
+    {
+        $modules = Module::orderBy('name')->get();
+        $enrolledModuleIds = $student->modules()->pluck('modules.id')->all();
+
+        return view('enrollments.edit', compact('student', 'modules', 'enrolledModuleIds'));
+    }
+
+    public function update(Request $request, Student $student): RedirectResponse
+    {
+        $validated = $request->validate([
+            'module_id' => ['sometimes', 'array', 'list'],
+            'module_id.*' => ['required', 'integer', 'distinct', 'exists:modules,id'],
+        ]);
+
+        DB::transaction(function () use ($student, $validated) {
+            $lockedStudent = Student::query()->lockForUpdate()->findOrFail($student->id);
+            $lockedStudent->modules()->sync($validated['module_id'] ?? []);
+        });
+
+        return to_route('students.show', $student)->with('status', 'Matrículas guardadas.');
+    }
+}
 ```
 
-Ejecutaremos DataBaseSeeder; para ello, añadiremos la llamada necesaria:
+El nombre `module_id[]` envía una lista de ID de módulos y conserva el nombre de la columna `module_id`. `student_id` viene de la ruta, mediante el parámetro `Student $student`. Si se desmarcan todas las casillas, el navegador no envía `module_id`. En ese caso, la llamada `sync([])` elimina todas las matrículas del estudiante. La transacción guarda los cambios conjuntamente; el bloqueo del estudiante ordena los envíos simultáneos del formulario para ese mismo estudiante.
 
-```php
-$this->call(CourseSeeder::class);
+`resources/views/enrollments/edit.blade.php`
+
+```blade
+@extends('layouts.app')
+
+@section('title', 'Editar matrículas')
+
+@section('content')
+    <h1>{{ $student->name }} · Editar matrículas</h1>
+
+    @php
+        $selectedModuleIds = old('enrollment_form')
+            ? collect(old('module_id', []))->filter(fn ($id) => is_scalar($id))->map(fn ($id) => (int) $id)->all()
+            : $enrolledModuleIds;
+    @endphp
+
+    <form method="POST" action="{{ route('students.enrollments.update', $student) }}">
+        @csrf
+        @method('PUT')
+        <input type="hidden" name="enrollment_form" value="1">
+
+        <fieldset>
+            <legend>Módulos</legend>
+            @forelse ($modules as $module)
+                <label for="module_id_{{ $module->id }}">
+                    <input type="checkbox" id="module_id_{{ $module->id }}" name="module_id[]"
+                        value="{{ $module->id }}" @checked(in_array($module->id, $selectedModuleIds))>
+                    {{ $module->code }} · {{ $module->name }}
+                </label>
+            @empty
+                <p>No hay módulos. Crea primero un módulo.</p>
+            @endforelse
+        </fieldset>
+
+        @foreach ($errors->all() as $error)
+            <p class="error">{{ $error }}</p>
+        @endforeach
+
+        <button type="submit">Guardar</button>
+        <a href="{{ route('students.show', $student) }}">Cancelar</a>
+    </form>
+@endsection
 ```
 
-Ahora sí podemos ejecutar nuestro Seeder:
+`enrollment_form` no es un campo de la base de datos. Es una marca para saber si el formulario ya se ha enviado y restaurar la selección después de un error de validación.
+
+Añade un enlace en la ficha del estudiante:
+
+```blade
+<a href="{{ route('students.enrollments.edit', $student) }}">Editar matrículas</a>
+```
+
+## attach(), detach() y sync()
+
+| Método | Efecto |
+| --- | --- |
+| `attach($moduleId)` | Añade una matrícula. Si la relación ya existe, la clave compuesta evita duplicados. |
+| `detach($moduleId)` | Elimina la relación indicada. |
+| `sync([$firstId, $secondId])` | Mantiene o crea las relaciones de la lista y elimina las demás. |
+| `syncWithoutDetaching([$moduleId])` | Añade la relación si falta, conservando las matrículas anteriores. |
+
+Prueba a quitarle un módulo a Jon, volver a añadirlo y quitarle los dos. Comprueba también el cambio en la ficha del módulo.
+
+## Ampliación opcional · Nota y fecha de matrícula
 
 ```bash
-php artisan db:seed
+php artisan make:migration add_enrollment_details_to_module_student_table --table=module_student
 ```
 
-![Datos de la tabla pivote](../../assets/images/Erlazioak%20N-M/f32d76c068263a7fdf8ca44861babab3.jpg)
-
-Si ya tenemos creados los cursos, elegiremos uno y añadiremos los estudiantes que queramos. Para ello, sería conveniente crear otro seeder nuevo, por ejemplo CoursePupilSeeder.
-
 ```php
-use App\Models\Course;
-
-use App\Models\Pupil;
-
-class CoursePupilSeeder extends Seeder
-
+public function up(): void
 {
+    Schema::table('module_student', function (Blueprint $table) {
+        $table->date('enrolled_at')->nullable();
+        $table->unsignedTinyInteger('grade')->nullable();
+    });
+}
 
-public function run(): void
-
+public function down(): void
 {
-
-$course1 = Course::find(1);
-
-$course1->pupils()->attach([1,2,3]);
-
-$course2 = Course::find(2);
-
-$course2->pupils()->attach([4,6,10]);
-
-$course3 = Course::find(3);
-
-$course3->pupils()->attach([1,2,3,9]);
-
+    Schema::table('module_student', function (Blueprint $table) {
+        $table->dropColumn(['enrolled_at', 'grade']);
+    });
 }
 ```
 
-## Attach - Detach - Sync
+Ejecuta `php artisan migrate`. Añade `->withPivot('enrolled_at', 'grade')` al final de las dos llamadas a `belongsToMany()`. Las matrículas existentes tendrán `null` en ambos campos.
 
-Para actualizar los cursos de un estudiante, se pueden realizar dos operaciones principales en la tabla pivote:
-
-Añadir cursos nuevos → attach()
-
-Quitar cursos → detach()
-
-Ejemplo: cursos recibidos desde un formulario
-
-Supongamos que un formulario envía un array course\_ids: course\_ids = [1, 3, 5], y que queremos matricular a ese estudiante en esos cursos.
-
-## attach() – añadir relaciones
-
-El método attach() añade nuevas relaciones a la tabla pivote:
+En Tinker, usa un estudiante que ya esté matriculado y el ID de uno de sus módulos. El método `updateExistingPivot()` actualiza los datos de esa relación:
 
 ```php
-$pupil->courses()->attach([1, 3, 5]);
-```
-
-Si ya existía una relación, pueden producirse duplicados. La función no tiene en cuenta qué cursos deben eliminarse, por lo que no basta para realizar una actualización. Por eso, si queremos actualizar, primero deberíamos ejecutar detach.
-
-## detach() – eliminar relaciones
-
-Podemos usar detach() para eliminar relaciones:
-
-```php
-$pupil->courses()->detach([2, 4]);
-```
-
-Esto da de baja al estudiante de los cursos 2 y 4.
-
-Del mismo modo, para eliminar todas las relaciones haríamos lo siguiente:
-
-```php
-$pupil->courses()->detach();
-```
-
-Para editar la matrícula, tendríamos que combinar attach + detach.
-
-Por tanto, para actualizar la matrícula del estudiante, podríamos hacer lo siguiente:
-
-- Obtener los cursos actuales
-- Calcular cuáles hay que quitar
-- Calcular cuáles hay que añadir
-- Usar attach() y detach()
-
-Para ello, haríamos algo así:
-
-```php
-$selectedCourses = $request->input('course_ids', []);
-
-$currentCourses = $pupil->courses->pluck('id')->toArray();
-
-$toAttach = array_diff($selectedCourses, $currentCourses);
-
-$toDetach = array_diff($currentCourses, $selectedCourses);
-
-$pupil->courses()->attach($toAttach);
-
-$pupil->courses()->detach($toDetach);
-```
-
-Pero así el código se vuelve largo y complejo, así que usaríamos la función sync.
-
-## sync() - sincroniza attach y detach
-
-Al usar attach() y detach(), solo dejará en la tabla pivote los ID que se le pasen y eliminará automáticamente las demás relaciones.
-
-```php
-public function enrollUpdate(Request $request, Pupil $pupil)
-
-{
-
-$pupil->courses()->sync($request->input('course_ids', []));
-
-return redirect()->route('pupils.index')
-
-->with('success', 'Ikaslearen matrikulazioa eguneratu da!');
-
-}
-```
-
-## Añadir atributos a la tabla pivote
-
-A veces, en una relación N-M no basta con guardar los dos ID. Por ejemplo, podríamos querer guardar cuándo se matriculó un estudiante en un curso, su nota o su función (representante, estudiante corriente...).
-
-Para ello, añadiremos atributos adicionales a la tabla pivote: enrolled\_at y grade; el primero será de tipo date y el segundo, integer.
-
-```php
-Schema::create('course_pupil', function (Blueprint $table) {
-
-$table->id();
-
-$table->unsignedBigInteger('course_id');
-
-$table->foreign('course_id')->references('id')->on('courses')->onDelete('cascade');
-
-$table->unsignedBigInteger('pupil_id');
-
-$table->foreign('pupil_id')->references('id')->on('pupils')->onDelete('cascade');
-
-// Pivot atributuak
-
-$table->date('enrolled_at')->nullable();
-
-$table->integer('grade')->nullable();
-
-$table->timestamps();
-
-});
-```
-
-Recordad que, si la tabla ya está creada, debemos crear una nueva migración llamada add\_fields\_to\_course\_pupil\_table.
-
-## Modelo Pupil
-
-```php
-public function courses()
-
-{
-
-return $this->belongsToMany(Course::class)
-
-->withPivot('enrolled_at', 'grade')
-
-->withTimestamps(); // Horrela created_at eta updated_at gordeko ditu attach egitean.
-
-}
-```
-
-## Modelo Course
-
-```php
-public function pupils()
-
-{
-
-return $this->belongsToMany(Pupil::class)
-
-->withPivot('enrolled_at', 'grade')
-
-->withTimestamps();
-
-}
-```
-
-## attach con atributos
-
-Antes lo hacíamos así:
-
-```php
-$course1->pupils()->attach([1, 2, 3]);
-```
-
-Ahora, al tener atributos, tendremos que hacerlo así:
-
-```php
-$course1->pupils()->attach([
-```
-
-1 => ['enrolled\_at' => '2024-09-01', 'grade' => 8],
-
-2 => ['enrolled\_at' => '2024-09-01', 'grade' => 6],
-
-3 => ['enrolled\_at' => '2024-09-01', 'grade' => 9],
-
+$student = App\Models\Student::where('email', 'jon@example.test')->firstOrFail();
+$module = $student->modules()->firstOrFail();
+
+$student->modules()->updateExistingPivot($module->id, [
+    'enrolled_at' => now()->toDateString(),
+    'grade' => 8,
 ]);
-
-## Función sync()
-
-Antes teníamos esto:
-
-```php
-$course1->pupils()->sync([1, 2, 4]);
 ```
 
-Ahora tendremos que hacerlo así:
+En el bucle de módulos de la ficha del estudiante se puede usar `{{ $module->pivot->grade ?? 'Sin calificar' }}`. La nota puede ser 0; por eso usamos `??`. Si añades un formulario para la nota, usa `name="grade"` y valídalo con `nullable|integer|between:0,10`. Si se mantiene un módulo en el que el estudiante ya está matriculado, la llamada `sync()` del formulario de matrículas conserva la nota. Al eliminar la matrícula, también se borra su nota.
 
-```php
-$course1->pupils()->sync([
-```
+[Laravel 13 · Relaciones N:M](https://laravel.com/docs/13.x/eloquent-relationships#many-to-many)
 
-1 => ['enrolled\_at' => '2024-09-01', 'grade' => 7],
-
-2 => ['enrolled\_at' => '2024-09-01', 'grade' => 8],
-
-4 => ['enrolled\_at' => '2024-09-10', 'grade' => null],
-
-]);
-
-## Recuperar un atributo de la tabla pivote
-
-Para obtener los datos que hay en la tabla pivote:
-
-```php
-$enrolledPupil->pivot->enrolled_at
-
-$enrolledPupil->pivot->grade
-```
-
-Usamos ->pivot porque enrolled\_at y grade son datos de la tabla pivote.
-
-En cambio, usaríamos $enrolledPupil->courses sin usar ->pivot, porque courses es una relación definida en el modelo Pupil.
+[Anterior · Relación 1:N](erlazioak-1-n.md) | [Siguiente · Paginación, validación, idioma e imágenes](balidazioa-paginazioa-eta-hizkuntza.md)
