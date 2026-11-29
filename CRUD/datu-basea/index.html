@@ -2787,17 +2787,17 @@ DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=txurdigest
 DB_USERNAME=root
-DB_PASSWORD=root //MAMP erabiltzen dugulako
+DB_PASSWORD=root
 </code></pre></div>
 <h2 id="migrazioa">Migrazioa</h2>
 <p>Behin datu basearen konfigurazioa eginda dugula, migrazioa sortuko dugu, aurrekoan ikusi genuen bezela, horrela egingo genuke:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>create_students_taula
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>create_students_table
 </code></pre></div>
-<p>Baina artisanek beste aukera bat ematen digu, modeloa eta migrazioa aldi bereaz sortzea, horretarako, modeloa sortuko dugu eta "-m" jartzean bere migrazioa ere sortuko du:</p>
+<p>Bestela, sortu modeloa eta migrazioa batera <code>-m</code> aukerarekin. Migrazioa aurreko komandoarekin sortu baduzu, erabili <code>php artisan make:model Student</code> modeloa bakarrik sortzeko.</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Student<span class="w"> </span>-m
 </code></pre></div>
 <h3 id="create_students_tablephp-migrazioa">create_students_table.php migrazioa</h3>
-<p><code>database/migrations/…_create_students_table.php</code> fitxategia hartu eta ondorengo elementuak sartuko ditugu: name eta emaila</p>
+<p>Osatu <code>database/migrations/…_create_students_table.php</code> fitxategia <code>students</code> taulako zutabeekin.</p>
 <div class="highlight"><pre><span></span><code><span class="x">use Illuminate\Database\Migrations\Migration;</span>
 <span class="x">use Illuminate\Database\Schema\Blueprint;</span>
 <span class="x">use Illuminate\Support\Facades\Schema;</span>

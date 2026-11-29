@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#bases-de-datos-en-laravel" class="md-skip">
+        <a href="#txurdigest-base-de-datos" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -1800,6 +1800,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#configurar-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurar MySQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#migracion" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1808,13 +1819,30 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Migración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#migracion-create_students_tablephp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migración create_students_table.php
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#seeders" class="md-nav__link">
+  <a href="#modelo-student" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Seeders
+        Modelo Student
       
     </span>
   </a>
@@ -1822,13 +1850,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#factories" class="md-nav__link">
+  <a href="#seeder-y-factory" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Factories
+        Seeder y factory
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Seeder y factory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#databaseseedersstudentseederphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        database/seeders/StudentSeeder.php
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#databasefactoriesstudentfactoryphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        database/factories/StudentFactory.php
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2613,6 +2669,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#configurar-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurar MySQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#migracion" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2621,13 +2688,30 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Migración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#migracion-create_students_tablephp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migración create_students_table.php
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#seeders" class="md-nav__link">
+  <a href="#modelo-student" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Seeders
+        Modelo Student
       
     </span>
   </a>
@@ -2635,13 +2719,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#factories" class="md-nav__link">
+  <a href="#seeder-y-factory" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Factories
+        Seeder y factory
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Seeder y factory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#databaseseedersstudentseederphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        database/seeders/StudentSeeder.php
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#databasefactoriesstudentfactoryphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        database/factories/StudentFactory.php
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2662,138 +2774,136 @@
 
 
 
-<h1 id="bases-de-datos-en-laravel">Bases de datos en Laravel</h1>
-<p>Según la versión de Laravel que se use, no será necesario realizar este paso porque la propia versión crea la base de datos. Si no es así, estos pasos serán imprescindibles:</p>
-<p>Crearemos una base de datos para este proyecto. En phpMyAdmin crearemos una base de datos llamada "eskola", por ahora sin ninguna tabla. Solo crearemos la base de datos; el resto —tablas, datos, etc.— lo haremos con Artisan.</p>
-<p>Ahora debemos indicar a Laravel cuál es la base de datos que usaremos. Para ello, en el directorio raíz hay un archivo llamado ".env". En él indicaremos dónde está y cuál es el nombre de nuestra base de datos.</p>
-<div class="highlight"><pre><span></span><code>DB_CONNECTION=mysql
+<h1 id="txurdigest-base-de-datos">TxurdiGest · Base de datos</h1>
+<p>Primero prepararemos la tabla <code>students</code> para hacer el CRUD de estudiantes en el siguiente apartado. Más adelante añadiremos los profesores, los módulos y las matrículas.</p>
+<h2 id="configurar-mysql">Configurar MySQL</h2>
+<p>Inicia MySQL en MAMP y crea una base de datos vacía llamada <code>txurdigest</code> en phpMyAdmin. Adapta el archivo <code>.env</code> al puerto y a las credenciales de tu instalación.</p>
+<div class="highlight"><pre><span></span><code>APP_NAME=TxurdiGest
+APP_LOCALE=eu
+APP_FALLBACK_LOCALE=en
 
+DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
-
 DB_PORT=3306
-
-DB_DATABASE=eskola
-
+DB_DATABASE=txurdigest
 DB_USERNAME=root
-
 DB_PASSWORD=root
 </code></pre></div>
-<p>Nuestra base de datos tendrá 3 tablas, como podéis ver en el esquema siguiente, aunque por ahora empezaremos con la tabla "Alumnos". Recordad que Laravel usará la nomenclatura inglesa, así que también crearemos los nombres de las tablas en inglés:</p>
-<p>pupils, courses, teachers y users.</p>
-<p>En las convenciones de Laravel, los nombres de las tablas siempre se escriben en plural.</p>
-<p><img alt="Esquema de la base de datos" src="../../../assets/images/Datu%20basea/b31d03fcf0611b3ad5a7fb5f976b6b03.jpg" /></p>
 <h2 id="migracion">Migración</h2>
-<ol>
-<li>Una vez hecho esto, crearemos la migración. Gracias a ella, Laravel creará las tablas que indiquemos en nuestra base de datos sin usar sentencias SQL. Todo esto será muy fácil con Artisan.</li>
-</ol>
-<p>Se puede hacer con o sin modelo. Lo más cómodo será hacerlo con el modelo, pero así se seguirá la convención de Laravel: el nombre del modelo irá en singular y con mayúscula inicial, mientras que el nombre de la tabla irá en minúsculas y en plural. Por supuesto, se usará el plural inglés.</p>
-<p>Recordad que, al crear una migración, siempre debemos estar ubicados en el directorio correspondiente.</p>
-<ul>
-<li>Migración + modelo:</li>
-</ul>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:Model<span class="w"> </span>Pupil<span class="w"> </span>-m
+<p>Una vez configurada la base de datos, podemos crear la migración con este comando.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>create_students_table
 </code></pre></div>
-<ul>
-<li>Si solo queremos crear la migración, lo haremos así:</li>
-</ul>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>create_pupils_table
+<p>También puedes crear el modelo y la migración juntos con la opción <code>-m</code>. Si ya has creado la migración con el comando anterior, usa <code>php artisan make:model Student</code> para crear solo el modelo.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:model<span class="w"> </span>Student<span class="w"> </span>-m
 </code></pre></div>
-<p>El nombre indicado en la migración anterior es una convención. De esta forma, al crear la migración, se generará el método create dentro de up(), que creará la tabla pupils.</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:migration<span class="w"> </span>pupils
+<h3 id="migracion-create_students_tablephp">Migración create_students_table.php</h3>
+<p>Completa el archivo <code>database/migrations/…_create_students_table.php</code> con las columnas de la tabla <code>students</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="x">use Illuminate\Database\Migrations\Migration;</span>
+<span class="x">use Illuminate\Database\Schema\Blueprint;</span>
+<span class="x">use Illuminate\Support\Facades\Schema;</span>
+
+<span class="x">return new class extends Migration</span>
+<span class="x">{</span>
+<span class="x">    public function up(): void</span>
+<span class="x">    {</span>
+<span class="x">        Schema::create(&#39;students&#39;, function (Blueprint $table) {</span>
+<span class="x">            $table-&gt;id();</span>
+<span class="x">            $table-&gt;string(&#39;name&#39;, 100);</span>
+<span class="x">            $table-&gt;string(&#39;email&#39;)-&gt;unique();</span>
+<span class="x">            $table-&gt;date(&#39;birth_date&#39;);</span>
+<span class="x">            $table-&gt;string(&#39;city&#39;, 100);</span>
+<span class="x">            $table-&gt;timestamps();</span>
+<span class="x">        });</span>
+<span class="x">    }</span>
+
+<span class="x">    public function down(): void</span>
+<span class="x">    {</span>
+<span class="x">        Schema::dropIfExists(&#39;students&#39;);</span>
+<span class="x">    }</span>
+<span class="x">};</span>
 </code></pre></div>
-<p>Si solo ponemos esto, no se crearían esos métodos.</p>
-<p><img alt="Archivo de migración" src="../../../assets/images/Datu%20basea/0de43c3e50d9fac12c2ca5bfb60b8411.jpg" /></p>
-<p>Comprobaremos que la migración se haya creado correctamente. Para ello, abriremos el archivo database &gt; migrations &gt; 2025_11_10_060212_create_pupils_table.php.</p>
-<p>Por ahora no se ha creado nada en la base de datos.</p>
-<ol>
-<li>Abriremos este archivo PHP e indicaremos cómo será la tabla. Como vemos, Laravel ya ha generado código en el método up(); en este caso, crearía una tabla de estudiantes con dos campos: id y timestamps. Lo cambiaremos por los datos que queremos:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="x">Schema::create(&#39;pupils&#39;, function (Blueprint $table) {</span>
-
-<span class="x">$table-&gt;id();</span>
-
-<span class="x">$table-&gt;string(&#39;name&#39;, 75);</span>
-
-<span class="x">$table-&gt;integer(&#39;age&#39;);</span>
-
-<span class="x">$table-&gt;string(&#39;phone&#39;, 35)-&gt;nullable();</span>
-
-<span class="x">$table-&gt;string(&#39;address&#39;, 75)-&gt;nullable();</span>
-
-<span class="x">$table-&gt;timestamps();</span>
-
-<span class="x">});</span>
-</code></pre></div>
-<p>Ahora sí, ejecutaremos la migración con Artisan:</p>
+<p>Ahora ejecuta la migración.</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>migrate
 </code></pre></div>
-<p>Para saber si se ha realizado correctamente, entraremos en la base de datos. Fijaos en los campos que se han creado.</p>
-<p>NOTA: Como vemos, al crear la migración, Laravel crea 3 columnas: la primera es id y las otras dos se crean mediante timestamps: created_at y updated_at. Estas dos columnas se actualizan cuando se crean o modifican los datos, con la fecha y hora en que se han insertado o cambiado.</p>
-<p>Si no queremos esto, tendremos que eliminarlo de la migración, pero recordad también establecer ese campo en false al crear el modelo:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public $timestamps = false;</span>
+<h2 id="modelo-student">Modelo Student</h2>
+<p><code>app/Models/Student.php</code></p>
+<div class="highlight"><pre><span></span><code><span class="x">    namespace App\Models;</span>
+
+<span class="x">    use Illuminate\Database\Eloquent\Factories\HasFactory;</span>
+<span class="x">    use Illuminate\Database\Eloquent\Model;</span>
+
+<span class="x">    class Student extends Model</span>
+<span class="x">    {</span>
+<span class="x">        use HasFactory;</span>
+<span class="x">        protected $fillable = [&#39;name&#39;, &#39;email&#39;, &#39;birth_date&#39; , &#39;city&#39;];</span>
+<span class="x">    }</span>
 </code></pre></div>
-<p>Como vemos, al crear la migración, nuestra clase Migration tendrá dos funciones: up() y down(). En la primera se creará la tabla con los campos que indiquemos. En cambio, se llamará a la función down() si queremos deshacer la migración; por eso, esta función solo elimina la tabla.</p>
-<h2 id="seeders">Seeders</h2>
-<p>Los seeders son componentes de Laravel que permiten insertar datos en la base de datos. Normalmente sirven para introducir datos durante el desarrollo o para cargar los datos necesarios al iniciar una aplicación.</p>
-<p>¿Cómo lo haríamos?</p>
-<p>Desde nuestro directorio, escribiríamos esta instrucción de Artisan para crear PupilSeeder:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span class="w"> </span>PupilSeeder
+<p>Eloquent vincula el modelo <code>Student</code> con la tabla <code>students</code>. La lista <code>$fillable</code> indica qué atributos se pueden asignar en bloque con <code>create()</code> y <code>update()</code>.</p>
+<h2 id="seeder-y-factory">Seeder y factory</h2>
+<p>Con el seeder insertaremos datos conocidos. Con la factory crearemos registros para probar el listado y la paginación.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:seeder<span class="w"> </span>StudentSeeder
+php<span class="w"> </span>artisan<span class="w"> </span>make:factory<span class="w"> </span>StudentFactory
 </code></pre></div>
-<p>El archivo se creará en database &gt; seeders.</p>
-<p>En el archivo indicaremos cuál es nuestro modelo; para ello, crearemos la referencia a la clase Pupil:</p>
-<div class="highlight"><pre><span></span><code><span class="x">use App\Models\Pupil;</span>
+<h3 id="databaseseedersstudentseederphp">database/seeders/StudentSeeder.php</h3>
+<div class="highlight"><pre><span></span><code><span class="x">namespace Database\Seeders;</span>
+
+<span class="x">use App\Models\Student;</span>
+<span class="x">use Illuminate\Database\Seeder;</span>
+
+<span class="x">class StudentSeeder extends Seeder</span>
+<span class="x">{</span>
+
+<span class="x">    public function run(): void</span>
+<span class="x">    {</span>
+<span class="x">        Student::create([</span>
+<span class="x">            &#39;name&#39; =&gt; &#39;Jon Bilbao&#39;,</span>
+<span class="x">            &#39;email&#39; =&gt; &#39;jon@example.test&#39;,</span>
+<span class="x">            &#39;birth_date&#39; =&gt; &#39;2006-03-15&#39;,</span>
+<span class="x">            &#39;city&#39; =&gt; &#39;Bilbo&#39;,</span>
+<span class="x">        ]);</span>
+
+<span class="x">        Student::create([</span>
+<span class="x">            &#39;name&#39; =&gt; &#39;Ane Etxeberria&#39;,</span>
+<span class="x">            &#39;email&#39; =&gt; &#39;ane@example.test&#39;,</span>
+<span class="x">            &#39;birth_date&#39; =&gt; &#39;2005-11-08&#39;,</span>
+<span class="x">            &#39;city&#39; =&gt; &#39;Basauri&#39;,</span>
+<span class="x">        ]);</span>
+<span class="x">    }</span>
+<span class="x">}</span>
 </code></pre></div>
-<p>Crearemos la variable $pupil, le asignaremos la clase Pupil y rellenaremos todas sus propiedades como se muestra en la imagen. Como veis, usaremos las tablas de nuestra base de datos como objetos.</p>
-<p><img alt="Configuración del seeder" src="../../../assets/images/Datu%20basea/37045aa61b6b7aa5ba214898b3cdea4b.jpg" /></p>
-<p><img alt="Datos del seeder" src="../../../assets/images/Datu%20basea/9abb0fc000f9bb1c46cf80827465225f.jpg" /></p>
-<p>Al ejecutar los seeders, Artisan siempre llama a la clase DatabaseSeeder; por tanto, para ejecutar nuestro seeder, "llamaremos" (instanciaremos) nuestra clase desde el método run() de esa clase.</p>
-<p>Se puede llamar a más de uno desde este método; se ejecutarán en el orden en que se escriban manualmente.</p>
-<div class="highlight"><pre><span></span><code><span class="x">$this-&gt;call(PupilSeeder::class);</span>
+<h3 id="databasefactoriesstudentfactoryphp">database/factories/StudentFactory.php</h3>
+<div class="highlight"><pre><span></span><code><span class="x">namespace Database\Factories;</span>
+
+<span class="x">use Illuminate\Database\Eloquent\Factories\Factory;</span>
+<span class="x">use Illuminate\Support\Str;</span>
+
+<span class="x">class StudentFactory extends Factory</span>
+<span class="x">{</span>
+<span class="x">    public function definition(): array</span>
+<span class="x">    {</span>
+<span class="x">        return [</span>
+<span class="x">            &#39;name&#39; =&gt; fake()-&gt;name(),</span>
+<span class="x">            &#39;email&#39; =&gt; Str::uuid() . &#39;@example.test&#39;,</span>
+<span class="x">            &#39;birth_date&#39; =&gt; fake()-&gt;dateTimeBetween(&#39;-30 years&#39;, &#39;-18 years&#39;)-&gt;format(&#39;Y-m-d&#39;),</span>
+<span class="x">            &#39;city&#39; =&gt; fake()-&gt;randomElement([&#39;Bilbo&#39;, &#39;Basauri&#39;, &#39;Barakaldo&#39;, &#39;Getxo&#39;, &#39;Galdakao&#39;]),</span>
+<span class="x">        ];</span>
+<span class="x">    }</span>
+<span class="x">}</span>
 </code></pre></div>
-<p>Una vez hecho todo esto, ejecutaremos el seeder para cargar los datos en nuestra base de datos:</p>
+<p>En <code>database/seeders/DatabaseSeeder.php</code>, sustituye el método <code>run()</code> inicial. Añade <code>use App\Models\Student;</code> y elimina la importación de <code>User</code>, que ya no se utiliza.</p>
+<div class="highlight"><pre><span></span><code><span class="x">public function run(): void</span>
+<span class="x">{</span>
+<span class="x">    $this-&gt;call(StudentSeeder::class);</span>
+
+<span class="x">    if (Student::count() &lt; 20) {</span>
+<span class="x">        Student::factory()-&gt;count(20 - Student::count())-&gt;create();</span>
+<span class="x">    }</span>
+<span class="x">}</span>
+</code></pre></div>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>db:seed
 </code></pre></div>
-<h2 id="factories">Factories</h2>
-<p>Documentación: <a href="https://laravel.com/framework/docs/13.x/seeding">https://laravel.com/framework/docs/13.x/seeding</a></p>
-<p>Los seeders son una buena opción cuando tenemos pocos datos, pero hay otra opción para cuando necesitamos muchos datos de prueba: los factories. Son clases pensadas para el desarrollo.</p>
-<p>Los factories son bastante fáciles de usar; hay que seguir estos pasos:</p>
-<ol>
-<li>Crearemos una clase llamada PupilFactory:</li>
-</ol>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:factory<span class="w"> </span>PupilFactory
-</code></pre></div>
-<ol>
-<li>Como vemos, se ha creado el archivo PupilFactory.php en la carpeta database &gt; factories.</li>
-<li>Dentro de la función Definition asignaremos un valor aleatorio a cada campo de la tabla; podemos hacerlo gracias al componente Faker.</li>
-<li>Faker es una biblioteca de PHP que genera datos aleatorios: nombres, direcciones, teléfonos, etc.</li>
-</ol>
-<p>Para ver todos los datos que puede generar Faker, visita <a href="https://github.com/fzaninotto/Faker">este enlace</a>.</p>
-<ol>
-<li>Siguiendo con nuestro ejemplo, crearíamos un registro como este:</li>
-</ol>
-<p><img alt="Ejemplo de Factory" src="../../../assets/images/Datu%20basea/0a5678144436ee140eefad70a19d36d7.jpg" /></p>
-<ol>
-<li>Ahora, en DatabaseSeeder, debemos indicar que se ejecute el Factory en lugar de llamar primero al Seeder. Como se puede ver en el código, podemos indicar cuántas veces lo hará:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="x">use App\Models\Pupil;</span>
-
-<span class="x">public function run()    {</span>
-
-<span class="x">// $this-&gt;call(PupilSeeder::class);</span>
-</code></pre></div>
-<p>Pupil::factory(10)-&gt;create();</p>
-<p>}</p>
-<ol>
-<li>Una vez hecho todo esto, también debemos indicar en nuestro modelo que se usará un factory y cuáles serán los campos que se podrán rellenar, es decir, cuáles serán fillable:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="x">use HasFactory;</span>
-
-<span class="x">protected $fillable = [&#39;name&#39;, &#39;age&#39;, &#39;phone&#39;, &#39;address&#39;];</span>
-</code></pre></div>
-<p><img alt="Modelo y campos fillable" src="../../../assets/images/Datu%20basea/96c5b823146a03e885e9737fcb695443.jpg" /></p>
-<p>Una vez hecho esto, volveremos a ejecutar el seeder:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>db:seed
-</code></pre></div>
+<p><a href="https://laravel.com/docs/13.x/migrations">Laravel 13 · Migraciones</a> · <a href="https://laravel.com/docs/13.x/seeding">Seeders</a> · <a href="https://laravel.com/docs/13.x/eloquent-factories">Factories</a></p>
+<p><a href="../all-show-create-edit-delete-adibideekin/">Siguiente · CRUD de estudiantes</a></p>
 
 
 
