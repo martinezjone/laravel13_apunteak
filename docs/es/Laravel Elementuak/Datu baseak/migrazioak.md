@@ -147,7 +147,7 @@ php artisan make:migration create_posts_table
 Una vez creado el archivo, podemos ver que se ha generado una clase nueva; después modificaremos los métodos up() y down():
 
 ```php
-    public function up(): void{
+    public function up(){
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
             $table->string('title');
@@ -158,7 +158,7 @@ Una vez creado el archivo, podemos ver que se ha generado una clase nueva; despu
 
     // Reverse the migrations.
 
-    public function down(): void{
+    public function down(){
         Schema::dropIfExists('posts');
     }
 ```
@@ -183,14 +183,14 @@ Se creará un documento de migración con los métodos anteriores; aquí añadir
     Como la tabla ya tendrá datos, al crear el campo debemos indicar que puede ser null para evitar errores, o asignarle un valor por defecto. Lo escribiremos en el método up().
 
 ```php
-    public function up(): void
+    public function up()
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('avatar')->nullable();
         });
     }
 
-    public function down(): void
+    public function down()
     {
         Schema::table('users', function (Blueprint $table) {
             $table->dropColumn('avatar');

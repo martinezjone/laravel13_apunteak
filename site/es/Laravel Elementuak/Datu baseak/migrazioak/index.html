@@ -1138,6 +1138,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="¿Qué son las migraciones?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metodos-up-y-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos up() y down()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2746,6 +2763,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="¿Qué son las migraciones?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metodos-up-y-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos up() y down()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2898,6 +2932,7 @@
 <p>Gracias a ellas, los cambios realizados en la base de datos quedan documentados y controlados, de modo que otras personas también puedan ejecutarlos o, si surge algún problema, se pueda volver al estado anterior.</p>
 <p>También podemos utilizar las migraciones para gestionar las tablas de la base de datos, es decir, para crear tablas nuevas, cambiar algún campo de una tabla o eliminarlo.</p>
 <p>Las migraciones se guardan en la carpeta <code>database&gt;migrations</code>.</p>
+<h3 id="metodos-up-y-down">Métodos up() y down()</h3>
 <p>Cada migración está en un archivo PHP que contiene una clase Migration con dos métodos: <code>up() y down()</code>. Al ejecutar la migración, se invoca el método <code>up()</code>; al hacer reset, refresh u operaciones similares, se invoca el método <code>down()</code>.</p>
 <ul>
 <li><strong>up()</strong>: se utiliza para aplicar cambios en la base de datos (crear una tabla, añadir una columna...).</li>

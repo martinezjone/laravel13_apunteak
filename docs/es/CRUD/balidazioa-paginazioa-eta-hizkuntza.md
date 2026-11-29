@@ -45,7 +45,7 @@ $students = Student::orderBy('id')->limit(10)->get();
 En el método `StudentController::index()`, sustituye la consulta `Student::all()`. Ordenaremos los estudiantes por nombre y mostraremos como máximo diez por página.
 
 ```php
-public function index(): View
+public function index()
 {
     $students = Student::orderBy('name')->paginate(10);
 
@@ -94,7 +94,7 @@ Ya tenemos preparados los formularios para crear y editar estudiantes. Ahora com
 En el archivo `app/Http/Controllers/StudentController.php`, sustituye el método `store()`. Introduce las reglas de validación en el array que pasamos a la llamada `$request->validate()`. Cada clave debe coincidir con el atributo `name` de un campo del formulario.
 
 ```php
-public function store(Request $request): RedirectResponse
+public function store(Request $request)
 {
     $validated = $request->validate([
         'name' => ['required', 'string', 'max:100'],
@@ -123,7 +123,7 @@ Si la validación es correcta, el método `validate()` devuelve el array con los
 Añade `use Illuminate\Validation\Rule;` entre las importaciones del controlador. Después, sustituye el método `update()`.
 
 ```php
-public function update(Request $request, Student $student): RedirectResponse
+public function update(Request $request, Student $student)
 {
     $validated = $request->validate([
         'name' => ['required', 'string', 'max:100'],

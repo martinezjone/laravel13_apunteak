@@ -45,7 +45,7 @@ php artisan make:test JardueraApiTest
 ```
 
 ```php
-public function test_jardueren_zerrenda_jaso_daiteke(): void
+public function test_jardueren_zerrenda_jaso_daiteke()
 {
     $response = $this->getJson('/api/jarduerak');
     $response->assertOk();

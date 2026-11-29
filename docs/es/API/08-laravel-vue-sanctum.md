@@ -72,7 +72,7 @@ Cuando Vue es nuestra SPA de primera parte, la **autenticación mediante cookies
 
 ```php
 // bootstrap/app.php (middleware konfigurazioaren barruan)
-->withMiddleware(function (Middleware $middleware): void {
+->withMiddleware(function (Middleware $middleware) {
     $middleware->statefulApi();
 })
 ```

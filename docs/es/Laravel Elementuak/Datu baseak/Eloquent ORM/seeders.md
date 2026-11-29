@@ -34,7 +34,7 @@ use Illuminate\Database\Seeder;
 
 class PostSeeder extends Seeder
 {
-    public function run(): void
+    public function run()
     {
         //
     }
@@ -64,7 +64,7 @@ Hay varias formas de insertar datos. Veremos dos opciones.
 La primera opción consiste en crear un objeto de la clase `Post` y rellenar sus propiedades una por una.
 
 ```php
-public function run(): void
+public function run()
 {
     $post = new Post();
 
@@ -93,7 +93,7 @@ Otra opción es utilizar el método `create()` de Eloquent.
 Con este método podemos crear un registro nuevo y guardarlo en la base de datos en una sola instrucción.
 
 ```php
-public function run(): void
+public function run()
 {
     Post::create([
         'title' => 'Mi primer post',
@@ -132,7 +132,7 @@ use App\Models\Post;
 
 class PostSeeder extends Seeder
 {
-    public function run(): void
+    public function run()
     {
         Post::create([
             'title' => 'Aprendiendo Laravel',
@@ -158,7 +158,7 @@ Cuando ejecutamos el comando `php artisan db:seed`, Laravel llama por defecto al
 Para ejecutar nuestro `PostSeeder`, escribiremos lo siguiente dentro de la clase `DatabaseSeeder`:
 
 ```php
-public function run(): void
+public function run()
 {
     $this->call(PostSeeder::class);
 }
@@ -177,7 +177,7 @@ En una aplicación podemos tener varios seeders, por ejemplo:
 Para ejecutarlos todos desde la clase `DatabaseSeeder`, podemos pasar un array al método `call()`:
 
 ```php
-public function run(): void
+public function run()
 {
     $this->call([
         UserSeeder::class,
@@ -192,7 +192,7 @@ Los seeders se ejecutarán **en el orden indicado en el array**.
 Otra opción es llamar varias veces al método `call()`:
 
 ```php
-public function run(): void
+public function run()
 {
     $this->call(UserSeeder::class);
     $this->call(CategorySeeder::class);

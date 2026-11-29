@@ -22,10 +22,8 @@ use App\Http\Controllers\StudentController;
 namespace App\Http\Controllers;
 
 use App\Models\Student;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use Illuminate\View\View;
 
 class StudentController extends Controller
 {
@@ -44,7 +42,7 @@ Route::get('/students', [StudentController::class, 'index'])->name('students.ind
 ### Kontroladorea
 
 ```php
-public function index(): View
+public function index()
 {
     $students = Student::all();
 
@@ -87,7 +85,7 @@ Route::get('/students/{student}', [StudentController::class, 'show'])->name('stu
 ### Kontroladorea
 
 ```php
-public function show(Student $student): View
+public function show(Student $student)
 {
     return view('students.show', compact('student'));
 }
@@ -124,12 +122,12 @@ Route::post('/students', [StudentController::class, 'store'])->name('students.st
 ### Kontroladorea
 
 ```php
-public function create(): View
+public function create()
 {
     return view('students.create');
 }
 
-public function store(Request $request): RedirectResponse
+public function store(Request $request)
 {
     // Array osoa pasatzen
     $student = Student::create([
@@ -207,12 +205,12 @@ Route::put('/students/{student}', [StudentController::class, 'update'])->name('s
 ### Kontroladorea
 
 ```php
-public function edit(Student $student): View
+public function edit(Student $student)
 {
     return view('students.edit', compact('student'));
 }
 
-public function update(Request $request, Student $student): RedirectResponse
+public function update(Request $request, Student $student)
 {
     // Array parametro guztiekin
     $student->update([
@@ -273,12 +271,12 @@ Route::delete('/students/{student}', [StudentController::class, 'destroy'])->nam
 ### Kontroladorea
 
 ```php
-public function delete(Student $student): View
+public function delete(Student $student)
 {
     return view('students.delete', compact('student'));
 }
 
-public function destroy(Student $student): RedirectResponse
+public function destroy(Student $student)
 {
     $student->delete();
 

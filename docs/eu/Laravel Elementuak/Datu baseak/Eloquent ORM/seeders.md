@@ -34,7 +34,7 @@ use Illuminate\Database\Seeder;
 
 class PostSeeder extends Seeder
 {
-    public function run(): void
+    public function run()
     {
         //
     }
@@ -64,7 +64,7 @@ Datuak sartzeko hainbat modu daude. Bi aukera ikusiko ditugu.
 Lehenengo aukera `Post` klaseko objektu bat sortzea eta bere propietateak banan-banan betetzea da.
 
 ```php
-public function run(): void
+public function run()
 {
     $post = new Post();
 
@@ -93,7 +93,7 @@ Beste aukera bat Eloquent-en `create()` metodoa erabiltzea da.
 Metodo honen bidez, erregistro berri bat sortu eta datu-basean gorde dezakegu instrukzio bakar batean.
 
 ```php
-public function run(): void
+public function run()
 {
     Post::create([
         'title' => 'Nire lehenego Post-a',
@@ -132,7 +132,7 @@ use App\Models\Post;
 
 class PostSeeder extends Seeder
 {
-    public function run(): void
+    public function run()
     {
         Post::create([
             'title' => 'Laravel ikasten',
@@ -158,7 +158,7 @@ Fitxategi hau Seeder nagusia da, eta beste Seeder batzuk exekutatzeko erabiltzen
 Gure `PostSeeder` exekutatzeko, `DatabaseSeeder` klasearen barruan honako hau idatziko dugu:
 
 ```php
-public function run(): void
+public function run()
 {
     $this->call(PostSeeder::class);
 }
@@ -177,7 +177,7 @@ Aplikazio batean hainbat Seeder izan ditzakegu, adibidez:
 Horiek guztiak `DatabaseSeeder` klasetik exekutatzeko, `call()` metodoari array bat pasa diezaiokegu:
 
 ```php
-public function run(): void
+public function run()
 {
     $this->call([
         UserSeeder::class,
@@ -192,7 +192,7 @@ Seeder-ak **arrayan adierazitako ordenan** exekutatuko dira.
 Beste aukera bat `call()` metodoari hainbat aldiz deitzea da:
 
 ```php
-public function run(): void
+public function run()
 {
     $this->call(UserSeeder::class);
     $this->call(CategorySeeder::class);

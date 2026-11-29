@@ -72,7 +72,7 @@ Vue gure lehen mailako SPA denean, **Sanctum-en cookie eta saio bidezko autentif
 
 ```php
 // bootstrap/app.php (middleware konfigurazioaren barruan)
-->withMiddleware(function (Middleware $middleware): void {
+->withMiddleware(function (Middleware $middleware) {
     $middleware->statefulApi();
 })
 ```

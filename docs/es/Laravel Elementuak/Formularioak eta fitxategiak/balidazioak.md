@@ -145,7 +145,7 @@ class StorePupilRequest extends FormRequest
 
 {
 
-public function authorize(): bool
+public function authorize()
 
 {
 
@@ -153,7 +153,7 @@ return true;
 
 }
 
-public function rules(): array
+public function rules()
 
 {
 
@@ -181,7 +181,7 @@ public function store(StorePupil $request){
 Si queremos cambiar los mensajes de validación, por ejemplo, traducirlos al euskera, crearíamos un método message(), como se ve en el siguiente ejemplo:
 
 ```php
-public function rules(): array
+public function rules()
 
 {
 
@@ -201,7 +201,7 @@ return [
 }
 
 ```php
-public function messages(): array
+public function messages()
 
 {
 
@@ -223,7 +223,7 @@ return [
 También podemos cambiar aquí los nombres de los atributos; para ello utilizaríamos el método attributes(), aunque es mejor hacerlo en el archivo validation.php.
 
 ```php
-public function attributes(): array
+public function attributes()
 
 {
 

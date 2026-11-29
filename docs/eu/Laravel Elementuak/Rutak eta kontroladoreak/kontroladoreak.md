@@ -23,7 +23,7 @@ namespace App\Http\Controllers;
 
 class HomeController extends Controller
 {
-    public function index(): string
+    public function index()
     {
         return 'Hau da nire blogaren hasierako orria. Ongi etorri!';
     }
@@ -57,7 +57,7 @@ Route::get('/welcome/{name?}', [HomeController::class, 'welcome']);
 Gehitu `welcome()` metodoa `HomeController` klasearen barruan:
 
 ```php
-public function welcome(string $name = 'gonbidatua'): string
+public function welcome(string $name = 'gonbidatua')
 {
     return 'Kaixo, ' . e($name) . '!';
 }
@@ -72,10 +72,10 @@ public function welcome(string $name = 'gonbidatua'): string
 
 ## Kontroladoretik Blade bistara
 
-Orain, `index()` metodoak hasierako orriaren izenburua eta mezua prestatuko ditu, eta Blade bistari pasatuko dizkio. Gehitu `use Illuminate\View\View;` kontroladorearen fitxategian, `namespace` lerroaren ondoren. Gero, ordezkatu `index()` metodoa:
+Orain, `index()` metodoak hasierako orriaren izenburua eta mezua prestatuko ditu, eta Blade bistari pasatuko dizkio. Gero, ordezkatu `index()` metodoa:
 
 ```php
-public function index(): View
+public function index()
 {
     $title = 'Hasiera';
     $message = 'Hau da nire blogaren hasierako orria. Ongi etorri!';
@@ -112,7 +112,7 @@ namespace App\Http\Controllers;
 
 class AboutController extends Controller
 {
-    public function __invoke(): string
+    public function __invoke()
     {
         return 'Blogari buruzko informazioa';
     }

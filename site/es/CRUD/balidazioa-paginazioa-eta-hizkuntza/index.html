@@ -3017,12 +3017,12 @@ php<span class="w"> </span>artisan<span class="w"> </span>lang:add<span class="w
 APP_FALLBACK_LOCALE=en
 </code></pre></div>
 <p>Si quieres utilizar el español como idioma alternativo, ejecuta <code>php artisan lang:add es</code> y establece <code>APP_FALLBACK_LOCALE=es</code>. Si la configuración está almacenada en caché, ejecuta <code>php artisan config:clear</code>. <a href="https://laravel.com/docs/13.x/localization#configuring-the-locale">Laravel · Configuración del idioma</a></p>
-<p><strong>3. Personalizar los nombres de los campos.</strong> En el archivo <code>lang/eu/validation.php</code>, añade estos nombres dentro de la sección <code>attributes</code> que ya existe.</p>
+<p><strong>3. Personalizar los nombres de los campos.</strong> En el archivo <code>lang/eu/validation.php</code>, añade estos nombres en euskera dentro de la sección <code>attributes</code> que ya existe.</p>
 <div class="highlight"><pre><span></span><code><span class="x">&#39;attributes&#39; =&gt; [</span>
-<span class="x">    &#39;name&#39; =&gt; &#39;nombre y apellidos&#39;,</span>
-<span class="x">    &#39;email&#39; =&gt; &#39;correo electrónico&#39;,</span>
-<span class="x">    &#39;birth_date&#39; =&gt; &#39;fecha de nacimiento&#39;,</span>
-<span class="x">    &#39;city&#39; =&gt; &#39;ciudad&#39;,</span>
+<span class="x">    &#39;name&#39; =&gt; &#39;izen-abizenak&#39;,</span>
+<span class="x">    &#39;email&#39; =&gt; &#39;helbide elektronikoa&#39;,</span>
+<span class="x">    &#39;birth_date&#39; =&gt; &#39;jaiotze-data&#39;,</span>
+<span class="x">    &#39;city&#39; =&gt; &#39;udalerria&#39;,</span>
 <span class="x">],</span>
 </code></pre></div>
 <p>Si el mensaje contiene <code>:attribute</code>, Laravel colocará el nombre correspondiente en su lugar. Prueba el formulario de nuevo con una dirección de correo electrónico que ya hayas utilizado. Para traducir textos escritos directamente en las plantillas Blade, utiliza las claves de traducción de la siguiente sección.</p>

@@ -39,7 +39,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PostFactory extends Factory
 {
-    public function definition(): array
+    public function definition()
     {
         return [
             //
@@ -63,7 +63,7 @@ Para ello, podemos utilizar la función `fake()`.
 En nuestra clase `PostFactory`, rellenaremos los campos `title` y `content` de la tabla `posts`:
 
 ```php
-public function definition(): array
+public function definition()
 {
     return [
         'title' => fake()->sentence(),
@@ -206,7 +206,7 @@ use App\Models\Post;
 Después, llamaremos a la factory desde el método `run()`:
 
 ```php
-public function run(): void
+public function run()
 {
     Post::factory()->count(10)->create();
 }
@@ -230,7 +230,7 @@ use App\Models\Post;
 
 class DatabaseSeeder extends Seeder
 {
-    public function run(): void
+    public function run()
     {
         // Insertar los datos definidos manualmente
         $this->call(PostSeeder::class);

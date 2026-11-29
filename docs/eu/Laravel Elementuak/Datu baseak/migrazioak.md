@@ -149,7 +149,7 @@ php artisan make:migration create_posts_table
 Behin fitxategia sortuta dugunean, klase berri bat sortu digutela ikusi dezakegu, horren ostean up() eta down() metodoak aldatuko ditugu:
 
 ```php
-    public function up(): void{
+    public function up(){
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
             $table->string('title');
@@ -160,7 +160,7 @@ Behin fitxategia sortuta dugunean, klase berri bat sortu digutela ikusi dezakegu
 
     // Reverse the migrations.
 
-    public function down(): void{
+    public function down(){
         Schema::dropIfExists('posts');
     }
 ```
@@ -186,14 +186,14 @@ Sortuko zaigu migrazio dokumentu bat aurreko metodoekin, beraz hemen eremua gehi
     Hau up() metodoan idatziko dugu.
 
 ```php
-    public function up(): void
+    public function up()
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('avatar')->nullable();
         });
     }
 
-    public function down(): void
+    public function down()
     {
         Schema::table('users', function (Blueprint $table) {
             $table->dropColumn('avatar');

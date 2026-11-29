@@ -45,7 +45,7 @@ $students = Student::orderBy('id')->limit(10)->get();
 `StudentController::index()` metodoan, ordezkatu `Student::all()` kontsulta. Ikasleak izenaren arabera ordenatuko ditugu, orriko gehienez hamar erakusteko.
 
 ```php
-public function index(): View
+public function index()
 {
     $students = Student::orderBy('name')->paginate(10);
 
@@ -94,7 +94,7 @@ Ikasleak sortzeko eta editatzeko formularioak prest ditugu. Orain, zerbitzarian 
 `app/Http/Controllers/StudentController.php` fitxategian, ordezkatu `store()` metodoa. Jarri balidazio-arauak `$request->validate()` deiari pasatzen diogun arrayan. Gako bakoitzak formularioko eremu baten `name` atributuarekin bat egin behar du.
 
 ```php
-public function store(Request $request): RedirectResponse
+public function store(Request $request)
 {
     $validated = $request->validate([
         'name' => ['required', 'string', 'max:100'],
@@ -123,7 +123,7 @@ Balidazioa ondo badoa, `validate()` metodoak balidatutako datuen arraya itzultze
 Gehitu `use Illuminate\Validation\Rule;` kontroladoreko inportazioen artean. Ondoren, ordezkatu `update()` metodoa.
 
 ```php
-public function update(Request $request, Student $student): RedirectResponse
+public function update(Request $request, Student $student)
 {
     $validated = $request->validate([
         'name' => ['required', 'string', 'max:100'],

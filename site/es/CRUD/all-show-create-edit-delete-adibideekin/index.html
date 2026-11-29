@@ -3362,11 +3362,9 @@
 <div class="admonition tip">
 <p class="admonition-title">directiva with()</p>
 <p>Como has visto, en esta ocasión hemos usado la directiva with() al hacer redirect(), lo que enviará un mensaje a la siguiente página para saber si la actualización se ha realizado correctamente. Pero para ello, mostraremos el mensaje en la página:</p>
-<div class="highlight"><pre><span></span><code>```
-@if (session(&#39;status&#39;))
+<div class="highlight"><pre><span></span><code>@if (session(&#39;status&#39;))
     &lt;p class=&quot;status&quot;&gt;{{ session(&#39;status&#39;) }}&lt;/p&gt;
 @endif
-```
 </code></pre></div>
 </div>
 <h2 id="5-eliminar-un-estudiante">5. Eliminar un estudiante</h2>

@@ -23,7 +23,7 @@ namespace App\Http\Controllers;
 
 class HomeController extends Controller
 {
-    public function index(): string
+    public function index()
     {
         return 'Esta es la página de inicio de mi blog. ¡Te doy la bienvenida!';
     }
@@ -57,7 +57,7 @@ Route::get('/welcome/{name?}', [HomeController::class, 'welcome']);
 Añade el método `welcome()` dentro de la clase `HomeController`:
 
 ```php
-public function welcome(string $name = 'invitado'): string
+public function welcome(string $name = 'invitado')
 {
     return '¡Hola, ' . e($name) . '!';
 }
@@ -72,10 +72,10 @@ La expresión `{name?}` indica que el segmento de la URL es opcional. Si falta e
 
 ## Del controlador a una vista Blade
 
-Ahora, el método `index()` preparará el título y el mensaje de la página de inicio y se los pasará a una vista Blade. Añade `use Illuminate\View\View;` en el archivo del controlador, después de la línea `namespace`. Después, sustituye el método `index()`:
+Ahora, el método `index()` preparará el título y el mensaje de la página de inicio y se los pasará a una vista Blade. Sustituye el método `index()` por el siguiente.
 
 ```php
-public function index(): View
+public function index()
 {
     $title = 'Inicio';
     $message = 'Esta es la página de inicio de mi blog. ¡Te doy la bienvenida!';
@@ -112,7 +112,7 @@ namespace App\Http\Controllers;
 
 class AboutController extends Controller
 {
-    public function __invoke(): string
+    public function __invoke()
     {
         return 'Información sobre el blog';
     }

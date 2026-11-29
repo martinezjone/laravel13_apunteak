@@ -145,7 +145,7 @@ class StorePupilRequest extends FormRequest
 
 {
 
-public function authorize(): bool
+public function authorize()
 
 {
 
@@ -153,7 +153,7 @@ return true;
 
 }
 
-public function rules(): array
+public function rules()
 
 {
 
@@ -181,7 +181,7 @@ public function store(StorePupil $request){
 Balidazioa idazten dituen mezuak aldatu nahi baditugu, adibidez, euskaratu, message() metodo bat sortuko genuke, hurrengo adibidean ikusten dugun moduan:
 
 ```php
-public function rules(): array
+public function rules()
 
 {
 
@@ -201,7 +201,7 @@ return [
 }
 
 ```php
-public function messages(): array
+public function messages()
 
 {
 
@@ -223,7 +223,7 @@ return [
 Atributuen izenak ere aldatu ditzakegun hemen, horretarako attributes() metodoa erabiliko genuke, baina hobeto daude validation.php fitxategian.
 
 ```php
-public function attributes(): array
+public function attributes()
 
 {
 

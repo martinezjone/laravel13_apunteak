@@ -44,7 +44,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void
+    public function up()
     {
         Schema::create('students', function (Blueprint $table) {
             $table->id();
@@ -56,7 +56,7 @@ return new class extends Migration
         });
     }
 
-    public function down(): void
+    public function down()
     {
         Schema::dropIfExists('students');
     }
@@ -108,7 +108,7 @@ use Illuminate\Database\Seeder;
 class StudentSeeder extends Seeder
 {
 
-    public function run(): void
+    public function run()
     {
         Student::create([
             'name' => 'Jon Bilbao',
@@ -138,7 +138,7 @@ use Illuminate\Support\Str;
 
 class StudentFactory extends Factory
 {
-    public function definition(): array
+    public function definition()
     {
         return [
             'name' => fake()->name(),
@@ -153,7 +153,7 @@ class StudentFactory extends Factory
 `database/seeders/DatabaseSeeder.php` fitxategian ordezkatu hasierako `run()` metodoa. Gehitu `use App\Models\Student;` eta kendu erabili gabe geratzen den `User` inportazioa.
 
 ```php
-public function run(): void
+public function run()
 {
     $this->call(StudentSeeder::class);
 

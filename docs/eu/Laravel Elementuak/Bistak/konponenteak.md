@@ -152,7 +152,6 @@ Komandoak `app/View/Components/Alert2.php` klasea eta `resources/views/component
 
 namespace App\View\Components;
 
-use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 class Alert2 extends Component
@@ -168,7 +167,7 @@ class Alert2 extends Component
         };
     }
 
-    public function render(): View
+    public function render()
     {
         return view('components.alert2');
     }
