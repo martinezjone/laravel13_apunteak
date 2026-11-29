@@ -1,119 +1,70 @@
 # Subir una imagen
 
-## Añadir un campo nuevo (en la tabla ikasles)
+Usaremos la foto de un estudiante de TxurdiGest como ejemplo. Guardaremos el archivo en el disco público y su ruta relativa en la base de datos.
 
-Para subir la foto del alumno utilizaremos el ejemplo que hemos desarrollado hasta ahora. Para ello, modificaremos la tabla pupils de nuestra base de datos añadiendo un nuevo campo llamado "photo".
+## Preparar el almacenamiento
 
-Recuerda que para hacerlo hay que crear una nueva migración. Esta vez también utilizaremos las convenciones de Laravel: igual que para crear una tabla utilizábamos create\_xxx\_table, para añadir columnas nuevas utilizaremos este formato:
-
-```bash
-php artisan make:migration add_photo_to_pupils_table
-```
-
-Como vemos, la migración está lista para añadir el campo correspondiente. Lo añadiremos en el método up() y lo eliminaremos en el método down().
-
-```php
-$table->string('photo')->nullable()->after('address');
-```
-
-Con esto indicamos que se cree un campo nuevo llamado "photo"; indicamos nullable() porque puede ser null (para que los datos anteriores no den error) y after('address') para añadirlo después del campo address y antes de timestamps.
-
-En el método down() especificamos la acción inversa; en este caso, eliminamos la columna que añadimos en el método up():
-
-```php
-$table->dropColumn('photo');
-```
-
-![](../../../assets/images/Irudi%20bat%20igo/e5469230605c1f9ba765a0cf3d64f7ff.jpg)
-
-## Almacenamiento de archivos
-
-Documentación de Laravel: <https://laravel.com/framework/docs/13.x/filesystem#main-content>
-
-La integración Flysystem proporciona a Laravel muchos controladores para trabajar con archivos. Storage nos permitirá trabajar con archivos.
-
-La configuración se realiza en el archivo config/filesystems.php. Aquí encontraremos distintos discos, lo que nos permite trabajar con varios sistemas diferentes.
-
-Cada disco representa un controlador de almacenamiento y una ubicación de almacenamiento específicos.
-
-En nuestro archivo se indica que, de forma predeterminada, se utilizará el disco local, pero lo cambiaremos a public:
-
-'default' => env('FILESYSTEM\_DISK', 'public'),
-
-Ahora tendremos que saber dónde guardar nuestras imágenes. Al principio podríamos guardarlas en cualquier sitio, pero Laravel ya tiene preparada la carpeta "storage" para guardar nuestros archivos, así que también las guardaremos ahí, dentro de la carpeta storage/app/public.
-
-Pero esto plantea un problema, porque, como sabemos, el navegador solo puede leer la carpeta public. Para solucionarlo, podemos crear un "enlace simbólico" a la carpeta storage dentro de nuestra carpeta public. Podemos hacerlo desde el terminal.
+Crea una migración para añadir `photo_path` a la tabla `students`. La foto es opcional, por eso la columna admite `null`.
 
 ```bash
+php artisan make:migration add_photo_path_to_students_table --table=students
+```
+
+- `up()`: `$table->string('photo_path')->nullable();`
+- `down()`: `$table->dropColumn('photo_path');`
+
+Añade `photo_path` a `$fillable` en el modelo `Student` y ejecuta estos comandos.
+
+```bash
+php artisan migrate
 php artisan storage:link
 ```
 
-Así se enlazará public/storage → storage/app/public.
+El disco `public` guarda los archivos en `storage/app/public`. `storage:link` crea el enlace `public/storage` para acceder a las imágenes desde el navegador. Indicaremos el disco en la llamada a `store()` sin cambiar el disco predeterminado de `config/filesystems.php`. [Laravel · Public disk](https://laravel.com/docs/13.x/filesystem#the-public-disk)
 
-## Subir una imagen (vista y controlador) - Storage
+## Enviar el archivo desde el formulario
 
-Primero daremos la opción de subir un archivo en la vista "pupils.create":
+Añade `enctype="multipart/form-data"` a las etiquetas `<form>` para crear y editar estudiantes. Añade el campo `photo` en `resources/views/students/_form.blade.php`.
 
-Foto: <input type="file" name="photo" id="photo" accept="image/\*">
-
-Recuerda que en la etiqueta form siempre tendremos que incluir enctype="multipart/form-data".
-
-Como habrás observado, aquí hemos indicado con accept que solo se pueden subir imágenes, pero esto no es suficiente; también tendremos que validar en el controlador. En nuestro caso lo haremos en PupilController.php:
-
-```php
-$request->validate([
+```blade
+<label for="photo">Foto (opcional)</label>
+<input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp">
+@error('photo')
+    <p class="error">{{ $message }}</p>
+@enderror
 ```
 
-'name' => 'required|max:75',
-
-'age' => 'required|integer',
-
-'phone' => 'required|max:35',
-
-'address' => 'required|max:75',
-
-]);
-
-Al escribir ambas cosas nos aseguraremos de que en nuestra base de datos solo se suban imágenes.
-
-Para poder utilizar Storage Facade, recuerda que hay que añadir: use Illuminate\Support\Facades\Storage;
-
-En la vista también utilizaremos el método url() para ver nuestra imagen:
+El atributo `accept` indica los formatos al selector de archivos. En el servidor, añade esta regla a la validación de `store()` y `update()` en `StudentController`.
 
 ```php
-<img src="{{ url('storage/' . $pupil->photo)}}" alt="" width="80px" height="80px"/>
+'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
 ```
 
-## Subir una imagen (controlador) - move
+## Guardar el archivo y su ruta
+
+En `store()`, después de la validación y antes del `return`, sustituye la línea anterior `Student::create($validated)` por este bloque.
 
 ```php
-public function store(StorePupil $request){
-```
-
-$new\_pupil = $request->validated();
-
-// Irudia igoko dugu
+unset($validated['photo']);
 
 if ($request->hasFile('photo')) {
-
-```php
-$file = $request->file('photo');
-
-$destinationPath = public_path('storage/pupils');
-
-$filename = $file->getClientOriginalName();
-
-$file->move($destinationPath, $filename);
-```
-
-$new\_pupil['photo'] = 'pupils/' . $filename; // Bide erlatiboa gordetzen dugu
-
+    $validated['photo_path'] = $request->file('photo')->store('students', 'public') ?: null;
 }
 
-Pupil::create($new\_pupil);
-
-```php
-return redirect()->route('pupils.index')->with('success', 'Ikaslea ondo sortu da.');
-
-}
+Student::create($validated);
 ```
+
+`hasFile('photo')` comprueba si se ha enviado una foto. `store('students', 'public')` genera el nombre, guarda el archivo en `storage/app/public/students` y devuelve una ruta relativa, por ejemplo `students/abc123.jpg`. [Laravel · File uploads](https://laravel.com/docs/13.x/filesystem#file-uploads)
+
+## Mostrar la foto
+
+En la ficha del estudiante, muestra la imagen cuando haya un valor en `photo_path`.
+
+```blade
+@if ($student->photo_path)
+    <img src="{{ asset('storage/' . $student->photo_path) }}"
+        alt="Foto de {{ $student->name }}" width="160">
+@endif
+```
+
+Consulta [Foto del estudiante](../../CRUD/ikaslearen-argazkia.md) para los pasos de sustitución y borrado de archivos.
