@@ -3176,10 +3176,8 @@
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
 <span class="k">use</span> <span class="nx">App\Models\Student</span><span class="p">;</span>
-<span class="k">use</span> <span class="nx">Illuminate\Http\RedirectResponse</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">Illuminate\Http\Request</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">Illuminate\Validation\Rule</span><span class="p">;</span>
-<span class="k">use</span> <span class="nx">Illuminate\View\View</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">StudentController</span> <span class="k">extends</span> <span class="nx">Controller</span>
 <span class="p">{</span>
@@ -3191,7 +3189,7 @@
 <span class="x">Route::get(&#39;/students&#39;, [StudentController::class, &#39;index&#39;])-&gt;name(&#39;students.index&#39;);</span>
 </code></pre></div>
 <h3 id="controlador">Controlador</h3>
-<div class="highlight"><pre><span></span><code><span class="x">public function index(): View</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function index()</span>
 <span class="x">{</span>
 <span class="x">    $students = Student::all();</span>
 
@@ -3224,7 +3222,7 @@
 <span class="x">Route::get(&#39;/students/{student}&#39;, [StudentController::class, &#39;show&#39;])-&gt;name(&#39;students.show&#39;);</span>
 </code></pre></div>
 <h3 id="controlador_1">Controlador</h3>
-<div class="highlight"><pre><span></span><code><span class="x">public function show(Student $student): View</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function show(Student $student)</span>
 <span class="x">{</span>
 <span class="x">    return view(&#39;students.show&#39;, compact(&#39;student&#39;));</span>
 <span class="x">}</span>
@@ -3251,12 +3249,12 @@
 <span class="x">Route::post(&#39;/students&#39;, [StudentController::class, &#39;store&#39;])-&gt;name(&#39;students.store&#39;);</span>
 </code></pre></div>
 <h3 id="controlador_2">Controlador</h3>
-<div class="highlight"><pre><span></span><code><span class="x">public function create(): View</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function create()</span>
 <span class="x">{</span>
 <span class="x">    return view(&#39;students.create&#39;);</span>
 <span class="x">}</span>
 
-<span class="x">public function store(Request $request): RedirectResponse</span>
+<span class="x">public function store(Request $request)</span>
 <span class="x">{</span>
 <span class="x">    // Pasamos todo el array</span>
 <span class="x">    $student = Student::create([</span>
@@ -3319,12 +3317,12 @@
 <span class="x">Route::put(&#39;/students/{student}&#39;, [StudentController::class, &#39;update&#39;])-&gt;name(&#39;students.update&#39;);</span>
 </code></pre></div>
 <h3 id="controlador_3">Controlador</h3>
-<div class="highlight"><pre><span></span><code><span class="x">public function edit(Student $student): View</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function edit(Student $student)</span>
 <span class="x">{</span>
 <span class="x">    return view(&#39;students.edit&#39;, compact(&#39;student&#39;));</span>
 <span class="x">}</span>
 
-<span class="x">public function update(Request $request, Student $student): RedirectResponse</span>
+<span class="x">public function update(Request $request, Student $student)</span>
 <span class="x">{</span>
 <span class="x">    // Array con todos los parámetros</span>
 <span class="x">    $student-&gt;update([</span>
@@ -3374,12 +3372,12 @@
 <span class="x">Route::delete(&#39;/students/{student}&#39;, [StudentController::class, &#39;destroy&#39;])-&gt;name(&#39;students.destroy&#39;);</span>
 </code></pre></div>
 <h3 id="controlador_4">Controlador</h3>
-<div class="highlight"><pre><span></span><code><span class="x">public function delete(Student $student): View</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function delete(Student $student)</span>
 <span class="x">{</span>
 <span class="x">    return view(&#39;students.delete&#39;, compact(&#39;student&#39;));</span>
 <span class="x">}</span>
 
-<span class="x">public function destroy(Student $student): RedirectResponse</span>
+<span class="x">public function destroy(Student $student)</span>
 <span class="x">{</span>
 <span class="x">    $student-&gt;delete();</span>
 

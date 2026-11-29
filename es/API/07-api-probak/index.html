@@ -2737,7 +2737,7 @@
 <h2 id="prueba-automatizada-en-laravel">Prueba automatizada en Laravel</h2>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:test<span class="w"> </span>JardueraApiTest
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="x">public function test_jardueren_zerrenda_jaso_daiteke(): void</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function test_jardueren_zerrenda_jaso_daiteke()</span>
 <span class="x">{</span>
 <span class="x">    $response = $this-&gt;getJson(&#39;/api/jarduerak&#39;);</span>
 <span class="x">    $response-&gt;assertOk();</span>

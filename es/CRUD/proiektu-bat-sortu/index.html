@@ -2708,11 +2708,10 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
-<span class="k">use</span> <span class="nx">Illuminate\View\View</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">HomeController</span> <span class="k">extends</span> <span class="nx">Controller</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span><span class="o">:</span> <span class="nx">View</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;home.index&#39;</span><span class="p">);</span>
     <span class="p">}</span>

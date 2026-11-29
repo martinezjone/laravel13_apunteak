@@ -2763,7 +2763,7 @@
 
 <span class="k">class</span> <span class="nc">HomeController</span> <span class="k">extends</span> <span class="nx">Controller</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="s1">&#39;Hau da nire blogaren hasierako orria. Ongi etorri!&#39;</span><span class="p">;</span>
     <span class="p">}</span>
@@ -2797,7 +2797,7 @@
 <div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/welcome/{name?}&#39;, [HomeController::class, &#39;welcome&#39;]);</span>
 </code></pre></div>
 <p>Gehitu <code>welcome()</code> metodoa <code>HomeController</code> klasearen barruan:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function welcome(string $name = &#39;gonbidatua&#39;): string</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function welcome(string $name = &#39;gonbidatua&#39;)</span>
 <span class="x">{</span>
 <span class="x">    return &#39;Kaixo, &#39; . e($name) . &#39;!&#39;;</span>
 <span class="x">}</span>
@@ -2825,8 +2825,8 @@
 </table>
 <p><code>{name?}</code> adierazpenak URLaren segmentua aukerakoa dela adierazten du. Segmentua falta denean, metodoak <code>'gonbidatua'</code> balio lehenetsia erabiltzen du. <code>e()</code> laguntzaileak URLtik jasotako izena HTMLan testu gisa erakusteko prestatzen du.</p>
 <h2 id="kontroladoretik-blade-bistara">Kontroladoretik Blade bistara</h2>
-<p>Orain, <code>index()</code> metodoak hasierako orriaren izenburua eta mezua prestatuko ditu, eta Blade bistari pasatuko dizkio. Gehitu <code>use Illuminate\View\View;</code> kontroladorearen fitxategian, <code>namespace</code> lerroaren ondoren. Gero, ordezkatu <code>index()</code> metodoa:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function index(): View</span>
+<p>Orain, <code>index()</code> metodoak hasierako orriaren izenburua eta mezua prestatuko ditu, eta Blade bistari pasatuko dizkio. Gero, ordezkatu <code>index()</code> metodoa:</p>
+<div class="highlight"><pre><span></span><code><span class="x">public function index()</span>
 <span class="x">{</span>
 <span class="x">    $title = &#39;Hasiera&#39;;</span>
 <span class="x">    $message = &#39;Hau da nire blogaren hasierako orria. Ongi etorri!&#39;;</span>
@@ -2852,7 +2852,7 @@
 
 <span class="k">class</span> <span class="nc">AboutController</span> <span class="k">extends</span> <span class="nx">Controller</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="fm">__invoke</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__invoke</span><span class="p">()</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="s1">&#39;Blogari buruzko informazioa&#39;</span><span class="p">;</span>
     <span class="p">}</span>

@@ -2891,7 +2891,7 @@
 </code></pre></div>
 <h2 id="paginacion">Paginación</h2>
 <p>En el método <code>StudentController::index()</code>, sustituye la consulta <code>Student::all()</code>. Ordenaremos los estudiantes por nombre y mostraremos como máximo diez por página.</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function index(): View</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function index()</span>
 <span class="x">{</span>
 <span class="x">    $students = Student::orderBy(&#39;name&#39;)-&gt;paginate(10);</span>
 
@@ -2923,7 +2923,7 @@
 <p>Ya tenemos preparados los formularios para crear y editar estudiantes. Ahora comprobaremos en el servidor los datos enviados antes de guardarlos en la base de datos.</p>
 <h3 id="1-validar-un-estudiante-nuevo">1. Validar un estudiante nuevo</h3>
 <p>En el archivo <code>app/Http/Controllers/StudentController.php</code>, sustituye el método <code>store()</code>. Introduce las reglas de validación en el array que pasamos a la llamada <code>$request-&gt;validate()</code>. Cada clave debe coincidir con el atributo <code>name</code> de un campo del formulario.</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function store(Request $request): RedirectResponse</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function store(Request $request)</span>
 <span class="x">{</span>
 <span class="x">    $validated = $request-&gt;validate([</span>
 <span class="x">        &#39;name&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>
@@ -2966,7 +2966,7 @@
 <p>Si la validación es correcta, el método <code>validate()</code> devuelve el array con los datos validados y lo pasamos a <code>create()</code>. Si falla, Laravel devuelve al usuario al formulario, con los mensajes de error y los valores enviados guardados en la sesión. En ese caso no se ejecuta la llamada <code>create()</code>.</p>
 <h3 id="2-validar-el-estudiante-editado">2. Validar el estudiante editado</h3>
 <p>Añade <code>use Illuminate\Validation\Rule;</code> entre las importaciones del controlador. Después, sustituye el método <code>update()</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function update(Request $request, Student $student): RedirectResponse</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function update(Request $request, Student $student)</span>
 <span class="x">{</span>
 <span class="x">    $validated = $request-&gt;validate([</span>
 <span class="x">        &#39;name&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>

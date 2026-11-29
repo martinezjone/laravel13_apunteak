@@ -3070,7 +3070,7 @@
 <p>Por tanto, el nombre <code>create_posts_table</code> indica que vamos a crear una tabla llamada <strong>posts</strong>.</p>
 </div>
 <p>Una vez creado el archivo, podemos ver que se ha generado una clase nueva; después modificaremos los métodos up() y down():</p>
-<div class="highlight"><pre><span></span><code><span class="x">    public function up(): void{</span>
+<div class="highlight"><pre><span></span><code><span class="x">    public function up(){</span>
 <span class="x">        Schema::create(&#39;posts&#39;, function (Blueprint $table) {</span>
 <span class="x">            $table-&gt;id();</span>
 <span class="x">            $table-&gt;string(&#39;title&#39;);</span>
@@ -3081,7 +3081,7 @@
 
 <span class="x">    // Reverse the migrations.</span>
 
-<span class="x">    public function down(): void{</span>
+<span class="x">    public function down(){</span>
 <span class="x">        Schema::dropIfExists(&#39;posts&#39;);</span>
 <span class="x">    }</span>
 </code></pre></div>
@@ -3097,14 +3097,14 @@
 <p class="admonition-title">Warning</p>
 <p>Como la tabla ya tendrá datos, al crear el campo debemos indicar que puede ser null para evitar errores, o asignarle un valor por defecto. Lo escribiremos en el método up().</p>
 </div>
-<div class="highlight"><pre><span></span><code><span class="x">    public function up(): void</span>
+<div class="highlight"><pre><span></span><code><span class="x">    public function up()</span>
 <span class="x">    {</span>
 <span class="x">        Schema::table(&#39;users&#39;, function (Blueprint $table) {</span>
 <span class="x">            $table-&gt;string(&#39;avatar&#39;)-&gt;nullable();</span>
 <span class="x">        });</span>
 <span class="x">    }</span>
 
-<span class="x">    public function down(): void</span>
+<span class="x">    public function down()</span>
 <span class="x">    {</span>
 <span class="x">        Schema::table(&#39;users&#39;, function (Blueprint $table) {</span>
 <span class="x">            $table-&gt;dropColumn(&#39;avatar&#39;);</span>

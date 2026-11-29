@@ -2923,7 +2923,7 @@
 
 <span class="k">class</span> <span class="nc">PostFactory</span> <span class="k">extends</span> <span class="nx">Factory</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">definition</span><span class="p">()</span><span class="o">:</span> <span class="k">array</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">definition</span><span class="p">()</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="p">[</span>
             <span class="c1">//</span>
@@ -2938,7 +2938,7 @@
 <p>Faker puede generar automáticamente distintos tipos de datos: nombres, direcciones de correo electrónico, números de teléfono, textos, fechas, números y más.</p>
 <p>Para ello, podemos utilizar la función <code>fake()</code>.</p>
 <p>En nuestra clase <code>PostFactory</code>, rellenaremos los campos <code>title</code> y <code>content</code> de la tabla <code>posts</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function definition(): array</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function definition()</span>
 <span class="x">{</span>
 <span class="x">    return [</span>
 <span class="x">        &#39;title&#39; =&gt; fake()-&gt;sentence(),</span>
@@ -3095,7 +3095,7 @@
 <div class="highlight"><pre><span></span><code><span class="x">use App\Models\Post;</span>
 </code></pre></div>
 <p>Después, llamaremos a la factory desde el método <code>run()</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function run(): void</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function run()</span>
 <span class="x">{</span>
 <span class="x">    Post::factory()-&gt;count(10)-&gt;create();</span>
 <span class="x">}</span>
@@ -3113,7 +3113,7 @@
 
 <span class="k">class</span> <span class="nc">DatabaseSeeder</span> <span class="k">extends</span> <span class="nx">Seeder</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">run</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">run</span><span class="p">()</span>
     <span class="p">{</span>
         <span class="c1">// Insertar los datos definidos manualmente</span>
         <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">call</span><span class="p">(</span><span class="nx">PostSeeder</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
