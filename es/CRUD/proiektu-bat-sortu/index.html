@@ -1970,6 +1970,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplo de middleware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2775,6 +2803,17 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 <span class="nt">button</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mf">.75</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="p">.</span><span class="nc">error</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#a31324</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">public/ + asset() vs resources/ + @vite</p>
+<p>En el ejemplo anterior hemos creado el CSS directamente en la carpeta <code>public/css/</code> y lo hemos cargado con el helper <code>asset()</code>. Esta es la forma <strong>clásica</strong>: Laravel sirve el archivo tal cual, sin procesarlo.</p>
+<p>En Laravel 13, sin embargo, la forma recomendada es escribir el CSS en <code>resources/css/app.css</code> y usar <code>@vite(['resources/css/app.css', 'resources/js/app.js'])</code> en el <code>&lt;head&gt;</code> del Blade. Vite se encarga de minificar el archivo, gestionar el cache busting y ofrecer HMR en desarrollo (los cambios se ven al instante, sin recargar la página). En un proyecto nuevo creado con un starter kit, esto ya viene configurado así.</p>
+<p>La directiva <code>@vite</code> distingue automáticamente dos situaciones:</p>
+<ul>
+<li><strong>En desarrollo</strong>: si <code>npm run dev</code> está en marcha (en otra terminal, junto a <code>php artisan serve</code>), carga los archivos directamente desde el servidor de Vite, con HMR.</li>
+<li><strong>En producción (o sin <code>npm run dev</code>)</strong>: hace falta haber ejecutado antes <code>npm run build</code>, que genera los archivos compilados en <code>public/build/</code>. Si no existen, Blade da un error.</li>
+</ul>
+<p>Es decir, <code>php artisan serve</code> por sí solo no basta para trabajar con Vite: o bien se arranca también <code>npm run dev</code>, o bien se ha ejecutado antes <code>npm run build</code>.</p>
+</div>
 <p>Si aparece el texto de bienvenida y el comando <code>php artisan route:list</code> muestra la ruta <code>home</code>, ya podemos empezar con la base de datos.</p>
 <p><a href="../datu-basea/">Siguiente · Base de datos</a></p>
 

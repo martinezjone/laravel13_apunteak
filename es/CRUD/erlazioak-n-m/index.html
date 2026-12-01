@@ -2048,6 +2048,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplo de middleware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2995,6 +3023,13 @@
 <span class="x">    });</span>
 <span class="x">}</span>
 </code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Colocar la columna en una posición concreta</p>
+<p>En la migración anterior, la columna <code>grade</code> se crea al final de la tabla por defecto. Si se quiere colocar justo después de un campo concreto (por ejemplo, detrás de <code>student_id</code>), hay que añadir el método <code>after()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">$table-&gt;unsignedTinyInteger(&#39;grade&#39;)-&gt;nullable()-&gt;after(&#39;student_id&#39;);</span>
+</code></pre></div>
+<p>Ten en cuenta que <code>after()</code> solo funciona con el motor MySQL/MariaDB. Si se usa SQLite o PostgreSQL, la posición física de la columna se ignora, pero no da error.</p>
+</div>
 <p>Ejecuta <code>php artisan migrate</code>. Añade <code>-&gt;withPivot('grade')</code> al final de las dos llamadas a <code>belongsToMany()</code>. Las matrículas existentes tendrán <code>null</code> en el campo de la nota.</p>
 <p>Por ejemplo, en el archivo <code>app/Models/Student.php</code>, el método <code>modules()</code> quedará así:</p>
 <div class="highlight"><pre><span></span><code><span class="x">public function modules()</span>

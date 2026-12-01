@@ -2048,6 +2048,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Middleware adibidea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2995,6 +3023,13 @@
 <span class="x">    });</span>
 <span class="x">}</span>
 </code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Zutabea leku jakin batean jarri</p>
+<p>Goiko migrazioan <code>grade</code> zutabea taularen bukaeran sortzen da modu lehenetsian. Beste eremu jakin baten ondoren jarri nahi bada (adibidez, <code>student_id</code>-ren atzetik), <code>after()</code> metodoa gehitu behar da:</p>
+<div class="highlight"><pre><span></span><code><span class="x">$table-&gt;unsignedTinyInteger(&#39;grade&#39;)-&gt;nullable()-&gt;after(&#39;student_id&#39;);</span>
+</code></pre></div>
+<p>Kontuan izan <code>after()</code> MySQL/MariaDB motorrarekin bakarrik funtzionatzen duela. SQLite edo PostgreSQL erabiliz gero, zutabearen posizio fisikoa ez da aintzat hartzen, baina ez du errorerik ematen.</p>
+</div>
 <p>Exekutatu <code>php artisan migrate</code>. Gehitu <code>-&gt;withPivot('grade')</code> bi <code>belongsToMany()</code> deien bukaeran. Lehendik dauden matrikulek <code>null</code> izango dute nota-eremuan.</p>
 <p>Adibidez, <code>app/Models/Student.php</code> fitxategian, <code>modules()</code> metodoa honela geratuko da.</p>
 <div class="highlight"><pre><span></span><code><span class="x">public function modules()</span>
