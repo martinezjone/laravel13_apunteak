@@ -134,6 +134,18 @@ button { margin-top: .75rem; }
 .error { color: #a31324; }
 ```
 
+!!! note "public/ + asset() vs resources/ + @vite"
+    Goiko adibidean CSSa zuzenean `public/css/` karpetan sortu dugu eta `asset()` helperrarekin kargatu dugu. Hau da forma **klasikoa**: Laravel-ek fitxategia dagoen bezala zerbitzatzen du, prozesatu gabe.
+
+    Laravel 13-n, ordea, gomendatutako forma CSSa `resources/css/app.css`-en idaztea eta Bladeko `<head>`-ean `@vite(['resources/css/app.css', 'resources/js/app.js'])` jartzea da. Vite-k fitxategia minifikatu, cache busting-a kudeatu eta garapenean HMR (aldaketak berehala ikusi, orria freskatu gabe) eskaintzen du. Starter kit-ekin sortutako proiektu berri batean hau da jada konfiguratuta dagoena.
+
+    `@vite` zuzenbidea bi egoerak bereizten ditu automatikoki:
+
+    - **Garapenean**: `npm run dev` exekutatzen ari bada (beste terminal batean, `php artisan serve`-rekin batera), Vite-ren zerbitzaritik zuzenean kargatzen du, HMRrekin.
+    - **Produkzioan (edo `npm run dev` gabe)**: aurretik `npm run build` eginda egon behar da, `public/build/` karpetan konpilatutako fitxategiak sortzeko. Horiek egon ezean, errorea ematen du.
+
+    Hau da, `php artisan serve` bakarrik ez da nahikoa Vite-rekin lan egiteko: edo `npm run dev` ere abiarazi behar da, edo lehenago `npm run build` egin behar da.
+
 Azaleko testua agertzen bada eta `php artisan route:list` aginduak `home` ibilbidea erakusten badu, datu-basearekin has gaitezke.
 
 [Hurrengoa · Datu-basea](datu-basea.md)

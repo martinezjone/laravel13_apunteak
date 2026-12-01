@@ -835,7 +835,7 @@
   <a href="#zer-da-middleware-bat" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Zer da Middleware bat?
+        Zer da middleware bat?
       
     </span>
   </a>
@@ -843,10 +843,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#middleware-sortu" class="md-nav__link">
+  <a href="#laravelek-lehenetsitakoak-auth-eta-guest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Middleware sortu:
+        Laravelek lehenetsitakoak: auth eta guest
       
     </span>
   </a>
@@ -854,10 +854,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#middlewarea-erregistratu" class="md-nav__link">
+  <a href="#middleware-propio-bat-sortu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Middlewarea erregistratu
+        Middleware propio bat sortu
       
     </span>
   </a>
@@ -865,10 +865,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#middleware-bat-hurrengoarekin-lotu" class="md-nav__link">
+  <a href="#erregistratu-eta-erabili" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Middleware bat hurrengoarekin lotu:
+        Erregistratu eta erabili
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adibide-praktiko-gehiago" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adibide praktiko gehiago
       
     </span>
   </a>
@@ -2012,6 +2023,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CRUD/middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Middleware adibidea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2647,7 +2686,7 @@
   <a href="#zer-da-middleware-bat" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Zer da Middleware bat?
+        Zer da middleware bat?
       
     </span>
   </a>
@@ -2655,10 +2694,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#middleware-sortu" class="md-nav__link">
+  <a href="#laravelek-lehenetsitakoak-auth-eta-guest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Middleware sortu:
+        Laravelek lehenetsitakoak: auth eta guest
       
     </span>
   </a>
@@ -2666,10 +2705,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#middlewarea-erregistratu" class="md-nav__link">
+  <a href="#middleware-propio-bat-sortu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Middlewarea erregistratu
+        Middleware propio bat sortu
       
     </span>
   </a>
@@ -2677,10 +2716,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#middleware-bat-hurrengoarekin-lotu" class="md-nav__link">
+  <a href="#erregistratu-eta-erabili" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Middleware bat hurrengoarekin lotu:
+        Erregistratu eta erabili
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adibide-praktiko-gehiago" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adibide praktiko gehiago
       
     </span>
   </a>
@@ -2705,101 +2755,97 @@
 
 
 <h1 id="middleware">Middleware</h1>
-<h2 id="zer-da-middleware-bat">Zer da Middleware bat?</h2>
-<p>Laraveleko middleware bat ibilbideetako filtro gisa funtzionatzen duen klase bat da, hau da, gure ibilbideari edo ibilbide-taldeari middelware bat gehitu diezaiokegu, adibidez, erabiltzaile bat gure aplikazioan autentifikatuta ez badago haietara sartzea murrizteko.</p>
-<p>Laraveleko middleware ezagunena eta erabiliena lehenespenez sortutakoetako bat da, middleware authenticate izenekoa, erabiltzaile bat gure aplikazioan logeatuta dagoen kontrolatzen duena. Gure ibilbideetan kautotze-middlewarea gehitzen badugu eta middlewareak egiaztatzen badu erabiltzailea ez dagoela egiaztatuta, lehenespenez login-biderantz birbideratuko luke.</p>
-<p>Hau da, gure rutetan jartzen diogun baldintza bat da, beraz eskaera egiterako orduan, gauza bat edo bestea egingo du.</p>
-<p>Laravelek baditu lehentsiko middleware batzuk, hauek: app&gt;http&gt;Middleware karpetan gordetzen ditu eta baita kernel.php fitxategian.</p>
-<p>Adbidez ikusi dezakegu zelan Laravelek baditu erabiltzen dituen bi, Providers &gt; RouteServiceProvider.php-n api eta web, baina guk sortu ditzakegu gute Middleware propioak:</p>
-<h2 id="middleware-sortu">Middleware sortu:</h2>
-<p>Middleware bat sortzeko, artisan erabiliko dugu modu honetan:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span class="w"> </span>DomingoMiddleware
+<h2 id="zer-da-middleware-bat">Zer da middleware bat?</h2>
+<p>Middleware bat eskaera bati (<em>request</em>) kontroladorera iritsi aurretik —edo erantzuna (<em>response</em>) bidali aurretik— aplikatzen zaion iragazki bat da. Erabiltzaile bat egiaztatuta dagoen ala ez begiratzeko erabiltzen da gehienetan, baina baita beste edozer baldintza egiaztatzeko ere: ordutegi bat, rol bat, IP bat...</p>
+<p>Bideratze-sisteman ibilbide bati edo ibilbide-talde bati middleware bat eslei diezaiokegu. Eskaera iristen denean, middlewareak erabaki dezake:</p>
+<ul>
+<li>Eskaera <strong>aurrera bidaltzea</strong> (kontroladorera iritsiko da normaltasunez), edo</li>
+<li>Eskaera <strong>geldiaraztea</strong> eta beste erantzun bat ematea (adibidez, <code>login</code>-era birbideratu edo 403 errorea itzuli).</li>
+</ul>
+<h2 id="laravelek-lehenetsitakoak-auth-eta-guest">Laravelek lehenetsitakoak: <code>auth</code> eta <code>guest</code></h2>
+<p>Laravelek berak dakartzan middleware ezagunenak hauek dira:</p>
+<ul>
+<li><strong><code>auth</code></strong>: erabiltzailea egiaztatuta (logeatuta) ez badago, ibilbide horretara sartzea eragotzi eta login-era birbideratzen du.</li>
+<li><strong><code>guest</code></strong>: alderantzizkoa egiten du — erabiltzailea <strong>jada</strong> egiaztatuta badago, ibilbide horretara (adibidez, login formulariora) sartzea eragotzi eta beste orri batera birbideratzen du.</li>
+</ul>
+<p>Ibilbide batean honela erabiltzen dira:</p>
+<div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/dashboard&#39;, [DashboardController::class, &#39;index&#39;])</span>
+<span class="x">    -&gt;middleware(&#39;auth&#39;);</span>
 </code></pre></div>
-<p>Komando honek, app/Http/Middleware  direktorioan klase berri bat jarriko du. Gure middleware honek zeozer egingo du eguna igandea dela ikusten duenean. Artisanen komando horrek oinarrizko middleware bat sortzen du, eta metodo bakarra izango du, handle() izenekoa.</p>
-<p>Metodo honek kontrolatuko du ia ingadea den ala ez, eta izatekotan mezua aterako du, horretarako hurrengo kodea sartuko dugu gure metedoan:</p>
-<p>if(date('w')==='0'){</p>
-<p>echo "Igandea da!";</p>
-<p>}else{</p>
-<p>echo "Gaur ez da igandea";</p>
-<p>}</p>
-<div class="highlight"><pre><span></span><code><span class="x">return $next($request); // Honek esan nahi du aurrera jarraituko duela</span>
+<h2 id="middleware-propio-bat-sortu">Middleware propio bat sortu</h2>
+<p>Artisanekin sortzen da:</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span class="w"> </span>CheckIsSundayMiddleware
 </code></pre></div>
-<p>Adibide honetan mezua aterako dugu echo baten bidez, dakigunez hau ez da horrela egiten, adibide hau egiteko bakarrik egingo dugu, mezu guztiak bisten bidez atera beharko genituzkelako, eta bestetik Middleware-ak eginkizunak normalean erabiltzailea leku batera edo bestera eramateko erabili oi da.</p>
-<h2 id="middlewarea-erregistratu">Middlewarea erregistratu</h2>
-<p>Orain, sisteman nola exekutatzen den ikusteko, middlewarea erregistratuko dugu. Modu globalean erregistratzen hasiko gara, gure aplikazioak aintzat hartzen dituen eskaera guztietan gauzatu dadin.</p>
-<p>Oso erraza da, Kernel.php artxibotik (app/Http/Kernel.php bidean dago) egiten da.</p>
-<p>Modu globat baten erregistratzeko</p>
-<p>Modu global batean exekutatu daitezkeen Middleware guztiak dauden Kerneko klaseko propietatean idatziko dugu:</p>
-<div class="highlight"><pre><span></span><code><span class="x">protected $middleware = [</span>
+<p>Honek <code>app/Http/Middleware/CheckIsSundayMiddleware.php</code> fitxategia sortzen du, <code>handle()</code> metodo bakarrarekin. Adibide gisa, igandeetan aplikazioa mantentze-lanetan dagoela adieraziko duen middleware bat osatuko dugu:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Http\Middleware</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">Closure</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Http\Request</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Symfony\Component\HttpFoundation\Response</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">CheckIsSundayMiddleware</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">handle</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">,</span> <span class="nx">Closure</span> <span class="nv">$next</span><span class="p">)</span><span class="o">:</span> <span class="nx">Response</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">now</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">isSunday</span><span class="p">())</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">response</span><span class="p">(</span><span class="s1">&#39;Igandeetan aplikazioa mantentze-lanetan dago.&#39;</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="nv">$next</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </code></pre></div>
-<p>.....</p>
-<p>\App\Http\Middleware\DomingoMiddleware::class,</p>
-<p>];</p>
-<p>Ikusten dugunez, exekutatuko diren middleware array batean sartu dugu gure, kasu honetan azkeneko elementua izango da, honek esan nahi du lehentasun gutxien duen middlewarea izango dela, lehentasuna handitu nahi izanez gero, arrayan lehenago kokatu beharko genuke.</p>
-<p>Middlewarea modu globalean erregistratu ondoren, aplikazioaren edozein orritan sar zaitezke, eta middlewarearen irteera ikusi beharko litzateke, igandea den ala ez jakinaraziz.</p>
-<p>Ibilibide zehatz baterako edo kontroladore bakar baten erregistratzeko</p>
-<p>Urrats hori egiteko hainbat modu daude, bai bide-sistematik bai kontrolatzaileetatik, baina beti hasi behar dugu Kernel.php fitxategian gure middlewareari izen bat ematen. Han, Kernel klasean, $routeMiddleware izeneko bigarren propietate bat dago, non array bat baitugu ibilbideetan erabili nahi ditugun middlewarrekin.</p>
-<p>Arrayaren elementu bakoitzak indize bat du, eta indize hori izango da middlewareari ematen diogun izena, bideratze-sistematik hari erreferentzia egiteko.</p>
-<div class="highlight"><pre><span></span><code><span class="x">protected $routeMiddleware = [</span>
+<ul>
+<li><strong><code>$request</code></strong>: sarrerako eskaera, ibilbideko kontroladoreari helaraziko litzaiokeena.</li>
+<li><strong><code>$next</code></strong>: hurrengo urratsa (beste middleware bat edo, ez badago gehiago, kontroladorea bera) exekutatzen duen <em>closure</em> bat.</li>
+<li><strong><code>return $next($request)</code></strong>: eskaerari aurrera jarraitzen uzten dio. Hau idazten ez badugu (adibidez, beste erantzun bat itzultzen badugu), eskaera <strong>gelditzen da hor</strong>, eta kontroladorea inoiz ez da exekutatuko.</li>
+</ul>
+<h2 id="erregistratu-eta-erabili">Erregistratu eta erabili</h2>
+<p>Lehenik, izen bat eman behar diogu <code>bootstrap/app.php</code> fitxategian, <code>alias()</code> metodoarekin:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use App\Http\Middleware\CheckIsSundayMiddleware;</span>
+
+<span class="x">-&gt;withMiddleware(function (Middleware $middleware): void {</span>
+<span class="x">    $middleware-&gt;alias([</span>
+<span class="x">        &#39;check.sunday&#39; =&gt; CheckIsSundayMiddleware::class,</span>
+<span class="x">    ]);</span>
+<span class="x">})</span>
 </code></pre></div>
-<p>................</p>
-<p>'domingo' =&gt; \App\Http\Middleware\DomingoMiddleware::class,</p>
-<p>];</p>
-<p>Orain, middlewarea, aurreko arrayan emandako indizearen bidez exekuta dezakegu.</p>
-<p>Hiru aukera daude horretarako:</p>
-<ol>
-<li>Bideratze-sistematik, bidea definitzean, erabili nahi dugun middleware bat adieraz dezakegu. Hori ibilbideen erregistrotik egin behar dugu, routes/web.php fitxategi bideratzailean, ondoren ikus dezakezun sintaxiaren bidez.</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/test&#39;, [&#39;middleware&#39; =&gt; &#39;domingo&#39;, function(){</span>
-
-<span class="x">return &#39;Middleware ibilbidea frogatzen&#39;;</span>
-
-<span class="x">}]);</span>
+<p>Izen hori eman ondoren, hiru modutan erabil dezakegu:</p>
+<p><strong>1. Ibilbide bakarrean</strong></p>
+<div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/dashboard&#39;, [DashboardController::class, &#39;index&#39;])</span>
+<span class="x">    -&gt;middleware(&#39;check.sunday&#39;);</span>
 </code></pre></div>
-<ol>
-<li>Baita ere, bideratze-sistematik middleware hori exekutatzeko bide-multzo bat sor dezakegu.</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="x">Route::group([&#39;middleware&#39; =&gt; &#39;domingo&#39;], function(){</span>
-
-<span class="x">Route::get(&#39;/probando/ruta&#39;, function(){</span>
-
-<span class="x">//código a ejecutar cuando se produzca esa ruta y el verbo</span>
-
-<span class="x">return &#39;get&#39;;</span>
-
-<span class="x">});</span>
-
-<span class="x">Route::post(&#39;/probando/ruta&#39;, function(){</span>
-
-<span class="x">//código a ejecutar cuando se produzca esa ruta y el verbo POST</span>
-
-<span class="x">return &#39;post&#39;;</span>
-
+<p><strong>2. Ibilbide-multzo batean</strong></p>
+<div class="highlight"><pre><span></span><code><span class="x">Route::middleware(&#39;check.sunday&#39;)-&gt;group(function () {</span>
+<span class="x">    Route::get(&#39;/dashboard&#39;, [DashboardController::class, &#39;index&#39;]);</span>
+<span class="x">    // beste ibilbide batzuk</span>
 <span class="x">});</span>
 </code></pre></div>
-<ol>
-<li>Kontrolatzaile batetik middleware bati ere dei diezaiokegu. Eraikitzailetik egin dezakegu; beraz, middleware horrek kontrolatzailearen barruko ekintza guztiei eragingo die.</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="x">public function __construct(){</span>
+<p><strong>3. Kontroladore batetik</strong></p>
+<p>Laravel 11tik aurrera, kontroladoreak <code>HasMiddleware</code> interfazea inplementatu dezake eta <code>middleware()</code> metodo estatiko bat definitu, eraikitzailean <code>$this-&gt;middleware(...)</code> jartzen zuen aurreko sistemaren ordez:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use Illuminate\Routing\Controllers\HasMiddleware;</span>
+<span class="x">use Illuminate\Routing\Controllers\Middleware;</span>
 
-<span class="x">$this-&gt;middleware(&#39;domingo&#39;);</span>
-
+<span class="x">class DashboardController extends Controller implements HasMiddleware</span>
+<span class="x">{</span>
+<span class="x">    public static function middleware(): array</span>
+<span class="x">    {</span>
+<span class="x">        return [</span>
+<span class="x">            new Middleware(&#39;check.sunday&#39;, only: [&#39;index&#39;]),</span>
+<span class="x">        ];</span>
+<span class="x">    }</span>
 <span class="x">}</span>
 </code></pre></div>
-<p><img alt="Irudia" src="../../../assets/images/Middleware/1c9cce9b12b8f6e3395a2f9fc81ea41b.jpg" /></p>
-<p>Kasu honetan ez dugu bide-sistematik middlewarea aipatu behar; kontrolatzailearen eraikitzailetik soilik aipatuko dugu, bertan deklaratutako edozein ekintzatan exekutatzeko.</p>
-<h2 id="middleware-bat-hurrengoarekin-lotu">Middleware bat hurrengoarekin lotu:</h2>
-<p>Laraveleko middlewareen filosofiaren arabera, eskaera bakoitzerako katean, bata bestearen atzetik exekutatzen diren batzuk egon daitezke. Horregatik ziurtatu behar dugu kateatze hori gerta daitekeela. Egia esan, lan hori, dagoeneko, artisanekin sortzen den middlewarean egiten da, eta, beraz, ez gara gu kezkatu behar. Hala ere, kate-prozesamendu hori non lortzen den ikustea nahi dugu.</p>
-<p>Ikus dezagun automatikoki sortutako middlewarearen handle() metodoa:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function handle($request, Closure $next){</span>
-
-<span class="x">return $next($request);</span>
-
-<span class="x">}</span>
+<div class="admonition tip">
+<p class="admonition-title">Globalki erregistratu</p>
+<p>Ibilbide zehatzetan jarri beharrean, middleware bat <strong>eskaera guztietan</strong> exekutatu nahi izanez gero, <code>append()</code> erabiliko genuke <code>bootstrap/app.php</code>-n:</p>
+<div class="highlight"><pre><span></span><code><span class="x">$middleware-&gt;append(CheckIsSundayMiddleware::class);</span>
 </code></pre></div>
-<p>Ikus daitekeenez, metodo honetan itzultzean $next()-rako deia itzultzen da, $request parametrotzat hartuta. Dei horri esker, middleware globalen zerrendan hurrengo middlewarea exekutatu daiteke, eta, gainera, request osoa hurrengo middlewarera bidali, iragazten jarrai dezan.</p>
-<p>Berez, ez dugu ezer eskuz egin behar, Laravelek handle metodoan ematen baitizkio $request eta $next parametroa. Gainera, Laravelek badaki middleware hori zerrendako azkena den ala ez, eta kasu horretan ez luke beste kateamendurik egon behar.</p>
-<p>Lehenespen gisa agertzen den return hori uztea besterik ez litzateke izango gure lana, denak funtzionatzen jarrai dezan.</p>
+</div>
+<h2 id="adibide-praktiko-gehiago">Adibide praktiko gehiago</h2>
+<p>Atal honek middleware-aren funtzionamendu orokorra azaltzen du. Adibide praktiko xehatu bat —sarbidea data-leiho baten arabera mugatzen duen middleware bat, TxurdiGest proiektuan— CRUD praktikako <a href="../../../CRUD/middleware-adibidea/">Middleware adibidea</a> atalean duzu.</p>
 <p><a href="https://laravel.com/framework/docs/13.x/middleware#defining-middleware">https://laravel.com/framework/docs/13.x/middleware#defining-middleware</a></p>
 
 

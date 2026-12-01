@@ -2076,6 +2076,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Middleware adibidea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2891,7 +2919,7 @@
 </code></pre></div>
 <h2 id="paginazioa">Paginazioa</h2>
 <p><code>StudentController::index()</code> metodoan, ordezkatu <code>Student::all()</code> kontsulta. Ikasleak izenaren arabera ordenatuko ditugu, orriko gehienez hamar erakusteko.</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function index(): View</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function index()</span>
 <span class="x">{</span>
 <span class="x">    $students = Student::orderBy(&#39;name&#39;)-&gt;paginate(10);</span>
 
@@ -2923,7 +2951,7 @@
 <p>Ikasleak sortzeko eta editatzeko formularioak prest ditugu. Orain, zerbitzarian egiaztatuko ditugu bidalitako datuak, datu-basean gorde aurretik.</p>
 <h3 id="1-ikasle-berria-balidatu">1. Ikasle berria balidatu</h3>
 <p><code>app/Http/Controllers/StudentController.php</code> fitxategian, ordezkatu <code>store()</code> metodoa. Jarri balidazio-arauak <code>$request-&gt;validate()</code> deiari pasatzen diogun arrayan. Gako bakoitzak formularioko eremu baten <code>name</code> atributuarekin bat egin behar du.</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function store(Request $request): RedirectResponse</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function store(Request $request)</span>
 <span class="x">{</span>
 <span class="x">    $validated = $request-&gt;validate([</span>
 <span class="x">        &#39;name&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>
@@ -2966,7 +2994,7 @@
 <p>Balidazioa ondo badoa, <code>validate()</code> metodoak balidatutako datuen arraya itzultzen du eta <code>create()</code> deiari pasatzen diogu. Huts egiten badu, Laravelek formulariora itzultzen du erabiltzailea, errore-mezuak eta bidalitako balioak saioan gordeta. Kasu horretan, <code>create()</code> deia ez da exekutatzen.</p>
 <h3 id="2-editatutako-ikaslea-balidatu">2. Editatutako ikaslea balidatu</h3>
 <p>Gehitu <code>use Illuminate\Validation\Rule;</code> kontroladoreko inportazioen artean. Ondoren, ordezkatu <code>update()</code> metodoa.</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function update(Request $request, Student $student): RedirectResponse</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function update(Request $request, Student $student)</span>
 <span class="x">{</span>
 <span class="x">    $validated = $request-&gt;validate([</span>
 <span class="x">        &#39;name&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>

@@ -1970,6 +1970,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Middleware adibidea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2708,11 +2736,10 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 
 <span class="k">namespace</span> <span class="nx">App\Http\Controllers</span><span class="p">;</span>
 
-<span class="k">use</span> <span class="nx">Illuminate\View\View</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">HomeController</span> <span class="k">extends</span> <span class="nx">Controller</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span><span class="o">:</span> <span class="nx">View</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">&#39;home.index&#39;</span><span class="p">);</span>
     <span class="p">}</span>
@@ -2776,6 +2803,17 @@ php<span class="w"> </span>artisan<span class="w"> </span>serve
 <span class="nt">button</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mf">.75</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="p">.</span><span class="nc">error</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#a31324</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">public/ + asset() vs resources/ + @vite</p>
+<p>Goiko adibidean CSSa zuzenean <code>public/css/</code> karpetan sortu dugu eta <code>asset()</code> helperrarekin kargatu dugu. Hau da forma <strong>klasikoa</strong>: Laravel-ek fitxategia dagoen bezala zerbitzatzen du, prozesatu gabe.</p>
+<p>Laravel 13-n, ordea, gomendatutako forma CSSa <code>resources/css/app.css</code>-en idaztea eta Bladeko <code>&lt;head&gt;</code>-ean <code>@vite(['resources/css/app.css', 'resources/js/app.js'])</code> jartzea da. Vite-k fitxategia minifikatu, cache busting-a kudeatu eta garapenean HMR (aldaketak berehala ikusi, orria freskatu gabe) eskaintzen du. Starter kit-ekin sortutako proiektu berri batean hau da jada konfiguratuta dagoena.</p>
+<p><code>@vite</code> zuzenbidea bi egoerak bereizten ditu automatikoki:</p>
+<ul>
+<li><strong>Garapenean</strong>: <code>npm run dev</code> exekutatzen ari bada (beste terminal batean, <code>php artisan serve</code>-rekin batera), Vite-ren zerbitzaritik zuzenean kargatzen du, HMRrekin.</li>
+<li><strong>Produkzioan (edo <code>npm run dev</code> gabe)</strong>: aurretik <code>npm run build</code> eginda egon behar da, <code>public/build/</code> karpetan konpilatutako fitxategiak sortzeko. Horiek egon ezean, errorea ematen du.</li>
+</ul>
+<p>Hau da, <code>php artisan serve</code> bakarrik ez da nahikoa Vite-rekin lan egiteko: edo <code>npm run dev</code> ere abiarazi behar da, edo lehenago <code>npm run build</code> egin behar da.</p>
+</div>
 <p>Azaleko testua agertzen bada eta <code>php artisan route:list</code> aginduak <code>home</code> ibilbidea erakusten badu, datu-basearekin has gaitezke.</p>
 <p><a href="../datu-basea/">Hurrengoa · Datu-basea</a></p>
 

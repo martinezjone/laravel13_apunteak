@@ -2123,6 +2123,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CRUD/middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Middleware adibidea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3070,7 +3098,7 @@
 <p>Beraz, <code>create_posts_table</code> izenak <strong>posts izeneko taula bat sortuko dugula</strong> adierazten du.</p>
 </div>
 <p>Behin fitxategia sortuta dugunean, klase berri bat sortu digutela ikusi dezakegu, horren ostean up() eta down() metodoak aldatuko ditugu:</p>
-<div class="highlight"><pre><span></span><code><span class="x">    public function up(): void{</span>
+<div class="highlight"><pre><span></span><code><span class="x">    public function up(){</span>
 <span class="x">        Schema::create(&#39;posts&#39;, function (Blueprint $table) {</span>
 <span class="x">            $table-&gt;id();</span>
 <span class="x">            $table-&gt;string(&#39;title&#39;);</span>
@@ -3081,7 +3109,7 @@
 
 <span class="x">    // Reverse the migrations.</span>
 
-<span class="x">    public function down(): void{</span>
+<span class="x">    public function down(){</span>
 <span class="x">        Schema::dropIfExists(&#39;posts&#39;);</span>
 <span class="x">    }</span>
 </code></pre></div>
@@ -3098,14 +3126,14 @@
 <p>Taulan datuak egongo direnez, eremua sortzerakoan jarri behar dugu null izan daitekeela, akatsarik ez emateko, edo balio lehenetsi bat. 
 Hau up() metodoan idatziko dugu.</p>
 </div>
-<div class="highlight"><pre><span></span><code><span class="x">    public function up(): void</span>
+<div class="highlight"><pre><span></span><code><span class="x">    public function up()</span>
 <span class="x">    {</span>
 <span class="x">        Schema::table(&#39;users&#39;, function (Blueprint $table) {</span>
 <span class="x">            $table-&gt;string(&#39;avatar&#39;)-&gt;nullable();</span>
 <span class="x">        });</span>
 <span class="x">    }</span>
 
-<span class="x">    public function down(): void</span>
+<span class="x">    public function down()</span>
 <span class="x">    {</span>
 <span class="x">        Schema::table(&#39;users&#39;, function (Blueprint $table) {</span>
 <span class="x">            $table-&gt;dropColumn(&#39;avatar&#39;);</span>

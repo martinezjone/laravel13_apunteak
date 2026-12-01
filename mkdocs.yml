@@ -75,6 +75,7 @@ plugins:
         'Erlazioak (1-N)': 'Relaciones (1-N)'
         'Erlazioak (N-M)': 'Relaciones (N-M)'
         Ikaslearen argazkia: Imagen del estudiante
+        Middleware adibidea: Ejemplo de middleware
         Sarrera: Introducción
         'API REST eta JSON': 'API REST y JSON'
         'API ibilbideak': 'Rutas de API'
@@ -133,6 +134,7 @@ nav:
   - Erlazioak (1-N): CRUD/erlazioak-1-n.md
   - Erlazioak (N-M): CRUD/erlazioak-n-m.md
   - Ikaslearen argazkia: CRUD/ikaslearen-argazkia.md
+  - Middleware adibidea: CRUD/middleware-adibidea.md
 - API REST:
   - Sarrera: API/index.md
   - API REST eta JSON: API/01-api-rest-json.md

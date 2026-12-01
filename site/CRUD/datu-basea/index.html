@@ -2037,6 +2037,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Middleware adibidea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2804,7 +2832,7 @@ DB_PASSWORD=root
 
 <span class="x">return new class extends Migration</span>
 <span class="x">{</span>
-<span class="x">    public function up(): void</span>
+<span class="x">    public function up()</span>
 <span class="x">    {</span>
 <span class="x">        Schema::create(&#39;students&#39;, function (Blueprint $table) {</span>
 <span class="x">            $table-&gt;id();</span>
@@ -2816,7 +2844,7 @@ DB_PASSWORD=root
 <span class="x">        });</span>
 <span class="x">    }</span>
 
-<span class="x">    public function down(): void</span>
+<span class="x">    public function down()</span>
 <span class="x">    {</span>
 <span class="x">        Schema::dropIfExists(&#39;students&#39;);</span>
 <span class="x">    }</span>
@@ -2853,7 +2881,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:factory<span clas
 <span class="x">class StudentSeeder extends Seeder</span>
 <span class="x">{</span>
 
-<span class="x">    public function run(): void</span>
+<span class="x">    public function run()</span>
 <span class="x">    {</span>
 <span class="x">        Student::create([</span>
 <span class="x">            &#39;name&#39; =&gt; &#39;Jon Bilbao&#39;,</span>
@@ -2879,7 +2907,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:factory<span clas
 
 <span class="x">class StudentFactory extends Factory</span>
 <span class="x">{</span>
-<span class="x">    public function definition(): array</span>
+<span class="x">    public function definition()</span>
 <span class="x">    {</span>
 <span class="x">        return [</span>
 <span class="x">            &#39;name&#39; =&gt; fake()-&gt;name(),</span>
@@ -2891,7 +2919,7 @@ php<span class="w"> </span>artisan<span class="w"> </span>make:factory<span clas
 <span class="x">}</span>
 </code></pre></div>
 <p><code>database/seeders/DatabaseSeeder.php</code> fitxategian ordezkatu hasierako <code>run()</code> metodoa. Gehitu <code>use App\Models\Student;</code> eta kendu erabili gabe geratzen den <code>User</code> inportazioa.</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function run(): void</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function run()</span>
 <span class="x">{</span>
 <span class="x">    $this-&gt;call(StudentSeeder::class);</span>
 

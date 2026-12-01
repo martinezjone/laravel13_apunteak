@@ -1,153 +1,124 @@
 # Middleware
 
-## Zer da Middleware bat?
+## Zer da middleware bat?
 
-Laraveleko middleware bat ibilbideetako filtro gisa funtzionatzen duen klase bat da, hau da, gure ibilbideari edo ibilbide-taldeari middelware bat gehitu diezaiokegu, adibidez, erabiltzaile bat gure aplikazioan autentifikatuta ez badago haietara sartzea murrizteko.
+Middleware bat eskaera bati (*request*) kontroladorera iritsi aurretik —edo erantzuna (*response*) bidali aurretik— aplikatzen zaion iragazki bat da. Erabiltzaile bat egiaztatuta dagoen ala ez begiratzeko erabiltzen da gehienetan, baina baita beste edozer baldintza egiaztatzeko ere: ordutegi bat, rol bat, IP bat...
 
-Laraveleko middleware ezagunena eta erabiliena lehenespenez sortutakoetako bat da, middleware authenticate izenekoa, erabiltzaile bat gure aplikazioan logeatuta dagoen kontrolatzen duena. Gure ibilbideetan kautotze-middlewarea gehitzen badugu eta middlewareak egiaztatzen badu erabiltzailea ez dagoela egiaztatuta, lehenespenez login-biderantz birbideratuko luke.
+Bideratze-sisteman ibilbide bati edo ibilbide-talde bati middleware bat eslei diezaiokegu. Eskaera iristen denean, middlewareak erabaki dezake:
 
-Hau da, gure rutetan jartzen diogun baldintza bat da, beraz eskaera egiterako orduan, gauza bat edo bestea egingo du.
+- Eskaera **aurrera bidaltzea** (kontroladorera iritsiko da normaltasunez), edo
+- Eskaera **geldiaraztea** eta beste erantzun bat ematea (adibidez, `login`-era birbideratu edo 403 errorea itzuli).
 
-Laravelek baditu lehentsiko middleware batzuk, hauek: app>http>Middleware karpetan gordetzen ditu eta baita kernel.php fitxategian.
+## Laravelek lehenetsitakoak: `auth` eta `guest`
 
-Adbidez ikusi dezakegu zelan Laravelek baditu erabiltzen dituen bi, Providers > RouteServiceProvider.php-n api eta web, baina guk sortu ditzakegu gute Middleware propioak:
+Laravelek berak dakartzan middleware ezagunenak hauek dira:
 
-## Middleware sortu:
+- **`auth`**: erabiltzailea egiaztatuta (logeatuta) ez badago, ibilbide horretara sartzea eragotzi eta login-era birbideratzen du.
+- **`guest`**: alderantzizkoa egiten du — erabiltzailea **jada** egiaztatuta badago, ibilbide horretara (adibidez, login formulariora) sartzea eragotzi eta beste orri batera birbideratzen du.
 
-Middleware bat sortzeko, artisan erabiliko dugu modu honetan:
+Ibilbide batean honela erabiltzen dira:
+
+```php
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth');
+```
+
+## Middleware propio bat sortu
+
+Artisanekin sortzen da:
 
 ```bash
-php artisan make:middleware DomingoMiddleware
+php artisan make:middleware CheckIsSundayMiddleware
 ```
 
-Komando honek, app/Http/Middleware  direktorioan klase berri bat jarriko du. Gure middleware honek zeozer egingo du eguna igandea dela ikusten duenean. Artisanen komando horrek oinarrizko middleware bat sortzen du, eta metodo bakarra izango du, handle() izenekoa.
+Honek `app/Http/Middleware/CheckIsSundayMiddleware.php` fitxategia sortzen du, `handle()` metodo bakarrarekin. Adibide gisa, igandeetan aplikazioa mantentze-lanetan dagoela adieraziko duen middleware bat osatuko dugu:
 
-Metodo honek kontrolatuko du ia ingadea den ala ez, eta izatekotan mezua aterako du, horretarako hurrengo kodea sartuko dugu gure metedoan:
+```php
+<?php
 
-if(date('w')==='0'){
+namespace App\Http\Middleware;
 
-echo "Igandea da!";
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
-}else{
+class CheckIsSundayMiddleware
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        if (now()->isSunday()) {
+            return response('Igandeetan aplikazioa mantentze-lanetan dago.');
+        }
 
-echo "Gaur ez da igandea";
-
+        return $next($request);
+    }
 }
-
-```php
-return $next($request); // Honek esan nahi du aurrera jarraituko duela
 ```
 
-Adibide honetan mezua aterako dugu echo baten bidez, dakigunez hau ez da horrela egiten, adibide hau egiteko bakarrik egingo dugu, mezu guztiak bisten bidez atera beharko genituzkelako, eta bestetik Middleware-ak eginkizunak normalean erabiltzailea leku batera edo bestera eramateko erabili oi da.
+- **`$request`**: sarrerako eskaera, ibilbideko kontroladoreari helaraziko litzaiokeena.
+- **`$next`**: hurrengo urratsa (beste middleware bat edo, ez badago gehiago, kontroladorea bera) exekutatzen duen *closure* bat.
+- **`return $next($request)`**: eskaerari aurrera jarraitzen uzten dio. Hau idazten ez badugu (adibidez, beste erantzun bat itzultzen badugu), eskaera **gelditzen da hor**, eta kontroladorea inoiz ez da exekutatuko.
 
-## Middlewarea erregistratu
+## Erregistratu eta erabili
 
-Orain, sisteman nola exekutatzen den ikusteko, middlewarea erregistratuko dugu. Modu globalean erregistratzen hasiko gara, gure aplikazioak aintzat hartzen dituen eskaera guztietan gauzatu dadin.
-
-Oso erraza da, Kernel.php artxibotik (app/Http/Kernel.php bidean dago) egiten da.
-
-Modu globat baten erregistratzeko
-
-Modu global batean exekutatu daitezkeen Middleware guztiak dauden Kerneko klaseko propietatean idatziko dugu:
+Lehenik, izen bat eman behar diogu `bootstrap/app.php` fitxategian, `alias()` metodoarekin:
 
 ```php
-protected $middleware = [
+use App\Http\Middleware\CheckIsSundayMiddleware;
+
+->withMiddleware(function (Middleware $middleware): void {
+    $middleware->alias([
+        'check.sunday' => CheckIsSundayMiddleware::class,
+    ]);
+})
 ```
 
-.....
+Izen hori eman ondoren, hiru modutan erabil dezakegu:
 
-\App\Http\Middleware\DomingoMiddleware::class,
-
-];
-
-Ikusten dugunez, exekutatuko diren middleware array batean sartu dugu gure, kasu honetan azkeneko elementua izango da, honek esan nahi du lehentasun gutxien duen middlewarea izango dela, lehentasuna handitu nahi izanez gero, arrayan lehenago kokatu beharko genuke.
-
-Middlewarea modu globalean erregistratu ondoren, aplikazioaren edozein orritan sar zaitezke, eta middlewarearen irteera ikusi beharko litzateke, igandea den ala ez jakinaraziz.
-
-Ibilibide zehatz baterako edo kontroladore bakar baten erregistratzeko
-
-Urrats hori egiteko hainbat modu daude, bai bide-sistematik bai kontrolatzaileetatik, baina beti hasi behar dugu Kernel.php fitxategian gure middlewareari izen bat ematen. Han, Kernel klasean, $routeMiddleware izeneko bigarren propietate bat dago, non array bat baitugu ibilbideetan erabili nahi ditugun middlewarrekin.
-
-Arrayaren elementu bakoitzak indize bat du, eta indize hori izango da middlewareari ematen diogun izena, bideratze-sistematik hari erreferentzia egiteko.
+**1. Ibilbide bakarrean**
 
 ```php
-protected $routeMiddleware = [
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('check.sunday');
 ```
 
-................
-
-'domingo' => \App\Http\Middleware\DomingoMiddleware::class,
-
-];
-
-Orain, middlewarea, aurreko arrayan emandako indizearen bidez exekuta dezakegu.
-
-Hiru aukera daude horretarako:
-
-1. Bideratze-sistematik, bidea definitzean, erabili nahi dugun middleware bat adieraz dezakegu. Hori ibilbideen erregistrotik egin behar dugu, routes/web.php fitxategi bideratzailean, ondoren ikus dezakezun sintaxiaren bidez.
+**2. Ibilbide-multzo batean**
 
 ```php
-Route::get('/test', ['middleware' => 'domingo', function(){
-
-return 'Middleware ibilbidea frogatzen';
-
-}]);
-```
-
-2. Baita ere, bideratze-sistematik middleware hori exekutatzeko bide-multzo bat sor dezakegu.
-
-```php
-Route::group(['middleware' => 'domingo'], function(){
-
-Route::get('/probando/ruta', function(){
-
-//código a ejecutar cuando se produzca esa ruta y el verbo
-
-return 'get';
-
-});
-
-Route::post('/probando/ruta', function(){
-
-//código a ejecutar cuando se produzca esa ruta y el verbo POST
-
-return 'post';
-
+Route::middleware('check.sunday')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index']);
+    // beste ibilbide batzuk
 });
 ```
 
-3. Kontrolatzaile batetik middleware bati ere dei diezaiokegu. Eraikitzailetik egin dezakegu; beraz, middleware horrek kontrolatzailearen barruko ekintza guztiei eragingo die.
+**3. Kontroladore batetik**
+
+Laravel 11tik aurrera, kontroladoreak `HasMiddleware` interfazea inplementatu dezake eta `middleware()` metodo estatiko bat definitu, eraikitzailean `$this->middleware(...)` jartzen zuen aurreko sistemaren ordez:
 
 ```php
-public function __construct(){
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-$this->middleware('domingo');
-
+class DashboardController extends Controller implements HasMiddleware
+{
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('check.sunday', only: ['index']),
+        ];
+    }
 }
 ```
 
-![Irudia](../../../assets/images/Middleware/1c9cce9b12b8f6e3395a2f9fc81ea41b.jpg)
+!!! tip "Globalki erregistratu"
+    Ibilbide zehatzetan jarri beharrean, middleware bat **eskaera guztietan** exekutatu nahi izanez gero, `append()` erabiliko genuke `bootstrap/app.php`-n:
 
-Kasu honetan ez dugu bide-sistematik middlewarea aipatu behar; kontrolatzailearen eraikitzailetik soilik aipatuko dugu, bertan deklaratutako edozein ekintzatan exekutatzeko.
+    ```php
+    $middleware->append(CheckIsSundayMiddleware::class);
+    ```
 
-## Middleware bat hurrengoarekin lotu:
+## Adibide praktiko gehiago
 
-Laraveleko middlewareen filosofiaren arabera, eskaera bakoitzerako katean, bata bestearen atzetik exekutatzen diren batzuk egon daitezke. Horregatik ziurtatu behar dugu kateatze hori gerta daitekeela. Egia esan, lan hori, dagoeneko, artisanekin sortzen den middlewarean egiten da, eta, beraz, ez gara gu kezkatu behar. Hala ere, kate-prozesamendu hori non lortzen den ikustea nahi dugu.
-
-Ikus dezagun automatikoki sortutako middlewarearen handle() metodoa:
-
-```php
-public function handle($request, Closure $next){
-
-return $next($request);
-
-}
-```
-
-Ikus daitekeenez, metodo honetan itzultzean $next()-rako deia itzultzen da, $request parametrotzat hartuta. Dei horri esker, middleware globalen zerrendan hurrengo middlewarea exekutatu daiteke, eta, gainera, request osoa hurrengo middlewarera bidali, iragazten jarrai dezan.
-
-Berez, ez dugu ezer eskuz egin behar, Laravelek handle metodoan ematen baitizkio $request eta $next parametroa. Gainera, Laravelek badaki middleware hori zerrendako azkena den ala ez, eta kasu horretan ez luke beste kateamendurik egon behar.
-
-Lehenespen gisa agertzen den return hori uztea besterik ez litzateke izango gure lana, denak funtzionatzen jarrai dezan.
+Atal honek middleware-aren funtzionamendu orokorra azaltzen du. Adibide praktiko xehatu bat —sarbidea data-leiho baten arabera mugatzen duen middleware bat, TxurdiGest proiektuan— CRUD praktikako [Middleware adibidea](../../CRUD/middleware-adibidea.md) atalean duzu.
 
 <https://laravel.com/framework/docs/13.x/middleware#defining-middleware>

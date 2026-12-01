@@ -241,6 +241,15 @@ public function down()
 }
 ```
 
+!!! tip "Zutabea leku jakin batean jarri"
+    Goiko migrazioan `grade` zutabea taularen bukaeran sortzen da modu lehenetsian. Beste eremu jakin baten ondoren jarri nahi bada (adibidez, `student_id`-ren atzetik), `after()` metodoa gehitu behar da:
+
+    ```php
+    $table->unsignedTinyInteger('grade')->nullable()->after('student_id');
+    ```
+
+    Kontuan izan `after()` MySQL/MariaDB motorrarekin bakarrik funtzionatzen duela. SQLite edo PostgreSQL erabiliz gero, zutabearen posizio fisikoa ez da aintzat hartzen, baina ez du errorerik ematen.
+
 Exekutatu `php artisan migrate`. Gehitu `->withPivot('grade')` bi `belongsToMany()` deien bukaeran. Lehendik dauden matrikulek `null` izango dute nota-eremuan.
 
 Adibidez, `app/Models/Student.php` fitxategian, `modules()` metodoa honela geratuko da.

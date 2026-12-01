@@ -2118,6 +2118,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../CRUD/middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplo de middleware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2940,7 +2968,7 @@
 
 <span class="k">class</span> <span class="nc">PostSeeder</span> <span class="k">extends</span> <span class="nx">Seeder</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">run</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">run</span><span class="p">()</span>
     <span class="p">{</span>
         <span class="c1">//</span>
     <span class="p">}</span>
@@ -2957,7 +2985,7 @@
 <p>Hay varias formas de insertar datos. Veremos dos opciones.</p>
 <h3 id="1-crear-un-objeto-y-utilizar-save">1. Crear un objeto y utilizar <code>save()</code></h3>
 <p>La primera opción consiste en crear un objeto de la clase <code>Post</code> y rellenar sus propiedades una por una.</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function run(): void</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function run()</span>
 <span class="x">{</span>
 <span class="x">    $post = new Post();</span>
 
@@ -2981,7 +3009,7 @@
 <h3 id="2-utilizar-el-metodo-create">2. Utilizar el método <code>create()</code></h3>
 <p>Otra opción es utilizar el método <code>create()</code> de Eloquent.</p>
 <p>Con este método podemos crear un registro nuevo y guardarlo en la base de datos en una sola instrucción.</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function run(): void</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function run()</span>
 <span class="x">{</span>
 <span class="x">    Post::create([</span>
 <span class="x">        &#39;title&#39; =&gt; &#39;Mi primer post&#39;,</span>
@@ -3013,7 +3041,7 @@
 
 <span class="k">class</span> <span class="nc">PostSeeder</span> <span class="k">extends</span> <span class="nx">Seeder</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">run</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">run</span><span class="p">()</span>
     <span class="p">{</span>
         <span class="nx">Post</span><span class="o">::</span><span class="na">create</span><span class="p">([</span>
             <span class="s1">&#39;title&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;Aprendiendo Laravel&#39;</span><span class="p">,</span>
@@ -3032,7 +3060,7 @@
 <p>Este archivo es el seeder principal y se utiliza para ejecutar otros seeders.</p>
 <p>Cuando ejecutamos el comando <code>php artisan db:seed</code>, Laravel llama por defecto al método <code>run()</code> de la clase <code>DatabaseSeeder</code>.</p>
 <p>Para ejecutar nuestro <code>PostSeeder</code>, escribiremos lo siguiente dentro de la clase <code>DatabaseSeeder</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function run(): void</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function run()</span>
 <span class="x">{</span>
 <span class="x">    $this-&gt;call(PostSeeder::class);</span>
 <span class="x">}</span>
@@ -3046,7 +3074,7 @@
 <li><code>CategorySeeder</code></li>
 </ul>
 <p>Para ejecutarlos todos desde la clase <code>DatabaseSeeder</code>, podemos pasar un array al método <code>call()</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function run(): void</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function run()</span>
 <span class="x">{</span>
 <span class="x">    $this-&gt;call([</span>
 <span class="x">        UserSeeder::class,</span>
@@ -3057,7 +3085,7 @@
 </code></pre></div>
 <p>Los seeders se ejecutarán <strong>en el orden indicado en el array</strong>.</p>
 <p>Otra opción es llamar varias veces al método <code>call()</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function run(): void</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function run()</span>
 <span class="x">{</span>
 <span class="x">    $this-&gt;call(UserSeeder::class);</span>
 <span class="x">    $this-&gt;call(CategorySeeder::class);</span>

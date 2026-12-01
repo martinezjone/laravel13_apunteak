@@ -123,4 +123,4 @@ if ($photoPath) {
 
 Prueba a crear un estudiante sin foto, añadirle una foto y luego sustituirla por otra. Por último, elimina al estudiante de prueba y comprueba que su archivo también haya desaparecido.
 
-[Anterior · Relación N:M y matrículas](erlazioak-n-m.md)
+[Anterior · Relación N:M y matrículas](erlazioak-n-m.md) | [Siguiente · Ejemplo de middleware](middleware-adibidea.md)

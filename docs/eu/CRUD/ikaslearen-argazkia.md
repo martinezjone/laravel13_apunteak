@@ -123,4 +123,4 @@ if ($photoPath) {
 
 Probatu ikasle bat argazkirik gabe sortzen, gero argazki bat gehitzen eta beste batekin ordezkatzen. Azkenik, ezabatu probako ikaslea eta egiaztatu haren fitxategia ere desagertu dela.
 
-[Aurrekoa · N:M erlazioa eta matrikulak](erlazioak-n-m.md)
+[Aurrekoa · N:M erlazioa eta matrikulak](erlazioak-n-m.md) | [Hurrengoa · Middleware adibidea](middleware-adibidea.md)

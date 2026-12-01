@@ -2034,6 +2034,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CRUD/middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplo de middleware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2763,7 +2791,7 @@
 
 <span class="k">class</span> <span class="nc">HomeController</span> <span class="k">extends</span> <span class="nx">Controller</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="s1">&#39;Esta es la página de inicio de mi blog. ¡Te doy la bienvenida!&#39;</span><span class="p">;</span>
     <span class="p">}</span>
@@ -2797,7 +2825,7 @@
 <div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/welcome/{name?}&#39;, [HomeController::class, &#39;welcome&#39;]);</span>
 </code></pre></div>
 <p>Añade el método <code>welcome()</code> dentro de la clase <code>HomeController</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function welcome(string $name = &#39;invitado&#39;): string</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function welcome(string $name = &#39;invitado&#39;)</span>
 <span class="x">{</span>
 <span class="x">    return &#39;¡Hola, &#39; . e($name) . &#39;!&#39;;</span>
 <span class="x">}</span>
@@ -2825,8 +2853,8 @@
 </table>
 <p>La expresión <code>{name?}</code> indica que el segmento de la URL es opcional. Si falta el segmento, el método utiliza el valor predeterminado <code>'invitado'</code>. El helper <code>e()</code> prepara el nombre recibido de la URL para mostrarlo como texto en HTML.</p>
 <h2 id="del-controlador-a-una-vista-blade">Del controlador a una vista Blade</h2>
-<p>Ahora, el método <code>index()</code> preparará el título y el mensaje de la página de inicio y se los pasará a una vista Blade. Añade <code>use Illuminate\View\View;</code> en el archivo del controlador, después de la línea <code>namespace</code>. Después, sustituye el método <code>index()</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function index(): View</span>
+<p>Ahora, el método <code>index()</code> preparará el título y el mensaje de la página de inicio y se los pasará a una vista Blade. Sustituye el método <code>index()</code> por el siguiente.</p>
+<div class="highlight"><pre><span></span><code><span class="x">public function index()</span>
 <span class="x">{</span>
 <span class="x">    $title = &#39;Inicio&#39;;</span>
 <span class="x">    $message = &#39;Esta es la página de inicio de mi blog. ¡Te doy la bienvenida!&#39;;</span>
@@ -2852,7 +2880,7 @@
 
 <span class="k">class</span> <span class="nc">AboutController</span> <span class="k">extends</span> <span class="nx">Controller</span>
 <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="fm">__invoke</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__invoke</span><span class="p">()</span>
     <span class="p">{</span>
         <span class="k">return</span> <span class="s1">&#39;Información sobre el blog&#39;</span><span class="p">;</span>
     <span class="p">}</span>

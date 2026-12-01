@@ -843,10 +843,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#crear-un-middleware" class="md-nav__link">
+  <a href="#los-que-trae-laravel-por-defecto-auth-y-guest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Crear un middleware:
+        Los que trae Laravel por defecto: auth y guest
       
     </span>
   </a>
@@ -854,10 +854,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#registrar-el-middleware" class="md-nav__link">
+  <a href="#crear-un-middleware-propio" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Registrar el middleware
+        Crear un middleware propio
       
     </span>
   </a>
@@ -865,10 +865,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#encadenar-un-middleware-con-el-siguiente" class="md-nav__link">
+  <a href="#registrarlo-y-usarlo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Encadenar un middleware con el siguiente:
+        Registrarlo y usarlo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mas-ejemplos-practicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Más ejemplos prácticos
       
     </span>
   </a>
@@ -2012,6 +2023,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CRUD/middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplo de middleware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2655,10 +2694,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#crear-un-middleware" class="md-nav__link">
+  <a href="#los-que-trae-laravel-por-defecto-auth-y-guest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Crear un middleware:
+        Los que trae Laravel por defecto: auth y guest
       
     </span>
   </a>
@@ -2666,10 +2705,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#registrar-el-middleware" class="md-nav__link">
+  <a href="#crear-un-middleware-propio" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Registrar el middleware
+        Crear un middleware propio
       
     </span>
   </a>
@@ -2677,10 +2716,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#encadenar-un-middleware-con-el-siguiente" class="md-nav__link">
+  <a href="#registrarlo-y-usarlo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Encadenar un middleware con el siguiente:
+        Registrarlo y usarlo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mas-ejemplos-practicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Más ejemplos prácticos
       
     </span>
   </a>
@@ -2706,100 +2756,96 @@
 
 <h1 id="middleware">Middleware</h1>
 <h2 id="que-es-un-middleware">¿Qué es un middleware?</h2>
-<p>Un middleware de Laravel es una clase que funciona como filtro de las rutas; es decir, podemos añadir un middleware a una ruta o a un grupo de rutas, por ejemplo, para impedir que los usuarios accedan a ellas si no están autenticados en nuestra aplicación.</p>
-<p>El middleware de Laravel más conocido y utilizado es uno de los que se crean por defecto: el middleware authenticate, que comprueba si un usuario ha iniciado sesión en nuestra aplicación. Si añadimos el middleware de autenticación a nuestras rutas y comprueba que el usuario no está autenticado, por defecto lo redirigirá a la ruta de inicio de sesión.</p>
-<p>Es decir, es una condición que ponemos en nuestras rutas; por tanto, al realizar la solicitud hará una cosa u otra.</p>
-<p>Laravel tiene algunos middlewares predeterminados; los guarda en la carpeta app&gt;http&gt;Middleware y también en el archivo kernel.php.</p>
-<p>Por ejemplo, podemos ver que Laravel utiliza dos: api y web, en Providers &gt; RouteServiceProvider.php. Pero también podemos crear nuestros propios middlewares:</p>
-<h2 id="crear-un-middleware">Crear un middleware:</h2>
-<p>Para crear un middleware utilizaremos Artisan de la siguiente manera:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span class="w"> </span>DomingoMiddleware
+<p>Un middleware es un filtro que se aplica a una solicitud (<em>request</em>) antes de que llegue al controlador —o a la respuesta (<em>response</em>) antes de enviarla—. Se usa sobre todo para comprobar si un usuario está autenticado, pero también para cualquier otra condición: un horario, un rol, una IP...</p>
+<p>En el sistema de rutas podemos asignar un middleware a una ruta o a un grupo de rutas. Cuando llega la solicitud, el middleware puede decidir:</p>
+<ul>
+<li><strong>Dejarla pasar</strong> (llegará con normalidad al controlador), o</li>
+<li><strong>Detenerla</strong> y devolver otra respuesta (por ejemplo, redirigir a <code>login</code> o devolver un error 403).</li>
+</ul>
+<h2 id="los-que-trae-laravel-por-defecto-auth-y-guest">Los que trae Laravel por defecto: <code>auth</code> y <code>guest</code></h2>
+<p>Los middlewares más conocidos que trae Laravel de serie son:</p>
+<ul>
+<li><strong><code>auth</code></strong>: si el usuario no está autenticado (no ha iniciado sesión), impide el acceso a esa ruta y lo redirige al login.</li>
+<li><strong><code>guest</code></strong>: hace lo contrario — si el usuario <strong>ya</strong> está autenticado, le impide acceder a esa ruta (por ejemplo, al formulario de login) y lo redirige a otra página.</li>
+</ul>
+<p>Se usan así en una ruta:</p>
+<div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/dashboard&#39;, [DashboardController::class, &#39;index&#39;])</span>
+<span class="x">    -&gt;middleware(&#39;auth&#39;);</span>
 </code></pre></div>
-<p>Este comando añadirá una clase nueva al directorio app/Http/Middleware. Nuestro middleware hará algo al detectar que es domingo. El comando de Artisan crea un middleware básico que tendrá un único método, llamado handle().</p>
-<p>Este método comprobará si es domingo y, si lo es, mostrará un mensaje. Para ello añadiremos el siguiente código en nuestro método:</p>
-<p>if(date('w')==='0'){</p>
-<p>echo "Igandea da!";</p>
-<p>}else{</p>
-<p>echo "Gaur ez da igandea";</p>
-<p>}</p>
-<div class="highlight"><pre><span></span><code><span class="x">return $next($request); // Honek esan nahi du aurrera jarraituko duela</span>
+<h2 id="crear-un-middleware-propio">Crear un middleware propio</h2>
+<p>Se crea con Artisan:</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:middleware<span class="w"> </span>CheckIsSundayMiddleware
 </code></pre></div>
-<p>En este ejemplo mostraremos el mensaje con un echo. Como sabemos, no se hace así; solo lo haremos para este ejemplo, porque todos los mensajes deberían mostrarse mediante vistas y, además, los middlewares suelen utilizarse para dirigir al usuario a un sitio u otro.</p>
-<h2 id="registrar-el-middleware">Registrar el middleware</h2>
-<p>Ahora registraremos el middleware para ver cómo se ejecuta en el sistema. Empezaremos registrándolo globalmente, para que se ejecute en todas las solicitudes que recibe nuestra aplicación.</p>
-<p>Es muy sencillo; se hace desde el archivo Kernel.php (está en la ruta app/Http/Kernel.php).</p>
-<p>Para registrarlo de forma global</p>
-<p>Lo escribiremos en la propiedad de la clase Kernel que contiene todos los middlewares que pueden ejecutarse globalmente:</p>
-<div class="highlight"><pre><span></span><code><span class="x">protected $middleware = [</span>
+<p>Esto crea el archivo <code>app/Http/Middleware/CheckIsSundayMiddleware.php</code>, con un único método <code>handle()</code>. Como ejemplo, montaremos uno que avise de que la aplicación está en mantenimiento los domingos:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Http\Middleware</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">Closure</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Illuminate\Http\Request</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Symfony\Component\HttpFoundation\Response</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">CheckIsSundayMiddleware</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">handle</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">,</span> <span class="nx">Closure</span> <span class="nv">$next</span><span class="p">)</span><span class="o">:</span> <span class="nx">Response</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nx">now</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">isSunday</span><span class="p">())</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">response</span><span class="p">(</span><span class="s1">&#39;Los domingos la aplicación está en mantenimiento.&#39;</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="nv">$next</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </code></pre></div>
-<p>.....</p>
-<p>\App\Http\Middleware\DomingoMiddleware::class,</p>
-<p>];</p>
-<p>Como vemos, hemos incluido nuestro middleware en el array de middlewares que se ejecutarán; en este caso será el último elemento, lo que significa que será el middleware con menor prioridad. Si queremos aumentar su prioridad, debemos colocarlo antes en el array.</p>
-<p>Después de registrar el middleware globalmente, puedes entrar en cualquier página de la aplicación y deberías ver el resultado del middleware, que te indica si es domingo o no.</p>
-<p>Registrar un middleware para una ruta concreta o un único controlador</p>
-<p>Hay varias formas de hacerlo, tanto desde el sistema de rutas como desde los controladores, pero siempre debemos empezar asignando un nombre a nuestro middleware en el archivo Kernel.php. Allí, en la clase Kernel, hay una segunda propiedad llamada $routeMiddleware, que contiene un array con los middlewares que queremos utilizar en las rutas.</p>
-<p>Cada elemento del array tiene un índice, que será el nombre que asignamos al middleware para hacer referencia a él desde el sistema de rutas.</p>
-<div class="highlight"><pre><span></span><code><span class="x">protected $routeMiddleware = [</span>
+<ul>
+<li><strong><code>$request</code></strong>: la solicitud entrante, la que llegaría al controlador de la ruta.</li>
+<li><strong><code>$next</code></strong>: un <em>closure</em> que ejecuta el siguiente paso (otro middleware o, si no hay más, el propio controlador).</li>
+<li><strong><code>return $next($request)</code></strong>: deja que la solicitud continúe. Si no escribimos esto (por ejemplo, devolvemos otra respuesta en su lugar), la solicitud <strong>se detiene ahí</strong>, y el controlador nunca llega a ejecutarse.</li>
+</ul>
+<h2 id="registrarlo-y-usarlo">Registrarlo y usarlo</h2>
+<p>Primero hay que darle un nombre en <code>bootstrap/app.php</code>, con el método <code>alias()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use App\Http\Middleware\CheckIsSundayMiddleware;</span>
+
+<span class="x">-&gt;withMiddleware(function (Middleware $middleware): void {</span>
+<span class="x">    $middleware-&gt;alias([</span>
+<span class="x">        &#39;check.sunday&#39; =&gt; CheckIsSundayMiddleware::class,</span>
+<span class="x">    ]);</span>
+<span class="x">})</span>
 </code></pre></div>
-<p>................</p>
-<p>'domingo' =&gt; \App\Http\Middleware\DomingoMiddleware::class,</p>
-<p>];</p>
-<p>Ahora podemos ejecutar el middleware mediante el índice que indicamos en el array anterior.</p>
-<p>Hay tres opciones para hacerlo:</p>
-<ol>
-<li>Desde el sistema de rutas, al definir la ruta podemos indicar qué middleware queremos utilizar. Hay que hacerlo desde el registro de rutas, en el archivo enrutador routes/web.php, utilizando la sintaxis que puedes ver a continuación.</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/test&#39;, [&#39;middleware&#39; =&gt; &#39;domingo&#39;, function(){</span>
-
-<span class="x">return &#39;Middleware ibilbidea frogatzen&#39;;</span>
-
-<span class="x">}]);</span>
+<p>Una vez le hemos dado ese nombre, podemos usarlo de tres formas:</p>
+<p><strong>1. En una sola ruta</strong></p>
+<div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/dashboard&#39;, [DashboardController::class, &#39;index&#39;])</span>
+<span class="x">    -&gt;middleware(&#39;check.sunday&#39;);</span>
 </code></pre></div>
-<ol>
-<li>También podemos crear un grupo de rutas desde el sistema de rutas para ejecutar ese middleware.</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="x">Route::group([&#39;middleware&#39; =&gt; &#39;domingo&#39;], function(){</span>
-
-<span class="x">Route::get(&#39;/probando/ruta&#39;, function(){</span>
-
-<span class="x">//código a ejecutar cuando se produzca esa ruta y el verbo</span>
-
-<span class="x">return &#39;get&#39;;</span>
-
-<span class="x">});</span>
-
-<span class="x">Route::post(&#39;/probando/ruta&#39;, function(){</span>
-
-<span class="x">//código a ejecutar cuando se produzca esa ruta y el verbo POST</span>
-
-<span class="x">return &#39;post&#39;;</span>
-
+<p><strong>2. En un grupo de rutas</strong></p>
+<div class="highlight"><pre><span></span><code><span class="x">Route::middleware(&#39;check.sunday&#39;)-&gt;group(function () {</span>
+<span class="x">    Route::get(&#39;/dashboard&#39;, [DashboardController::class, &#39;index&#39;]);</span>
+<span class="x">    // otras rutas</span>
 <span class="x">});</span>
 </code></pre></div>
-<ol>
-<li>También podemos invocar un middleware desde un controlador. Podemos hacerlo desde el constructor; por tanto, este middleware afectará a todas las acciones del controlador.</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="x">public function __construct(){</span>
+<p><strong>3. Desde un controlador</strong></p>
+<p>Desde Laravel 11, un controlador puede implementar la interfaz <code>HasMiddleware</code> y definir un método estático <code>middleware()</code>, en lugar del antiguo <code>$this-&gt;middleware(...)</code> en el constructor:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use Illuminate\Routing\Controllers\HasMiddleware;</span>
+<span class="x">use Illuminate\Routing\Controllers\Middleware;</span>
 
-<span class="x">$this-&gt;middleware(&#39;domingo&#39;);</span>
-
+<span class="x">class DashboardController extends Controller implements HasMiddleware</span>
+<span class="x">{</span>
+<span class="x">    public static function middleware(): array</span>
+<span class="x">    {</span>
+<span class="x">        return [</span>
+<span class="x">            new Middleware(&#39;check.sunday&#39;, only: [&#39;index&#39;]),</span>
+<span class="x">        ];</span>
+<span class="x">    }</span>
 <span class="x">}</span>
 </code></pre></div>
-<p><img alt="Imagen" src="../../../../assets/images/Middleware/1c9cce9b12b8f6e3395a2f9fc81ea41b.jpg" /></p>
-<p>En este caso no tenemos que mencionar el middleware desde el sistema de rutas; basta con mencionarlo en el constructor del controlador para que se ejecute en cualquiera de las acciones declaradas allí.</p>
-<h2 id="encadenar-un-middleware-con-el-siguiente">Encadenar un middleware con el siguiente:</h2>
-<p>Según la filosofía de los middlewares de Laravel, para cada solicitud puede haber varios que se ejecutan en cadena, uno detrás de otro. Por eso debemos asegurarnos de que ese encadenamiento pueda producirse. En realidad, el middleware que se crea con Artisan ya hace ese trabajo, así que no tenemos que preocuparnos. Aun así, queremos ver dónde se realiza ese procesamiento en cadena.</p>
-<p>Veamos el método handle() del middleware creado automáticamente:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function handle($request, Closure $next){</span>
-
-<span class="x">return $next($request);</span>
-
-<span class="x">}</span>
+<div class="admonition tip">
+<p class="admonition-title">Registrarlo globalmente</p>
+<p>Si en vez de rutas concretas quisiéramos que un middleware se ejecutara en <strong>todas</strong> las solicitudes, usaríamos <code>append()</code> en <code>bootstrap/app.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">$middleware-&gt;append(CheckIsSundayMiddleware::class);</span>
 </code></pre></div>
-<p>Como se puede ver, este método devuelve una llamada a $next() al retornar, pasando $request como parámetro. Gracias a esa llamada se puede ejecutar el siguiente middleware de la lista de middlewares globales y, además, se envía la solicitud completa al siguiente middleware para que siga filtrándola.</p>
-<p>Por defecto, no tenemos que hacer nada manualmente; Laravel proporciona los parámetros $request y $next al método handle. Además, Laravel sabe si ese middleware es el último de la lista y, en ese caso, no debería haber más encadenamientos.</p>
-<p>Nuestro trabajo consiste simplemente en dejar el return predeterminado para que todo siga funcionando.</p>
+</div>
+<h2 id="mas-ejemplos-practicos">Más ejemplos prácticos</h2>
+<p>Este apartado explica el funcionamiento general del middleware. Tienes un ejemplo práctico más detallado —un middleware que restringe el acceso según una ventana de fechas, en el proyecto TxurdiGest— en la práctica de CRUD <a href="../../../CRUD/middleware-adibidea/">Ejemplo de middleware</a>.</p>
 <p><a href="https://laravel.com/framework/docs/13.x/middleware#defining-middleware">https://laravel.com/framework/docs/13.x/middleware#defining-middleware</a></p>
 
 

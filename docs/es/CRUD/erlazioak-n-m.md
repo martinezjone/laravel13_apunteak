@@ -241,6 +241,15 @@ public function down()
 }
 ```
 
+!!! tip "Colocar la columna en una posición concreta"
+    En la migración anterior, la columna `grade` se crea al final de la tabla por defecto. Si se quiere colocar justo después de un campo concreto (por ejemplo, detrás de `student_id`), hay que añadir el método `after()`:
+
+    ```php
+    $table->unsignedTinyInteger('grade')->nullable()->after('student_id');
+    ```
+
+    Ten en cuenta que `after()` solo funciona con el motor MySQL/MariaDB. Si se usa SQLite o PostgreSQL, la posición física de la columna se ignora, pero no da error.
+
 Ejecuta `php artisan migrate`. Añade `->withPivot('grade')` al final de las dos llamadas a `belongsToMany()`. Las matrículas existentes tendrán `null` en el campo de la nota.
 
 Por ejemplo, en el archivo `app/Models/Student.php`, el método `modules()` quedará así:

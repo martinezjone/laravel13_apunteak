@@ -134,6 +134,18 @@ button { margin-top: .75rem; }
 .error { color: #a31324; }
 ```
 
+!!! note "public/ + asset() vs resources/ + @vite"
+    En el ejemplo anterior hemos creado el CSS directamente en la carpeta `public/css/` y lo hemos cargado con el helper `asset()`. Esta es la forma **clásica**: Laravel sirve el archivo tal cual, sin procesarlo.
+
+    En Laravel 13, sin embargo, la forma recomendada es escribir el CSS en `resources/css/app.css` y usar `@vite(['resources/css/app.css', 'resources/js/app.js'])` en el `<head>` del Blade. Vite se encarga de minificar el archivo, gestionar el cache busting y ofrecer HMR en desarrollo (los cambios se ven al instante, sin recargar la página). En un proyecto nuevo creado con un starter kit, esto ya viene configurado así.
+
+    La directiva `@vite` distingue automáticamente dos situaciones:
+
+    - **En desarrollo**: si `npm run dev` está en marcha (en otra terminal, junto a `php artisan serve`), carga los archivos directamente desde el servidor de Vite, con HMR.
+    - **En producción (o sin `npm run dev`)**: hace falta haber ejecutado antes `npm run build`, que genera los archivos compilados en `public/build/`. Si no existen, Blade da un error.
+
+    Es decir, `php artisan serve` por sí solo no basta para trabajar con Vite: o bien se arranca también `npm run dev`, o bien se ha ejecutado antes `npm run build`.
+
 Si aparece el texto de bienvenida y el comando `php artisan route:list` muestra la ruta `home`, ya podemos empezar con la base de datos.
 
 [Siguiente · Base de datos](datu-basea.md)

@@ -1979,6 +1979,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CRUD/middleware-adibidea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplo de middleware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2746,7 +2774,7 @@
 
 <span class="x">{</span>
 
-<span class="x">public function authorize(): bool</span>
+<span class="x">public function authorize()</span>
 
 <span class="x">{</span>
 
@@ -2754,7 +2782,7 @@
 
 <span class="x">}</span>
 
-<span class="x">public function rules(): array</span>
+<span class="x">public function rules()</span>
 
 <span class="x">{</span>
 
@@ -2770,7 +2798,7 @@
 <div class="highlight"><pre><span></span><code><span class="x">public function store(StorePupil $request){</span>
 </code></pre></div>
 <p>Si queremos cambiar los mensajes de validación, por ejemplo, traducirlos al euskera, crearíamos un método message(), como se ve en el siguiente ejemplo:</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function rules(): array</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function rules()</span>
 
 <span class="x">{</span>
 
@@ -2782,7 +2810,7 @@
 <p>'address' =&gt; 'nullable|string|max:75',</p>
 <p>];</p>
 <p>}</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function messages(): array</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function messages()</span>
 
 <span class="x">{</span>
 
@@ -2795,7 +2823,7 @@
 <p>];</p>
 <p>}</p>
 <p>También podemos cambiar aquí los nombres de los atributos; para ello utilizaríamos el método attributes(), aunque es mejor hacerlo en el archivo validation.php.</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function attributes(): array</span>
+<div class="highlight"><pre><span></span><code><span class="x">public function attributes()</span>
 
 <span class="x">{</span>
 
