@@ -2792,13 +2792,13 @@ php<span class="w"> </span>artisan<span class="w"> </span>storage:link
 <h2 id="4-mostrar-la-foto-en-la-ficha-del-estudiante">4. Mostrar la foto en la ficha del estudiante</h2>
 <p>En el archivo <code>resources/views/students/show.blade.php</code>, añade:</p>
 <div class="highlight"><pre><span></span><code>@if ($student-&gt;photo_path)
-    &lt;img src=&quot;{{ \Illuminate\Support\Facades\Storage::disk(&#39;public&#39;)-&gt;url($student-&gt;photo_path) }}&quot;
+    &lt;img src=&quot;{{ asset(&#39;storage/&#39; . $student-&gt;photo_path) }}&quot;
         alt=&quot;Imagen del estudiante {{ $student-&gt;name }}&quot; width=&quot;160&quot;&gt;
 @endif
 </code></pre></div>
-<div class="admonition info">
-<p class="admonition-title"><code>Storage::url()</code> frente a <code>asset('storage/...')</code></p>
-<p>Es preferible usar <code>Storage::disk('public')-&gt;url(...)</code> en vez de <code>asset('storage/...')</code>: no hace falta recordar la ruta interna del disco y, si en el futuro cambiamos a otro disco (por ejemplo, S3), el código no necesita cambiar. Usamos el nombre completo de la clase (<code>\Illuminate\Support\Facades\Storage::...</code>) porque las instalaciones base de Laravel 13 ya no incluyen por defecto la lista <code>aliases</code> de <code>config/app.php</code>, así que el nombre corto <code>Storage</code> no estaría disponible sin un <code>use</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Instalaciones en subcarpetas con MAMP</p>
+<p><code>Storage::disk('public')-&gt;url(...)</code> parece la opción "más limpia" (abstrae la configuración del disco), pero ese valor se construye directamente a partir de la variable de entorno <code>APP_URL</code>, sin tener en cuenta la URL real de la petición. Si tu proyecto está en una subcarpeta de <code>htdocs</code> sin un VirtualHost propio, como suele pasar con MAMP (por ejemplo <code>http://localhost/2026-27/.../public/...</code>), la URL que genera <code>Storage::url()</code> no incluirá esa subcarpeta y la imagen no se mostrará (404). Usando <code>asset('storage/...')</code>, en cambio, la URL se adapta automáticamente a la petición actual, por lo que es la opción más segura en esta configuración.</p>
 </div>
 <h2 id="5-sustituir-o-eliminar-la-foto">5. Sustituir o eliminar la foto</h2>
 <p>En el método <code>update()</code>, sustituye la llamada simple a <code>$student-&gt;update($validated)</code> por este bloque. Si no se selecciona una foto nueva, se conservará la anterior. Si hay una foto nueva, guarda primero su ruta y después elimina el archivo anterior.</p>
@@ -2826,7 +2826,6 @@ php<span class="w"> </span>artisan<span class="w"> </span>storage:link
 <span class="x">    Storage::disk(&#39;public&#39;)-&gt;delete($photoPath);</span>
 <span class="x">}</span>
 </code></pre></div>
-<p>Prueba a crear un estudiante sin foto, añadirle una foto y luego sustituirla por otra. Por último, elimina al estudiante de prueba y comprueba que su archivo también haya desaparecido.</p>
 <p><a href="../erlazioak-n-m/">Anterior · Relación N:M y matrículas</a> | <a href="../middleware-adibidea/">Siguiente · Ejemplo de middleware</a></p>
 
 
