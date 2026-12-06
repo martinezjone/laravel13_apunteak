@@ -60,10 +60,13 @@ Gehitu `enctype="multipart/form-data"` ikaslea sortzeko eta editatzeko bistetako
 `StudentController`-eko `store()` eta `update()` metodoetan, gehitu arau hau lehendik dagoen `$request->validate([...])` arrayari. Gehienezko tamaina 2 MB da.
 
 ```php
-'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+'photo' => ['nullable', File::image()->max(2 * 1024)],
 ```
 
-Gehitu `use Illuminate\Support\Facades\Storage;` kontroladoreko inportazioetan. `store()` metodoan, balidazioaren ondoren eta `return` aurretik, ordezkatu `Student::create($validated)` dei hutsa bloke honekin:
+!!! info "`File::image()` balidazio-eraikitzailea"
+    Laravel 13k `Illuminate\Validation\Rules\File` klasea eskaintzen du balidazio-arauak modu irakurgarriagoan idazteko. `'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'` bezalako kate-arauekin baliokidea da, baina argiagoa. Bi moduak baliozkoak dira; honakoa Laravelek azken bertsioetan bultzatzen duen estiloa da.
+
+Gehitu `use Illuminate\Support\Facades\Storage;` eta `use Illuminate\Validation\Rules\File;` kontroladoreko inportazioetan. `store()` metodoan, balidazioaren ondoren eta `return` aurretik, ordezkatu `Student::create($validated)` dei hutsa bloke honekin:
 
 ```php
 unset($validated['photo']);
@@ -83,10 +86,13 @@ Student::create($validated);
 
 ```blade
 @if ($student->photo_path)
-    <img src="{{ asset('storage/' . $student->photo_path) }}"
+    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($student->photo_path) }}"
         alt="{{ $student->name }} ikaslearen argazkia" width="160">
 @endif
 ```
+
+!!! info "`Storage::url()` vs `asset('storage/...')`"
+    `Storage::disk('public')->url(...)` erabiltzea hobesten da `asset('storage/...')` idaztea baino: diskoaren barne-bidea gogoratu beharrik ez dago, eta etorkizunean beste disko batera (adibidez S3ra) aldatuz gero, kodea ez da aldatu behar. Bisten klasea izen osoarekin erabili dugu (`\Illuminate\Support\Facades\Storage::...`), Laravel 13ko oinarrizko instalazioek `config/app.php`-ko `aliases` zerrenda jada ez dutelako lehenespenez, eta beraz `Storage` izen soila ez legoke eskuragarri `use` adierazpenik gabe.
 
 ## 5. Ordezkatu edo garbitu argazkia
 

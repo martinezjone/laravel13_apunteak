@@ -60,10 +60,13 @@ El atributo `accept` sugiere un formato al selector de archivos. También valida
 En los métodos `store()` y `update()` de `StudentController`, añade esta regla al array `$request->validate([...])` existente. El tamaño máximo es de 2 MB.
 
 ```php
-'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+'photo' => ['nullable', File::image()->max(2 * 1024)],
 ```
 
-Añade `use Illuminate\Support\Facades\Storage;` a las importaciones del controlador. En el método `store()`, después de la validación y antes de `return`, sustituye la llamada simple a `Student::create($validated)` por este bloque:
+!!! info "El builder de validación `File::image()`"
+    Laravel 13 ofrece la clase `Illuminate\Validation\Rules\File` para escribir reglas de validación de forma más legible. Es equivalente a las reglas con strings `'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'`, pero más clara. Ambas formas son válidas; esta es el estilo que Laravel promueve en sus últimas versiones.
+
+Añade `use Illuminate\Support\Facades\Storage;` y `use Illuminate\Validation\Rules\File;` a las importaciones del controlador. En el método `store()`, después de la validación y antes de `return`, sustituye la llamada simple a `Student::create($validated)` por este bloque:
 
 ```php
 unset($validated['photo']);
@@ -83,10 +86,13 @@ En el archivo `resources/views/students/show.blade.php`, añade:
 
 ```blade
 @if ($student->photo_path)
-    <img src="{{ asset('storage/' . $student->photo_path) }}"
+    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($student->photo_path) }}"
         alt="Imagen del estudiante {{ $student->name }}" width="160">
 @endif
 ```
+
+!!! info "`Storage::url()` frente a `asset('storage/...')`"
+    Es preferible usar `Storage::disk('public')->url(...)` en vez de `asset('storage/...')`: no hace falta recordar la ruta interna del disco y, si en el futuro cambiamos a otro disco (por ejemplo, S3), el código no necesita cambiar. Usamos el nombre completo de la clase (`\Illuminate\Support\Facades\Storage::...`) porque las instalaciones base de Laravel 13 ya no incluyen por defecto la lista `aliases` de `config/app.php`, así que el nombre corto `Storage` no estaría disponible sin un `use`.
 
 ## 5. Sustituir o eliminar la foto
 
