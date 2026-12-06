@@ -86,13 +86,13 @@ Student::create($validated);
 
 ```blade
 @if ($student->photo_path)
-    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($student->photo_path) }}"
+    <img src="{{ asset('storage/' . $student->photo_path) }}"
         alt="{{ $student->name }} ikaslearen argazkia" width="160">
 @endif
 ```
 
-!!! info "`Storage::url()` vs `asset('storage/...')`"
-    `Storage::disk('public')->url(...)` erabiltzea hobesten da `asset('storage/...')` idaztea baino: diskoaren barne-bidea gogoratu beharrik ez dago, eta etorkizunean beste disko batera (adibidez S3ra) aldatuz gero, kodea ez da aldatu behar. Bisten klasea izen osoarekin erabili dugu (`\Illuminate\Support\Facades\Storage::...`), Laravel 13ko oinarrizko instalazioek `config/app.php`-ko `aliases` zerrenda jada ez dutelako lehenespenez, eta beraz `Storage` izen soila ez legoke eskuragarri `use` adierazpenik gabe.
+!!! warning "MAMPekin karpeta anitzeko instalazioak"
+    `Storage::disk('public')->url(...)` aukera "garbiagoa" dirudi (diskoaren konfigurazioa abstraitzen baitu), baina balio hori `APP_URL` ingurune-aldagaian oinarritzen da zuzenean, eskaera egiten ari den helbidean oinarritu gabe. MAMPen ohikoa den bezala proiektua `htdocs` barruko azpikarpeta batean baduzu VirtualHost propiorik gabe (adibidez `http://localhost/2026-27/.../public/...`), `Storage::url()`-ek sortutako helbideak ez du azpikarpeta hori kontuan hartuko eta irudia ez da agertuko (404). `asset('storage/...')` erabiltzen badugu, berriz, uneko eskaeraren helbidera egokitzen da automatikoki, eta horregatik da aukera seguruagoa konfigurazio honetan.
 
 ## 5. Ordezkatu edo garbitu argazkia
 
@@ -126,7 +126,5 @@ if ($photoPath) {
     Storage::disk('public')->delete($photoPath);
 }
 ```
-
-Probatu ikasle bat argazkirik gabe sortzen, gero argazki bat gehitzen eta beste batekin ordezkatzen. Azkenik, ezabatu probako ikaslea eta egiaztatu haren fitxategia ere desagertu dela.
 
 [Aurrekoa · N:M erlazioa eta matrikulak](erlazioak-n-m.md) | [Hurrengoa · Middleware adibidea](middleware-adibidea.md)

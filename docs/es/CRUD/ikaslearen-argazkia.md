@@ -86,13 +86,13 @@ En el archivo `resources/views/students/show.blade.php`, añade:
 
 ```blade
 @if ($student->photo_path)
-    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($student->photo_path) }}"
+    <img src="{{ asset('storage/' . $student->photo_path) }}"
         alt="Imagen del estudiante {{ $student->name }}" width="160">
 @endif
 ```
 
-!!! info "`Storage::url()` frente a `asset('storage/...')`"
-    Es preferible usar `Storage::disk('public')->url(...)` en vez de `asset('storage/...')`: no hace falta recordar la ruta interna del disco y, si en el futuro cambiamos a otro disco (por ejemplo, S3), el código no necesita cambiar. Usamos el nombre completo de la clase (`\Illuminate\Support\Facades\Storage::...`) porque las instalaciones base de Laravel 13 ya no incluyen por defecto la lista `aliases` de `config/app.php`, así que el nombre corto `Storage` no estaría disponible sin un `use`.
+!!! warning "Instalaciones en subcarpetas con MAMP"
+    `Storage::disk('public')->url(...)` parece la opción "más limpia" (abstrae la configuración del disco), pero ese valor se construye directamente a partir de la variable de entorno `APP_URL`, sin tener en cuenta la URL real de la petición. Si tu proyecto está en una subcarpeta de `htdocs` sin un VirtualHost propio, como suele pasar con MAMP (por ejemplo `http://localhost/2026-27/.../public/...`), la URL que genera `Storage::url()` no incluirá esa subcarpeta y la imagen no se mostrará (404). Usando `asset('storage/...')`, en cambio, la URL se adapta automáticamente a la petición actual, por lo que es la opción más segura en esta configuración.
 
 ## 5. Sustituir o eliminar la foto
 
@@ -126,7 +126,5 @@ if ($photoPath) {
     Storage::disk('public')->delete($photoPath);
 }
 ```
-
-Prueba a crear un estudiante sin foto, añadirle una foto y luego sustituirla por otra. Por último, elimina al estudiante de prueba y comprueba que su archivo también haya desaparecido.
 
 [Anterior · Relación N:M y matrículas](erlazioak-n-m.md) | [Siguiente · Ejemplo de middleware](middleware-adibidea.md)
