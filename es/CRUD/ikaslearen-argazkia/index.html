@@ -2773,9 +2773,13 @@ php<span class="w"> </span>artisan<span class="w"> </span>storage:link
 <p>El atributo <code>accept</code> sugiere un formato al selector de archivos. También validaremos el archivo en el servidor.</p>
 <h2 id="3-guardar-la-foto-al-crear-un-estudiante">3. Guardar la foto al crear un estudiante</h2>
 <p>En los métodos <code>store()</code> y <code>update()</code> de <code>StudentController</code>, añade esta regla al array <code>$request-&gt;validate([...])</code> existente. El tamaño máximo es de 2 MB.</p>
-<div class="highlight"><pre><span></span><code><span class="x">&#39;photo&#39; =&gt; [&#39;nullable&#39;, &#39;image&#39;, &#39;mimes:jpg,jpeg,png,webp&#39;, &#39;max:2048&#39;],</span>
+<div class="highlight"><pre><span></span><code><span class="x">&#39;photo&#39; =&gt; [&#39;nullable&#39;, File::image()-&gt;max(2 * 1024)],</span>
 </code></pre></div>
-<p>Añade <code>use Illuminate\Support\Facades\Storage;</code> a las importaciones del controlador. En el método <code>store()</code>, después de la validación y antes de <code>return</code>, sustituye la llamada simple a <code>Student::create($validated)</code> por este bloque:</p>
+<div class="admonition info">
+<p class="admonition-title">El builder de validación <code>File::image()</code></p>
+<p>Laravel 13 ofrece la clase <code>Illuminate\Validation\Rules\File</code> para escribir reglas de validación de forma más legible. Es equivalente a las reglas con strings <code>'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'</code>, pero más clara. Ambas formas son válidas; esta es el estilo que Laravel promueve en sus últimas versiones.</p>
+</div>
+<p>Añade <code>use Illuminate\Support\Facades\Storage;</code> y <code>use Illuminate\Validation\Rules\File;</code> a las importaciones del controlador. En el método <code>store()</code>, después de la validación y antes de <code>return</code>, sustituye la llamada simple a <code>Student::create($validated)</code> por este bloque:</p>
 <div class="highlight"><pre><span></span><code><span class="x">unset($validated[&#39;photo&#39;]);</span>
 
 <span class="x">if ($request-&gt;hasFile(&#39;photo&#39;)) {</span>
@@ -2788,10 +2792,14 @@ php<span class="w"> </span>artisan<span class="w"> </span>storage:link
 <h2 id="4-mostrar-la-foto-en-la-ficha-del-estudiante">4. Mostrar la foto en la ficha del estudiante</h2>
 <p>En el archivo <code>resources/views/students/show.blade.php</code>, añade:</p>
 <div class="highlight"><pre><span></span><code>@if ($student-&gt;photo_path)
-    &lt;img src=&quot;{{ asset(&#39;storage/&#39; . $student-&gt;photo_path) }}&quot;
+    &lt;img src=&quot;{{ \Illuminate\Support\Facades\Storage::disk(&#39;public&#39;)-&gt;url($student-&gt;photo_path) }}&quot;
         alt=&quot;Imagen del estudiante {{ $student-&gt;name }}&quot; width=&quot;160&quot;&gt;
 @endif
 </code></pre></div>
+<div class="admonition info">
+<p class="admonition-title"><code>Storage::url()</code> frente a <code>asset('storage/...')</code></p>
+<p>Es preferible usar <code>Storage::disk('public')-&gt;url(...)</code> en vez de <code>asset('storage/...')</code>: no hace falta recordar la ruta interna del disco y, si en el futuro cambiamos a otro disco (por ejemplo, S3), el código no necesita cambiar. Usamos el nombre completo de la clase (<code>\Illuminate\Support\Facades\Storage::...</code>) porque las instalaciones base de Laravel 13 ya no incluyen por defecto la lista <code>aliases</code> de <code>config/app.php</code>, así que el nombre corto <code>Storage</code> no estaría disponible sin un <code>use</code>.</p>
+</div>
 <h2 id="5-sustituir-o-eliminar-la-foto">5. Sustituir o eliminar la foto</h2>
 <p>En el método <code>update()</code>, sustituye la llamada simple a <code>$student-&gt;update($validated)</code> por este bloque. Si no se selecciona una foto nueva, se conservará la anterior. Si hay una foto nueva, guarda primero su ruta y después elimina el archivo anterior.</p>
 <div class="highlight"><pre><span></span><code><span class="x">$previousPhotoPath = $student-&gt;photo_path;</span>
