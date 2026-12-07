@@ -2792,13 +2792,13 @@ php<span class="w"> </span>artisan<span class="w"> </span>storage:link
 <h2 id="4-erakutsi-argazkia-ikaslearen-fitxan">4. Erakutsi argazkia ikaslearen fitxan</h2>
 <p><code>resources/views/students/show.blade.php</code> fitxategian, gehitu:</p>
 <div class="highlight"><pre><span></span><code>@if ($student-&gt;photo_path)
-    &lt;img src=&quot;{{ \Illuminate\Support\Facades\Storage::disk(&#39;public&#39;)-&gt;url($student-&gt;photo_path) }}&quot;
+    &lt;img src=&quot;{{ asset(&#39;storage/&#39; . $student-&gt;photo_path) }}&quot;
         alt=&quot;{{ $student-&gt;name }} ikaslearen argazkia&quot; width=&quot;160&quot;&gt;
 @endif
 </code></pre></div>
-<div class="admonition info">
-<p class="admonition-title"><code>Storage::url()</code> vs <code>asset('storage/...')</code></p>
-<p><code>Storage::disk('public')-&gt;url(...)</code> erabiltzea hobesten da <code>asset('storage/...')</code> idaztea baino: diskoaren barne-bidea gogoratu beharrik ez dago, eta etorkizunean beste disko batera (adibidez S3ra) aldatuz gero, kodea ez da aldatu behar. Bisten klasea izen osoarekin erabili dugu (<code>\Illuminate\Support\Facades\Storage::...</code>), Laravel 13ko oinarrizko instalazioek <code>config/app.php</code>-ko <code>aliases</code> zerrenda jada ez dutelako lehenespenez, eta beraz <code>Storage</code> izen soila ez legoke eskuragarri <code>use</code> adierazpenik gabe.</p>
+<div class="admonition warning">
+<p class="admonition-title">MAMPekin karpeta anitzeko instalazioak</p>
+<p><code>Storage::disk('public')-&gt;url(...)</code> aukera "garbiagoa" dirudi (diskoaren konfigurazioa abstraitzen baitu), baina balio hori <code>APP_URL</code> ingurune-aldagaian oinarritzen da zuzenean, eskaera egiten ari den helbidean oinarritu gabe. MAMPen ohikoa den bezala proiektua <code>htdocs</code> barruko azpikarpeta batean baduzu VirtualHost propiorik gabe (adibidez <code>http://localhost/2026-27/.../public/...</code>), <code>Storage::url()</code>-ek sortutako helbideak ez du azpikarpeta hori kontuan hartuko eta irudia ez da agertuko (404). <code>asset('storage/...')</code> erabiltzen badugu, berriz, uneko eskaeraren helbidera egokitzen da automatikoki, eta horregatik da aukera seguruagoa konfigurazio honetan.</p>
 </div>
 <h2 id="5-ordezkatu-edo-garbitu-argazkia">5. Ordezkatu edo garbitu argazkia</h2>
 <p><code>update()</code> metodoan, ordezkatu <code>$student-&gt;update($validated)</code> dei hutsa bloke honekin. Argazki berririk hautatu ezean, lehengoa mantenduko da. Argazki berria badago, gorde lehenik haren bidea eta gero ezabatu aurreko fitxategia.</p>
@@ -2826,7 +2826,6 @@ php<span class="w"> </span>artisan<span class="w"> </span>storage:link
 <span class="x">    Storage::disk(&#39;public&#39;)-&gt;delete($photoPath);</span>
 <span class="x">}</span>
 </code></pre></div>
-<p>Probatu ikasle bat argazkirik gabe sortzen, gero argazki bat gehitzen eta beste batekin ordezkatzen. Azkenik, ezabatu probako ikaslea eta egiaztatu haren fitxategia ere desagertu dela.</p>
 <p><a href="../erlazioak-n-m/">Aurrekoa · N:M erlazioa eta matrikulak</a> | <a href="../middleware-adibidea/">Hurrengoa · Middleware adibidea</a></p>
 
 
