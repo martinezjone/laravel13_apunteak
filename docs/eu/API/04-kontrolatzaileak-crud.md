@@ -87,8 +87,4 @@ class JardueraController extends Controller
 }
 ```
 
-!!! note "Hurrengo urratsa"
-    Adibide honek oinarrizko CRUDa erakusten du. Hurrengo atalean, ereduak zuzenean itzuli beharrean, **API Resources** erabiliko ditugu. Idazketa-eragiketak babestu eta baimenak egiaztatu behar dira benetako aplikazio batean.
-
-!!! tip "Ariketa"
-    Exekutatu `php artisan route:list --path=api` eta lotu sortutako bost ekintzak HTTP metodoekin.
+Adibidez, `GET /api/jarduerak` eskaera kontrolatzailearen `index()` metodora iristen da. Idazketa-eragiketetan, autentifikazioa eta baimenak zerbitzarian ezartzen dira.

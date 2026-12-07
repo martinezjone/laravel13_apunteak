@@ -31,8 +31,6 @@ Route::get('/agurra', function () {
 });
 ```
 
-Pruébalo en `http://localhost:8000/api/agurra`, con `php artisan serve` en ejecución.
-
 ## Ver las rutas
 
 ```bash
@@ -42,5 +40,4 @@ php artisan route:list --path=api
 !!! warning "Error habitual"
     No escribas `/api/agurra` como ruta dentro de `api.php` si se añade el prefijo automáticamente. De lo contrario, se puede crear `/api/api/agurra`.
 
-!!! tip "Ejercicio"
-    Crea el endpoint `GET /api/egoera` y devuelve un objeto JSON que contenga los campos `egoera`, `bertsioa` y `aktiboa`.
+En el ejemplo, `/agurra` se registra en `routes/api.php`. Vue envía la petición a `GET /api/agurra`.

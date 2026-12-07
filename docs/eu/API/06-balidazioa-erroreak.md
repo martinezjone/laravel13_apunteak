@@ -35,7 +35,7 @@ Mezuen hizkuntza aplikazioaren lokalizazioaren araberakoa da.
 
 ## JSON eskatu
 
-APIa probatzean, bidali:
+Goiburu honek bezeroak JSON erantzuna espero duela adierazten du:
 
 ```http
 Accept: application/json
@@ -47,5 +47,4 @@ Content-Type: application/json
 !!! warning "Segurtasuna"
     Ez erakutsi salbuespenen trazak edo konfigurazio-datuak produkzioan. Konfiguratu `APP_DEBUG=false` produkzio-ingurunean.
 
-!!! tip "Ariketa"
-    Bidali `plazak: -3` eta egiaztatu 422 erantzuna. Ondoren, eskatu existitzen ez den ID bat eta egiaztatu 404 erantzuna.
+Adibidez, `plazak: -3` bidaltzean, APIak `422` eta `errors.plazak` itzultzen ditu. Vue-k mezu hori dagokion eremuaren ondoan erakuts dezake.

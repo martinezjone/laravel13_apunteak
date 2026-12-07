@@ -35,7 +35,7 @@ Si el registro no existe en un enlace de modelo de ruta como `show(Jarduera $jar
 
 ## Solicitar JSON
 
-Al probar la API, envía:
+La cabecera siguiente indica que el cliente espera una respuesta JSON:
 
 ```http
 Accept: application/json
@@ -47,5 +47,4 @@ La cabecera `Content-Type` es necesaria cuando se envía un cuerpo JSON; no es o
 !!! warning "Seguridad"
     No muestres trazas de excepciones ni datos de configuración en producción. Configura `APP_DEBUG=false` en el entorno de producción.
 
-!!! tip "Ejercicio"
-    Envía `plazak: -3` y comprueba la respuesta 422. Después, solicita un ID que no exista y comprueba la respuesta 404.
+Por ejemplo, si se envía `plazak: -3`, la API devuelve `422` y `errors.plazak`. Vue puede mostrar el mensaje junto al campo correspondiente.

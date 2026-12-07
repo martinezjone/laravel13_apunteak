@@ -55,5 +55,4 @@ public function test_jardueren_zerrenda_jaso_daiteke()
 !!! note "Ikasgelarako"
     Postman instalatu ezin bada, `curl.exe`, VS Code-ko HTTP eskaeren luzapen bat (instalatuta badago) edo Laravel-en HTTP testak erabil daitezke.
 
-!!! tip "Ariketa"
-    Sortu bost kasuko proba-taula: eskaera, bidalitako datuak, espero den kodea eta lortutako kodea.
+Adibideko `assertOk()` metodoak zerrendaren HTTP egoera-kodea `200` dela adierazten du. JSON egitura ere APIaren kontratuaren parte da.

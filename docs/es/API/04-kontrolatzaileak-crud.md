@@ -87,8 +87,4 @@ class JardueraController extends Controller
 }
 ```
 
-!!! note "Siguiente paso"
-    Este ejemplo muestra un CRUD básico. En la siguiente sección, usaremos **API Resources** en lugar de devolver los modelos directamente. En una aplicación real, hay que proteger las operaciones de escritura y comprobar los permisos.
-
-!!! tip "Ejercicio"
-    Ejecuta `php artisan route:list --path=api` y relaciona las cinco acciones generadas con los métodos HTTP.
+Por ejemplo, `GET /api/jarduerak` llega al método `index()` del controlador. Las operaciones de escritura requieren autenticación y permisos en el servidor.

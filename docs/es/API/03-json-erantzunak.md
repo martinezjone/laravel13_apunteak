@@ -38,5 +38,4 @@ return response()->noContent(); // 204
 !!! danger "No envíes todos los datos automáticamente"
     No siempre es adecuado devolver directamente todos los campos de un modelo. Usa Resources y protege los datos personales y los campos internos.
 
-!!! tip "Ejercicio"
-    Crea un endpoint que devuelva una sola actividad y comprueba la cabecera `Content-Type: application/json` de la respuesta.
+Por ejemplo, `response()->json(['mezua' => 'Sortuta'], 201)` envía un cuerpo JSON y el estado `201 Created`.

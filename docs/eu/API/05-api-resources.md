@@ -82,5 +82,4 @@ return JardueraResource::collection($jarduerak);
 ]),
 ```
 
-!!! tip "Ariketa"
-    Aldatu Resource-a `created_at` ez bidaltzeko, eta gehitu `plazak_badaude` eremu boolearra.
+Adibidez, Resource batek `izena` eta `plazak` eremuak argitaratu ditzake, Vue-k jasoko duen JSON egitura zehazteko.

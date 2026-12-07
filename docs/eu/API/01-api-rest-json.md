@@ -4,10 +4,9 @@
 
 **API** batek aplikazioen arteko komunikazioa ahalbidetzen du. Gure kasuan, Laravel-ek datuak eskaintzen ditu eta Vue-k erabiltzaileari erakusten dizkio.
 
-```text
-Vue (nabigatzailea)  -- HTTP eskaera -->  Laravel API
-Vue (nabigatzailea)  <-- JSON erantzuna --  Laravel API
-```
+![Vue-ren eskaera Laravel-en barrena eta JSON erantzuna nabigatzailera](../../images/api-txurdigest-fluxua.png)
+
+Vue-k `GET /api/students` eskaera bidaltzen du saio-cookiearekin. CORS konfigurazioak Vue-ren jatorria baimentzen du eta Sanctum-ek saioa egiaztatzen du. Laravel-ek MySQL kontsultatu, JSON erantzuna bidali eta Vue-k ikasleen taula osatzen du. Aurretik, Vue-k CSRF cookiea eskatzen du eta Fortify-k saioa irekitzen du.
 
 ## JSON formatua
 
@@ -48,5 +47,4 @@ JSON testu-formatu bat da. Objektuak `{}` artean eta zerrendak `[]` artean adier
 | 422 | Balidazioak huts egin du |
 | 500 | Zerbitzariaren errorea |
 
-!!! tip "Ariketa"
-    Pentsatu jardueren kudeaketa-aplikazio batean: zein HTTP metodo erabiliko zenuke jarduera guztiak ikusteko, berri bat sortzeko eta bat ezabatzeko?
+Adibidez, `GET /api/students` eskaerak `200 OK` eta ikasleen JSON zerrenda itzul ditzake. Saioa behar duen ibilbide batean, saiorik gabeko eskaerak `401 Unauthorized` jasotzen du.

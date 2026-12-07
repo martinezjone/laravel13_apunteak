@@ -2715,9 +2715,8 @@
 <h1 id="1-api-rest-eta-json">1. API REST eta JSON</h1>
 <h2 id="zer-da-api-bat">Zer da API bat?</h2>
 <p><strong>API</strong> batek aplikazioen arteko komunikazioa ahalbidetzen du. Gure kasuan, Laravel-ek datuak eskaintzen ditu eta Vue-k erabiltzaileari erakusten dizkio.</p>
-<div class="highlight"><pre><span></span><code>Vue (nabigatzailea)  -- HTTP eskaera --&gt;  Laravel API
-Vue (nabigatzailea)  &lt;-- JSON erantzuna --  Laravel API
-</code></pre></div>
+<p><img alt="Vue-ren eskaera Laravel-en barrena eta JSON erantzuna nabigatzailera" src="../../images/api-txurdigest-fluxua.png" /></p>
+<p>Vue-k <code>GET /api/students</code> eskaera bidaltzen du saio-cookiearekin. CORS konfigurazioak Vue-ren jatorria baimentzen du eta Sanctum-ek saioa egiaztatzen du. Laravel-ek MySQL kontsultatu, JSON erantzuna bidali eta Vue-k ikasleen taula osatzen du. Aurretik, Vue-k CSRF cookiea eskatzen du eta Fortify-k saioa irekitzen du.</p>
 <h2 id="json-formatua">JSON formatua</h2>
 <p>JSON testu-formatu bat da. Objektuak <code>{}</code> artean eta zerrendak <code>[]</code> artean adierazten dira.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -2811,10 +2810,7 @@ Vue (nabigatzailea)  &lt;-- JSON erantzuna --  Laravel API
 </tr>
 </tbody>
 </table>
-<div class="admonition tip">
-<p class="admonition-title">Ariketa</p>
-<p>Pentsatu jardueren kudeaketa-aplikazio batean: zein HTTP metodo erabiliko zenuke jarduera guztiak ikusteko, berri bat sortzeko eta bat ezabatzeko?</p>
-</div>
+<p>Adibidez, <code>GET /api/students</code> eskaerak <code>200 OK</code> eta ikasleen JSON zerrenda itzul ditzake. Saioa behar duen ibilbide batean, saiorik gabeko eskaerak <code>401 Unauthorized</code> jasotzen du.</p>
 
 
 

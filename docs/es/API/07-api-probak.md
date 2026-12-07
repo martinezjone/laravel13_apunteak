@@ -55,5 +55,4 @@ public function test_jardueren_zerrenda_jaso_daiteke()
 !!! note "Para el aula"
     Si no se puede instalar Postman, se puede usar `curl.exe`, una extensión de solicitudes HTTP de VS Code (si está instalada) o las pruebas HTTP de Laravel.
 
-!!! tip "Ejercicio"
-    Crea una tabla de pruebas con cinco casos: solicitud, datos enviados, código esperado y código obtenido.
+En el ejemplo, `assertOk()` comprueba que el estado HTTP del listado es `200`. La estructura JSON también forma parte del contrato de la API.

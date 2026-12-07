@@ -2,122 +2,129 @@
 
 ## Arquitectura
 
-```text
-Vue 3 + Axios (frontend)
-        | HTTP + JSON
-        v
-Laravel 13 (API + Eloquent)
-        |
-        v
-Datu-basea
+En Txurdigest, Laravel sirve la API en `http://localhost:8000` y Vue muestra la interfaz en `http://localhost:5173`. Son dos proyectos hermanos, `txurdigest-api` y `txurdigest-web`. Por ejemplo, la ruta `/students` de Vue muestra una tabla y `GET /api/students` de Laravel devuelve los datos de esa tabla.
+
+## 1. Fortify gestiona el login
+
+Fortify registra los endpoints de autenticación. Vue muestra el formulario y envía los datos a `POST /login`. Fortify valida las credenciales e inicia la sesión. Desde `txurdigest-api`, instala Sanctum y Fortify:
+
+```powershell
+php artisan install:api
+composer require laravel/fortify
+php artisan fortify:install
 ```
 
-## Consumir una API pública desde Vue
-
-```bash
-npm install axios
-```
-
-```js
-// src/services/api.js
-import axios from 'axios'
-
-export const api = axios.create({
-  baseURL: 'http://localhost:8000',
-  headers: { Accept: 'application/json' },
-})
-```
-
-```vue
-<script setup>
-import { ref, onMounted } from 'vue'
-import { api } from '@/services/api'
-
-const jarduerak = ref([])
-const errorea = ref('')
-
-onMounted(async () => {
-  try {
-    const response = await api.get('/api/jarduerak')
-    jarduerak.value = response.data.data // API Resource bildumaren bilgarri lehenetsia
-  } catch {
-    errorea.value = 'Ezin izan dira jarduerak kargatu.'
-  }
-})
-</script>
-
-<template>
-  <p v-if="errorea">{{ errorea }}</p>
-  <ul v-else>
-    <li v-for="jarduera in jarduerak" :key="jarduera.id">
-      {{ jarduera.izena }}
-    </li>
-  </ul>
-</template>
-```
-
-!!! note "Estructura de la respuesta"
-    Si el endpoint devuelve directamente una colección de Eloquent, la lista estará en `response.data`; con la estructura predeterminada de una colección Resource, estará en `response.data.data`.
-
-## Autenticación SPA: Sanctum
-
-Cuando Vue es nuestra SPA de primera parte, la **autenticación mediante cookies y sesiones de Sanctum** suele ser la opción habitual. No la confundas con los tokens de API que pueden utilizar clientes externos.
-
-1. Prepara Sanctum mediante `php artisan install:api`.
-2. Configura `statefulApi()` en el archivo `bootstrap/app.php`.
-3. Ajusta CORS y los dominios stateful de Sanctum.
-4. Configura las cookies y la protección XSRF en Axios.
-5. Solicita `/sanctum/csrf-cookie` y, después, inicia sesión.
-6. Usa `auth:sanctum` en las rutas protegidas.
+Para esta configuración, `config/fortify.php` deja el formulario a cargo de Vue y habilita el login y logout con el guard web:
 
 ```php
-// bootstrap/app.php (middleware konfigurazioaren barruan)
-->withMiddleware(function (Middleware $middleware) {
+// config/fortify.php
+'guard' => 'web',
+'views' => false,
+'features' => [],
+```
+
+Comprueba que `bootstrap/providers.php` registra `App\Providers\FortifyServiceProvider::class`. Con MySQL configurado, `php artisan migrate` crea las tablas que usan la aplicación y las sesiones.
+
+## 2. Sanctum reconoce la sesión en la API
+
+Sanctum admite la cookie de sesión para una SPA propia. Activa `statefulApi()` dentro del bloque `withMiddleware` existente de `bootstrap/app.php`:
+
+```php
+->withMiddleware(function (Middleware $middleware): void {
     $middleware->statefulApi();
 })
 ```
 
-```js
-// src/services/api.js: aurreko axios instantziaren konfigurazioari gehitzeko
-api.defaults.withCredentials = true
-api.defaults.withXSRFToken = true
+En el `.env` de Laravel, configura la URL, la sesión local y el host de Vue con su puerto:
+
+```dotenv
+APP_URL=http://localhost:8000
+SESSION_DRIVER=database
+SESSION_DOMAIN=null
+SESSION_PATH=/
+SESSION_SECURE_COOKIE=false
+SANCTUM_STATEFUL_DOMAINS=localhost:5173
 ```
+
+En `SANCTUM_STATEFUL_DOMAINS` se escribe `localhost:5173`, sin esquema. Si falta esa entrada, el login puede responder correctamente y la API devolver `401`. Para la SPA de Txurdigest usamos cookies. Los tokens del tipo `Authorization: Bearer …` sirven para clientes que se autentican mediante tokens, por ejemplo una aplicación móvil. Cuando cambies el `.env` o estos archivos, `php artisan config:clear` elimina una posible configuración en caché.
+
+## 3. CORS permite el origen de Vue
+
+Los puertos distintos hacen que los dos sitios sean orígenes diferentes. CORS permite que el navegador de Vue lea las respuestas de Laravel y use credenciales en las rutas indicadas. Desde el backend, publica el archivo de configuración:
+
+```powershell
+php artisan config:publish cors
+```
+
+En el array de `config/cors.php`, ajusta las siguientes entradas. Incluye también `login` y `logout` porque Fortify registra ambas rutas fuera de `/api`:
+
+```php
+// config/cors.php
+'paths' => ['api/*', 'sanctum/csrf-cookie', 'login', 'logout'],
+'allowed_methods' => ['*'],
+'allowed_origins' => ['http://localhost:5173'],
+'allowed_headers' => ['*'],
+'supports_credentials' => true,
+```
+
+## 4. Axios envía cookies y la cabecera CSRF
+
+Axios es el cliente HTTP que usa Vue. Desde la carpeta común, la que contiene las dos carpetas hermanas, entra en el frontend antes de instalarlo:
+
+```powershell
+Set-Location .\txurdigest-web
+npm.cmd install axios
+```
+
+En `txurdigest-web/.env.local`, indica la URL raíz del backend:
+
+```dotenv
+VITE_API_URL=http://localhost:8000
+```
+
+Crea el cliente compartido en `txurdigest-web/src/api.js`:
+
+```js
+import axios from 'axios'
+
+export const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL,
+  withCredentials: true,
+  withXSRFToken: true,
+  headers: { Accept: 'application/json' },
+})
+```
+
+`withCredentials` habilita las cookies en peticiones entre orígenes. `withXSRFToken` hace que Axios envíe la cabecera `X-XSRF-TOKEN`. La protección CSRF comprueba que las peticiones que cambian el estado se originan en un cliente que conoce ese valor. Por ejemplo, Vue pide primero la cookie CSRF y luego envía el formulario:
 
 ```js
 await api.get('/sanctum/csrf-cookie')
 await api.post('/login', { email, password })
-const response = await api.get('/api/user')
 ```
 
-!!! warning "La configuración no consiste solo en copiar"
-    El ejemplo anterior **no crea por sí solo el endpoint `/login`**: las rutas de autenticación y la configuración de sesión deben estar preparadas. No mezcles `localhost` y `127.0.0.1`; elige hosts coherentes y configura `SANCTUM_STATEFUL_DOMAINS`, las cookies de sesión y CORS según el proyecto. La SPA y la API deben compartir el mismo dominio principal para compartir cookies, aunque pueden tener puertos distintos.
+## 5. Laravel protege el listado y Vue muestra el JSON
 
-## CORS, CSRF y Sanctum: no son lo mismo
-
-| Concepto | Función |
-|---|---|
-| CORS | Controla cómo permite el navegador las solicitudes entre orígenes diferentes |
-| CSRF | Protege frente a la falsificación de solicitudes autenticadas mediante cookies |
-| Sanctum | Integra la autenticación de la SPA con las sesiones de Laravel |
-
-## Ruta protegida
+`auth:sanctum` exige una identidad autenticada para ejecutar la ruta. Por ejemplo, en `routes/api.php`:
 
 ```php
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\StudentController;
 
-Route::middleware('auth:sanctum')->get('/nire-profila', function (Request $request) {
-    return $request->user();
-});
+Route::get('/students', [StudentController::class, 'index'])
+    ->middleware('auth:sanctum');
 ```
 
-Para usar el ejemplo anterior, hay que importar `Illuminate\Http\Request`. En producción, al devolver los datos del usuario, selecciona los campos que se deben exponer.
+El controlador lee la tabla `students` y devuelve un array JSON con `id`, `name`, `email` y `city`. En Vue, `data` es el cuerpo de la respuesta de Axios:
 
-!!! tip "Reto final"
-    Muestra en Vue una lista pública de actividades; solo los usuarios autenticados podrán crear, modificar o eliminar actividades. Añade validación, comprobaciones de permisos y visualización de errores.
+```js
+const { data } = await api.get('/api/students')
+students.value = data
+```
 
-## Documentación oficial
+En `StudentsView.vue`, `v-for` crea una fila por alumno y `:key="student.id"` identifica cada fila. Si el controlador devuelve una colección de API Resources con su envoltorio predeterminado, el array estará en `data.data`. La guarda de Vue Router decide si muestra la pantalla. Laravel protege los datos de la API con su middleware.
 
-- [Sanctum](https://laravel.com/docs/13.x/sanctum)
-- [CSRF Protection](https://laravel.com/docs/13.x/csrf)
-- [HTTP Client / configuración de Axios (en la sección de Sanctum)](https://laravel.com/docs/13.x/sanctum#spa-authentication)
+## Guías paso a paso de Txurdigest
+
+Las guías reúnen el montaje completo y el código de las pantallas. La primera va desde las herramientas de Windows hasta el login con cookies. La segunda cubre Vue Router, la portada, la redirección al listado, el endpoint, la tabla y el cierre de sesión.
+
+- [Descargar las dos guías en Markdown (castellano)](../../downloads/txurdigest-guias.zip)
+- [Fortify](https://laravel.com/docs/13.x/fortify) · [Sanctum para SPA](https://laravel.com/docs/13.x/sanctum#spa-authentication) · [Protección CSRF](https://laravel.com/docs/13.x/csrf)

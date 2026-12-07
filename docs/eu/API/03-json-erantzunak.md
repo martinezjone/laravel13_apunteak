@@ -38,5 +38,4 @@ return response()->noContent(); // 204
 !!! danger "Ez bidali datu guztiak automatikoki"
     Eredu bateko eremu guztiak zuzenean itzultzea ez da beti egokia. Erabili Resources, eta zaindu datu pertsonalak eta barne-eremuak.
 
-!!! tip "Ariketa"
-    Sortu jarduera bakarra itzultzen duen endpoint-a eta probatu erantzunaren `Content-Type: application/json` goiburua.
+Adibidez, `response()->json(['mezua' => 'Sortuta'], 201)` erantzunak JSON gorputza eta `201 Created` egoera-kodea bidaltzen ditu.

@@ -2737,7 +2737,7 @@
 <li><strong>403 Forbidden</strong>: el usuario puede estar identificado, pero no tiene permiso para realizar la acción.</li>
 </ul>
 <h2 id="solicitar-json">Solicitar JSON</h2>
-<p>Al probar la API, envía:</p>
+<p>La cabecera siguiente indica que el cliente espera una respuesta JSON:</p>
 <div class="highlight"><pre><span></span><code><span class="err">Accept: application/json</span>
 <span class="err">Content-Type: application/json</span>
 </code></pre></div>
@@ -2746,10 +2746,7 @@
 <p class="admonition-title">Seguridad</p>
 <p>No muestres trazas de excepciones ni datos de configuración en producción. Configura <code>APP_DEBUG=false</code> en el entorno de producción.</p>
 </div>
-<div class="admonition tip">
-<p class="admonition-title">Ejercicio</p>
-<p>Envía <code>plazak: -3</code> y comprueba la respuesta 422. Después, solicita un ID que no exista y comprueba la respuesta 404.</p>
-</div>
+<p>Por ejemplo, si se envía <code>plazak: -3</code>, la API devuelve <code>422</code> y <code>errors.plazak</code>. Vue puede mostrar el mensaje junto al campo correspondiente.</p>
 
 
 

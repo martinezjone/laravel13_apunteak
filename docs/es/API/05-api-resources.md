@@ -82,5 +82,4 @@ return JardueraResource::collection($jarduerak);
 ]),
 ```
 
-!!! tip "Ejercicio"
-    Modifica el Resource para que no envíe `created_at` y añade el campo booleano `plazak_badaude`.
+Por ejemplo, un Resource puede exponer `izena` y `plazak` para definir la estructura JSON que recibirá Vue.

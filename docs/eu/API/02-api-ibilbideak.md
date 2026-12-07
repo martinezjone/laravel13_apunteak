@@ -31,8 +31,6 @@ Route::get('/agurra', function () {
 });
 ```
 
-Probatu `http://localhost:8000/api/agurra` helbidean, `php artisan serve` abiarazita.
-
 ## Ibilbideak ikusi
 
 ```bash
@@ -42,5 +40,4 @@ php artisan route:list --path=api
 !!! warning "Ohiko akatsa"
     Ez idatzi `/api/agurra` `api.php` barruko bidean, aurrizkia automatikoki gehitzen bada. Bestela `/api/api/agurra` sor daiteke.
 
-!!! tip "Ariketa"
-    Sortu `GET /api/egoera` endpoint-a eta itzuli `egoera`, `bertsioa` eta `aktiboa` eremuak dituen JSON objektua.
+Adibidean, `/agurra` ibilbidea `routes/api.php` fitxategian erregistratu da. Vue-k `GET /api/agurra` helbidera bidaltzen du eskaera.
