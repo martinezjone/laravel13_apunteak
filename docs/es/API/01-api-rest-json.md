@@ -4,7 +4,7 @@
 
 Una **API** permite la comunicación entre aplicaciones. En nuestro caso, Laravel ofrece los datos y Vue se los muestra al usuario.
 
-![Recorrido de la petición de Vue por Laravel y de la respuesta JSON al navegador](../../images/api-txurdigest-fluxua.png)
+![Recorrido de la petición de Vue por Laravel y de la respuesta JSON al navegador](../../images/api-txurdigest-flujo-es.png)
 
 Vue envía `GET /api/students` con la cookie de sesión. La configuración de CORS permite el origen de Vue y Sanctum comprueba la sesión. Laravel consulta MySQL y devuelve JSON para que Vue construya la tabla. Antes de este recorrido, Vue pide la cookie CSRF y Fortify inicia la sesión.
 

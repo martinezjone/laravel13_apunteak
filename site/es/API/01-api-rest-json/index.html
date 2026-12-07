@@ -2715,7 +2715,7 @@
 <h1 id="1-api-rest-y-json">1. API REST y JSON</h1>
 <h2 id="que-es-una-api">¿Qué es una API?</h2>
 <p>Una <strong>API</strong> permite la comunicación entre aplicaciones. En nuestro caso, Laravel ofrece los datos y Vue se los muestra al usuario.</p>
-<p><img alt="Recorrido de la petición de Vue por Laravel y de la respuesta JSON al navegador" src="../../../images/api-txurdigest-fluxua.png" /></p>
+<p><img alt="Recorrido de la petición de Vue por Laravel y de la respuesta JSON al navegador" src="../../../images/api-txurdigest-flujo-es.png" /></p>
 <p>Vue envía <code>GET /api/students</code> con la cookie de sesión. La configuración de CORS permite el origen de Vue y Sanctum comprueba la sesión. Laravel consulta MySQL y devuelve JSON para que Vue construya la tabla. Antes de este recorrido, Vue pide la cookie CSRF y Fortify inicia la sesión.</p>
 <h2 id="formato-json">Formato JSON</h2>
 <p>JSON es un formato de texto. Los objetos se representan entre <code>{}</code> y las listas entre <code>[]</code>.</p>
