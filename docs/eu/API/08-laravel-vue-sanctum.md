@@ -126,5 +126,6 @@ students.value = data
 
 Gidek konfigurazio osoa eta pantailen kodea biltzen dituzte. Lehenengoak Windows-eko tresnetatik cookie bidezko saio-hasierarainoko urratsak azaltzen ditu. Bigarrenak Vue Router, hasierako orria, zerrendarako birbideraketa, endpoint-a, taula eta saio-itxiera lantzen ditu.
 
+- [Deskargatu bi gidak Markdown formatuan (euskaraz)](../../downloads/txurdigest-gidak-eu.zip)
 - [Deskargatu bi gidak Markdown formatuan (gaztelaniaz)](../../downloads/txurdigest-guias.zip)
 - [Fortify](https://laravel.com/docs/13.x/fortify) · [Sanctum SPA baterako](https://laravel.com/docs/13.x/sanctum#spa-authentication) · [CSRF babesa](https://laravel.com/docs/13.x/csrf)

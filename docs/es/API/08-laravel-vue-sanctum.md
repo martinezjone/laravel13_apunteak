@@ -127,4 +127,5 @@ En `StudentsView.vue`, `v-for` crea una fila por alumno y `:key="student.id"` id
 Las guías reúnen el montaje completo y el código de las pantallas. La primera va desde las herramientas de Windows hasta el login con cookies. La segunda cubre Vue Router, la portada, la redirección al listado, el endpoint, la tabla y el cierre de sesión.
 
 - [Descargar las dos guías en Markdown (castellano)](../../downloads/txurdigest-guias.zip)
+- [Descargar las dos guías en Markdown (euskera)](../../downloads/txurdigest-gidak-eu.zip)
 - [Fortify](https://laravel.com/docs/13.x/fortify) · [Sanctum para SPA](https://laravel.com/docs/13.x/sanctum#spa-authentication) · [Protección CSRF](https://laravel.com/docs/13.x/csrf)
