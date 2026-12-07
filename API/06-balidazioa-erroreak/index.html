@@ -2737,7 +2737,7 @@
 <li><strong>403 Forbidden</strong>: erabiltzailea identifikatuta egon daiteke, baina ez du ekintza egiteko baimenik.</li>
 </ul>
 <h2 id="json-eskatu">JSON eskatu</h2>
-<p>APIa probatzean, bidali:</p>
+<p>Goiburu honek bezeroak JSON erantzuna espero duela adierazten du:</p>
 <div class="highlight"><pre><span></span><code><span class="err">Accept: application/json</span>
 <span class="err">Content-Type: application/json</span>
 </code></pre></div>
@@ -2746,10 +2746,7 @@
 <p class="admonition-title">Segurtasuna</p>
 <p>Ez erakutsi salbuespenen trazak edo konfigurazio-datuak produkzioan. Konfiguratu <code>APP_DEBUG=false</code> produkzio-ingurunean.</p>
 </div>
-<div class="admonition tip">
-<p class="admonition-title">Ariketa</p>
-<p>Bidali <code>plazak: -3</code> eta egiaztatu 422 erantzuna. Ondoren, eskatu existitzen ez den ID bat eta egiaztatu 404 erantzuna.</p>
-</div>
+<p>Adibidez, <code>plazak: -3</code> bidaltzean, APIak <code>422</code> eta <code>errors.plazak</code> itzultzen ditu. Vue-k mezu hori dagokion eremuaren ondoan erakuts dezake.</p>
 
 
 

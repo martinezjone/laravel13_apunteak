@@ -2292,10 +2292,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#api-publiko-bat-vue-tik-kontsumitu" class="md-nav__link">
+  <a href="#1-fortify-k-saio-hasiera-kudeatzen-du" class="md-nav__link">
     <span class="md-ellipsis">
       
-        API publiko bat Vue-tik kontsumitu
+        1. Fortify-k saio-hasiera kudeatzen du
       
     </span>
   </a>
@@ -2303,10 +2303,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#spa-autentifikazioa-sanctum" class="md-nav__link">
+  <a href="#2-sanctum-ek-apiko-saioa-ezagutzen-du" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SPA autentifikazioa: Sanctum
+        2. Sanctum-ek APIko saioa ezagutzen du
       
     </span>
   </a>
@@ -2314,10 +2314,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cors-csrf-eta-sanctum-ez-dira-gauza-bera" class="md-nav__link">
+  <a href="#3-corsek-vue-ren-jatorria-baimentzen-du" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CORS, CSRF eta Sanctum: ez dira gauza bera
+        3. CORSek Vue-ren jatorria baimentzen du
       
     </span>
   </a>
@@ -2325,10 +2325,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#babestutako-ibilbidea" class="md-nav__link">
+  <a href="#4-axios-ek-cookieak-eta-csrf-goiburua-bidaltzen-ditu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Babestutako ibilbidea
+        4. Axios-ek cookieak eta CSRF goiburua bidaltzen ditu
       
     </span>
   </a>
@@ -2336,10 +2336,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dokumentazio-ofiziala" class="md-nav__link">
+  <a href="#5-laravel-ek-zerrenda-babesten-du-eta-vue-k-jsona-erakusten-du" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dokumentazio ofiziala
+        5. Laravel-ek zerrenda babesten du eta Vue-k JSONa erakusten du
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#txurdigest-en-urratsez-urratseko-gidak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Txurdigest-en urratsez urratseko gidak
       
     </span>
   </a>
@@ -2685,10 +2696,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#api-publiko-bat-vue-tik-kontsumitu" class="md-nav__link">
+  <a href="#1-fortify-k-saio-hasiera-kudeatzen-du" class="md-nav__link">
     <span class="md-ellipsis">
       
-        API publiko bat Vue-tik kontsumitu
+        1. Fortify-k saio-hasiera kudeatzen du
       
     </span>
   </a>
@@ -2696,10 +2707,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#spa-autentifikazioa-sanctum" class="md-nav__link">
+  <a href="#2-sanctum-ek-apiko-saioa-ezagutzen-du" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SPA autentifikazioa: Sanctum
+        2. Sanctum-ek APIko saioa ezagutzen du
       
     </span>
   </a>
@@ -2707,10 +2718,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cors-csrf-eta-sanctum-ez-dira-gauza-bera" class="md-nav__link">
+  <a href="#3-corsek-vue-ren-jatorria-baimentzen-du" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CORS, CSRF eta Sanctum: ez dira gauza bera
+        3. CORSek Vue-ren jatorria baimentzen du
       
     </span>
   </a>
@@ -2718,10 +2729,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#babestutako-ibilbidea" class="md-nav__link">
+  <a href="#4-axios-ek-cookieak-eta-csrf-goiburua-bidaltzen-ditu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Babestutako ibilbidea
+        4. Axios-ek cookieak eta CSRF goiburua bidaltzen ditu
       
     </span>
   </a>
@@ -2729,10 +2740,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dokumentazio-ofiziala" class="md-nav__link">
+  <a href="#5-laravel-ek-zerrenda-babesten-du-eta-vue-k-jsona-erakusten-du" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dokumentazio ofiziala
+        5. Laravel-ek zerrenda babesten du eta Vue-k JSONa erakusten du
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#txurdigest-en-urratsez-urratseko-gidak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Txurdigest-en urratsez urratseko gidak
       
     </span>
   </a>
@@ -2758,123 +2780,86 @@
 
 <h1 id="8-laravel-vue-3-sanctum">8. Laravel + Vue 3 + Sanctum</h1>
 <h2 id="arkitektura">Arkitektura</h2>
-<div class="highlight"><pre><span></span><code>Vue 3 + Axios (frontend)
-        | HTTP + JSON
-        v
-Laravel 13 (API + Eloquent)
-        |
-        v
-Datu-basea
+<p>Txurdigest-en, Laravel-ek APIa eskaintzen du <code>http://localhost:8000</code> helbidean eta Vue-k interfazea erakusten du <code>http://localhost:5173</code> helbidean. Bi proiektuak karpeta berean daude, <code>txurdigest-api</code> eta <code>txurdigest-web</code>. Adibidez, Vue-ren <code>/students</code> ibilbideak taula erakusten du eta Laravel-en <code>GET /api/students</code> endpoint-ak taulako datuak itzultzen ditu.</p>
+<h2 id="1-fortify-k-saio-hasiera-kudeatzen-du">1. Fortify-k saio-hasiera kudeatzen du</h2>
+<p>Fortify-k autentifikazio-endpoint-ak erregistratzen ditu. Vue-k formularioa erakusten du eta datuak <code>POST /login</code> bidez bidaltzen ditu. Fortify-k kredentzialak balidatu eta saioa irekitzen du. <code>txurdigest-api</code> karpetatik, instalatu Sanctum eta Fortify:</p>
+<div class="highlight"><pre><span></span><code><span class="n">php</span> <span class="n">artisan</span> <span class="n">install</span><span class="p">:</span><span class="n">api</span>
+<span class="n">composer</span> <span class="n">require</span> <span class="n">laravel</span><span class="p">/</span><span class="n">fortify</span>
+<span class="n">php</span> <span class="n">artisan</span> <span class="n">fortify</span><span class="p">:</span><span class="n">install</span>
 </code></pre></div>
-<h2 id="api-publiko-bat-vue-tik-kontsumitu">API publiko bat Vue-tik kontsumitu</h2>
-<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>axios
+<p>Konfigurazio honetan, <code>config/fortify.php</code> fitxategiak formularioa Vue-ren esku uzten du eta <code>web</code> guard-a erabiltzen du saioa hasi eta ixteko:</p>
+<div class="highlight"><pre><span></span><code><span class="x">// config/fortify.php</span>
+<span class="x">&#39;guard&#39; =&gt; &#39;web&#39;,</span>
+<span class="x">&#39;views&#39; =&gt; false,</span>
+<span class="x">&#39;features&#39; =&gt; [],</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1">// src/services/api.js</span>
-<span class="k">import</span><span class="w"> </span><span class="nx">axios</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;axios&#39;</span>
-
-<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">axios</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">baseURL</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;http://localhost:8000&#39;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Accept</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;application/json&#39;</span><span class="w"> </span><span class="p">},</span>
-<span class="p">})</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span> <span class="na">setup</span><span class="p">&gt;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ref</span><span class="p">,</span><span class="w"> </span><span class="nx">onMounted</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;vue&#39;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@/services/api&#39;</span>
-
-<span class="kd">const</span><span class="w"> </span><span class="nx">jarduerak</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ref</span><span class="p">([])</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">errorea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ref</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
-
-<span class="nx">onMounted</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">&#39;/api/jarduerak&#39;</span><span class="p">)</span>
-<span class="w">    </span><span class="nx">jarduerak</span><span class="p">.</span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">data</span><span class="w"> </span><span class="c1">// API Resource bildumaren bilgarri lehenetsia</span>
-<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">errorea</span><span class="p">.</span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Ezin izan dira jarduerak kargatu.&#39;</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">})</span>
-<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
-
-<span class="p">&lt;</span><span class="nt">template</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">v-if</span><span class="o">=</span><span class="s">&quot;</span><span class="nx">errorea</span><span class="s">&quot;</span><span class="p">&gt;</span><span class="cp">{{</span><span class="w"> </span><span class="nx">errorea</span><span class="w"> </span><span class="cp">}}</span><span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">v-else</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">li</span> <span class="na">v-for</span><span class="o">=</span><span class="s">&quot;</span><span class="nx">jarduera</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">jarduerak</span><span class="s">&quot;</span> <span class="p">:</span><span class="na">key</span><span class="o">=</span><span class="s">&quot;</span><span class="nx">jarduera</span><span class="p">.</span><span class="nx">id</span><span class="s">&quot;</span><span class="p">&gt;</span>
-      <span class="cp">{{</span><span class="w"> </span><span class="nx">jarduera</span><span class="p">.</span><span class="nx">izena</span><span class="w"> </span><span class="cp">}}</span>
-    <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
-  <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
-</code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Erantzunaren egitura</p>
-<p>Endpoint-ak Eloquent bilduma zuzenean itzultzen badu, <code>response.data</code> izango da zerrenda; Resource bildumaren lehenetsitako egiturarekin, <code>response.data.data</code>.</p>
-</div>
-<h2 id="spa-autentifikazioa-sanctum">SPA autentifikazioa: Sanctum</h2>
-<p>Vue gure lehen mailako SPA denean, <strong>Sanctum-en cookie eta saio bidezko autentifikazioa</strong> da ohiko aukera. Ez nahastu hori kanpoko bezeroentzat erabil daitezkeen API tokenekin.</p>
-<ol>
-<li><code>php artisan install:api</code> erabiliz Sanctum prestatu.</li>
-<li><code>bootstrap/app.php</code> fitxategian <code>statefulApi()</code> konfiguratu.</li>
-<li>CORS eta Sanctum-en stateful domeinuak egokitu.</li>
-<li>Axios-en cookieak eta XSRF babesa konfiguratu.</li>
-<li><code>/sanctum/csrf-cookie</code> eskatu, ondoren saioa hasi.</li>
-<li>Babestutako ibilbideetan <code>auth:sanctum</code> erabili.</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="x">// bootstrap/app.php (middleware konfigurazioaren barruan)</span>
-<span class="x">-&gt;withMiddleware(function (Middleware $middleware) {</span>
+<p><code>bootstrap/providers.php</code> fitxategian <code>App\Providers\FortifyServiceProvider::class</code> erregistratuta egon behar da. MySQL konfiguratuta dagoenean, <code>php artisan migrate</code> aginduak aplikazioaren eta saioen taulak sortzen ditu.</p>
+<h2 id="2-sanctum-ek-apiko-saioa-ezagutzen-du">2. Sanctum-ek APIko saioa ezagutzen du</h2>
+<p>Sanctum-ek saio-cookiea erabil dezake gure SPA autentifikatzeko. Aktibatu <code>statefulApi()</code> <code>bootstrap/app.php</code> fitxategiko <code>withMiddleware</code> blokean:</p>
+<div class="highlight"><pre><span></span><code><span class="x">-&gt;withMiddleware(function (Middleware $middleware): void {</span>
 <span class="x">    $middleware-&gt;statefulApi();</span>
 <span class="x">})</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1">// src/services/api.js: aurreko axios instantziaren konfigurazioari gehitzeko</span>
-<span class="nx">api</span><span class="p">.</span><span class="nx">defaults</span><span class="p">.</span><span class="nx">withCredentials</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="nx">api</span><span class="p">.</span><span class="nx">defaults</span><span class="p">.</span><span class="nx">withXSRFToken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<p>Laravel-en <code>.env</code> fitxategian, konfiguratu URLa, tokiko saioa eta Vue-ren hosta eta ataka:</p>
+<div class="highlight"><pre><span></span><code>APP_URL=http://localhost:8000
+SESSION_DRIVER=database
+SESSION_DOMAIN=null
+SESSION_PATH=/
+SESSION_SECURE_COOKIE=false
+SANCTUM_STATEFUL_DOMAINS=localhost:5173
 </code></pre></div>
+<p><code>SANCTUM_STATEFUL_DOMAINS</code> aldagaian <code>localhost:5173</code> idazten da, eskemarik gabe. Sarrera hori falta bada, saio-hasierak ondo erantzun arren, APIak <code>401</code> itzul dezake. Txurdigest-eko SPAk cookieak erabiltzen ditu. <code>Authorization: Bearer …</code> motako tokenak token bidez autentifikatzen diren bezeroek erabil ditzakete, esaterako, mugikorretarako aplikazio batek. <code>.env</code> edo konfigurazio-fitxategiak aldatzean, <code>php artisan config:clear</code> aginduak cacheko konfigurazioa garbitzen du.</p>
+<h2 id="3-corsek-vue-ren-jatorria-baimentzen-du">3. CORSek Vue-ren jatorria baimentzen du</h2>
+<p>Ataka desberdinak dituztenez, bi guneek jatorri desberdina dute. CORSek Vue-ren nabigatzaileari Laravel-en erantzunak irakurtzeko eta adierazitako ibilbideetan kredentzialak erabiltzeko baimena ematen dio. Backend-etik, argitaratu konfigurazio-fitxategia:</p>
+<div class="highlight"><pre><span></span><code><span class="n">php</span> <span class="n">artisan</span> <span class="n">config</span><span class="p">:</span><span class="n">publish</span> <span class="n">cors</span>
+</code></pre></div>
+<p><code>config/cors.php</code> fitxategiko arrayan, egokitu sarrera hauek. Sartu <code>login</code> eta <code>logout</code> ere, Fortify-k bi ibilbideak <code>/api</code> aurrizkitik kanpo erregistratzen dituelako:</p>
+<div class="highlight"><pre><span></span><code><span class="x">// config/cors.php</span>
+<span class="x">&#39;paths&#39; =&gt; [&#39;api/*&#39;, &#39;sanctum/csrf-cookie&#39;, &#39;login&#39;, &#39;logout&#39;],</span>
+<span class="x">&#39;allowed_methods&#39; =&gt; [&#39;*&#39;],</span>
+<span class="x">&#39;allowed_origins&#39; =&gt; [&#39;http://localhost:5173&#39;],</span>
+<span class="x">&#39;allowed_headers&#39; =&gt; [&#39;*&#39;],</span>
+<span class="x">&#39;supports_credentials&#39; =&gt; true,</span>
+</code></pre></div>
+<h2 id="4-axios-ek-cookieak-eta-csrf-goiburua-bidaltzen-ditu">4. Axios-ek cookieak eta CSRF goiburua bidaltzen ditu</h2>
+<p>Axios Vue-k erabiltzen duen HTTP bezeroa da. Bi proiektuak dituen karpetatik, sartu frontend-eko karpetan instalatu aurretik:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Set-Location</span> <span class="p">.\</span><span class="n">txurdigest-web</span>
+<span class="n">npm</span><span class="p">.</span><span class="n">cmd</span> <span class="n">install</span> <span class="n">axios</span>
+</code></pre></div>
+<p><code>txurdigest-web/.env.local</code> fitxategian, adierazi backend-aren oinarrizko URLa:</p>
+<div class="highlight"><pre><span></span><code>VITE_API_URL=http://localhost:8000
+</code></pre></div>
+<p>Sortu HTTP bezero partekatua <code>txurdigest-web/src/api.js</code> fitxategian:</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">axios</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;axios&#39;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">axios</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">baseURL</span><span class="o">:</span><span class="w"> </span><span class="k">import</span><span class="p">.</span><span class="nx">meta</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">VITE_API_URL</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">withCredentials</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">withXSRFToken</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Accept</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;application/json&#39;</span><span class="w"> </span><span class="p">},</span>
+<span class="p">})</span>
+</code></pre></div>
+<p><code>withCredentials</code> aukerak jatorri desberdinen arteko eskaeretan cookieak erabiltzea ahalbidetzen du. <code>withXSRFToken</code> aukerarekin, Axios-ek <code>X-XSRF-TOKEN</code> goiburua bidaltzen du. CSRF babesak egiaztatzen du egoera aldatzen duten eskaerak balio hori ezagutzen duen bezero batetik datozela. Adibidez, Vue-k CSRF cookiea eskatu eta gero bidaltzen du formularioa:</p>
 <div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">&#39;/sanctum/csrf-cookie&#39;</span><span class="p">)</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">post</span><span class="p">(</span><span class="s1">&#39;/login&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">email</span><span class="p">,</span><span class="w"> </span><span class="nx">password</span><span class="w"> </span><span class="p">})</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">&#39;/api/user&#39;</span><span class="p">)</span>
 </code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">Konfigurazioa ez da kopiatzea bakarrik</p>
-<p>Aurreko adibideak <strong>ez du berez <code>/login</code> endpoint-a sortzen</strong>: autentifikazio-ibilbideak eta saioaren konfigurazioa prest egon behar dira. <code>localhost</code> eta <code>127.0.0.1</code> ez nahastu; aukeratu host koherenteak, eta konfiguratu <code>SANCTUM_STATEFUL_DOMAINS</code>, saioaren cookieak eta CORS proiektuaren arabera. SPA eta APIak cookieak partekatzeko domeinu nagusi bera izan behar dute, eta portuak desberdinak izan daitezke.</p>
-</div>
-<h2 id="cors-csrf-eta-sanctum-ez-dira-gauza-bera">CORS, CSRF eta Sanctum: ez dira gauza bera</h2>
-<table>
-<thead>
-<tr>
-<th>Kontzeptua</th>
-<th>Eginkizuna</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CORS</td>
-<td>Nabigatzaileak jatorri desberdinen arteko eskaerak nola baimentzen dituen kontrolatzen du</td>
-</tr>
-<tr>
-<td>CSRF</td>
-<td>Cookie bidez autentifikatutako eskaerak faltsutzearen aurka babesten du</td>
-</tr>
-<tr>
-<td>Sanctum</td>
-<td>SPAren autentifikazioa Laravel saioekin integratzen du</td>
-</tr>
-</tbody>
-</table>
-<h2 id="babestutako-ibilbidea">Babestutako ibilbidea</h2>
-<div class="highlight"><pre><span></span><code><span class="x">use Illuminate\Http\Request;</span>
-<span class="x">use Illuminate\Support\Facades\Route;</span>
+<h2 id="5-laravel-ek-zerrenda-babesten-du-eta-vue-k-jsona-erakusten-du">5. Laravel-ek zerrenda babesten du eta Vue-k JSONa erakusten du</h2>
+<p><code>auth:sanctum</code> middlewareak erabiltzailea autentifikatuta egotea eskatzen du ibilbidea exekutatzeko. Adibidez, <code>routes/api.php</code> fitxategian:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use App\Http\Controllers\Api\StudentController;</span>
 
-<span class="x">Route::middleware(&#39;auth:sanctum&#39;)-&gt;get(&#39;/nire-profila&#39;, function (Request $request) {</span>
-<span class="x">    return $request-&gt;user();</span>
-<span class="x">});</span>
+<span class="x">Route::get(&#39;/students&#39;, [StudentController::class, &#39;index&#39;])</span>
+<span class="x">    -&gt;middleware(&#39;auth:sanctum&#39;);</span>
 </code></pre></div>
-<p>Goiko adibidea erabiltzeko, <code>Illuminate\Http\Request</code> inportatu behar da. Produkzioan, erabiltzailearen datuak itzultzean, hautatu kanporatu beharreko eremuak.</p>
-<div class="admonition tip">
-<p class="admonition-title">Azken erronka</p>
-<p>Jardueren zerrenda publiko bat erakutsi Vue-n; erabiltzaile autentifikatuek bakarrik sortu, aldatu edo ezabatu ahal izango dituzte jarduerak. Gehitu balidazioa, baimen-egiaztapenak eta erroreen bistaratzea.</p>
-</div>
-<h2 id="dokumentazio-ofiziala">Dokumentazio ofiziala</h2>
+<p>Kontrolatzaileak <code>students</code> taula irakurtzen du eta <code>id</code>, <code>name</code>, <code>email</code> eta <code>city</code> eremuak dituen JSON array bat itzultzen du. Vue-n, <code>data</code> Axios-en erantzunaren gorputza da:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">&#39;/api/students&#39;</span><span class="p">)</span>
+<span class="nx">students</span><span class="p">.</span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">data</span>
+</code></pre></div>
+<p><code>StudentsView.vue</code> fitxategian, <code>v-for</code> direktibak errenkada bat sortzen du ikasle bakoitzeko eta <code>:key="student.id"</code> atributuak errenkada bakoitza identifikatzen du. Kontrolatzaileak bilgarri lehenetsia duen API Resources bilduma bat itzultzen badu, arraya <code>data.data</code> barruan dago. Vue Router-en guardak pantaila erakutsi ala ez erabakitzen du. Laravel-ek APIko datuak middlewarearen bidez babesten ditu.</p>
+<h2 id="txurdigest-en-urratsez-urratseko-gidak">Txurdigest-en urratsez urratseko gidak</h2>
+<p>Gidek konfigurazio osoa eta pantailen kodea biltzen dituzte. Lehenengoak Windows-eko tresnetatik cookie bidezko saio-hasierarainoko urratsak azaltzen ditu. Bigarrenak Vue Router, hasierako orria, zerrendarako birbideraketa, endpoint-a, taula eta saio-itxiera lantzen ditu.</p>
 <ul>
-<li><a href="https://laravel.com/docs/13.x/sanctum">Sanctum</a></li>
-<li><a href="https://laravel.com/docs/13.x/csrf">CSRF Protection</a></li>
-<li><a href="https://laravel.com/docs/13.x/sanctum#spa-authentication">HTTP Client / Axios konfigurazioa (Sanctum atalean)</a></li>
+<li><a href="../../downloads/txurdigest-guias.zip">Deskargatu bi gidak Markdown formatuan (gaztelaniaz)</a></li>
+<li><a href="https://laravel.com/docs/13.x/fortify">Fortify</a> · <a href="https://laravel.com/docs/13.x/sanctum#spa-authentication">Sanctum SPA baterako</a> · <a href="https://laravel.com/docs/13.x/csrf">CSRF babesa</a></li>
 </ul>
 
 

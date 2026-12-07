@@ -2717,10 +2717,7 @@
 <p class="admonition-title">No envíes todos los datos automáticamente</p>
 <p>No siempre es adecuado devolver directamente todos los campos de un modelo. Usa Resources y protege los datos personales y los campos internos.</p>
 </div>
-<div class="admonition tip">
-<p class="admonition-title">Ejercicio</p>
-<p>Crea un endpoint que devuelva una sola actividad y comprueba la cabecera <code>Content-Type: application/json</code> de la respuesta.</p>
-</div>
+<p>Por ejemplo, <code>response()-&gt;json(['mezua' =&gt; 'Sortuta'], 201)</code> envía un cuerpo JSON y el estado <code>201 Created</code>.</p>
 
 
 
