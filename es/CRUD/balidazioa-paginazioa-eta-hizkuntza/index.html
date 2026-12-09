@@ -1945,6 +1945,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#validacion-formrequest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validación (FormRequest)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Validación (FormRequest)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-crear-las-clases-formrequest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Crear las clases FormRequest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-trasladar-las-reglas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Trasladar las reglas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-simplificar-el-controlador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Simplificar el controlador
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-mensajes-y-atributos-en-la-propia-clase-opcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Mensajes y atributos en la propia clase (opcional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#idioma" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2825,6 +2886,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#validacion-formrequest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validación (FormRequest)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Validación (FormRequest)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-crear-las-clases-formrequest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Crear las clases FormRequest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-trasladar-las-reglas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Trasladar las reglas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-simplificar-el-controlador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Simplificar el controlador
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-mensajes-y-atributos-en-la-propia-clase-opcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Mensajes y atributos en la propia clase (opcional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#idioma" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3032,6 +3154,98 @@
 @endif
 </code></pre></div>
 <p>La llamada <code>old('email', $student-&gt;email ?? '')</code> de la vista recupera la dirección del último envío. Al abrir el formulario por primera vez, muestra la dirección del estudiante al editar y queda vacía al crear uno nuevo.</p>
+<h2 id="validacion-formrequest">Validación (FormRequest)</h2>
+<p>Lo que recomienda Laravel, y lo más habitual en la práctica, es usar clases <code>FormRequest</code>, sobre todo cuando hay muchas reglas o se repiten entre <code>store()</code> y <code>update()</code>. En un formulario sencillo y puntual, el <code>$request-&gt;validate()</code> directo del apartado anterior también es válido.</p>
+<h3 id="1-crear-las-clases-formrequest">1. Crear las clases FormRequest</h3>
+<p>Desde la terminal, ejecuta estos dos comandos en la raíz del proyecto.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:request<span class="w"> </span>StoreStudentRequest
+php<span class="w"> </span>artisan<span class="w"> </span>make:request<span class="w"> </span>UpdateStudentRequest
+</code></pre></div>
+<p>Los comandos crean los archivos <code>app/Http/Requests/StoreStudentRequest.php</code> y <code>UpdateStudentRequest.php</code>.</p>
+<h3 id="2-trasladar-las-reglas">2. Trasladar las reglas</h3>
+<p>En la clase <code>StoreStudentRequest</code>, coloca las mismas reglas que teníamos en el método <code>store()</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="x">namespace App\Http\Requests;</span>
+
+<span class="x">use Illuminate\Foundation\Http\FormRequest;</span>
+
+<span class="x">class StoreStudentRequest extends FormRequest</span>
+<span class="x">{</span>
+<span class="x">    public function authorize(): bool</span>
+<span class="x">    {</span>
+<span class="x">        return true;</span>
+<span class="x">    }</span>
+
+<span class="x">    public function rules(): array</span>
+<span class="x">    {</span>
+<span class="x">        return [</span>
+<span class="x">            &#39;name&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>
+<span class="x">            &#39;email&#39; =&gt; [&#39;required&#39;, &#39;email&#39;, &#39;max:255&#39;, &#39;unique:students,email&#39;],</span>
+<span class="x">            &#39;birth_date&#39; =&gt; [&#39;required&#39;, &#39;date&#39;],</span>
+<span class="x">            &#39;city&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>
+<span class="x">        ];</span>
+<span class="x">    }</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>El método <code>authorize()</code> controla si el usuario tiene permiso para hacer la petición. Los permisos suelen gestionarse con Policies, por eso aquí devolveremos siempre <code>true</code>.</p>
+<p>En la clase <code>UpdateStudentRequest</code>, utiliza <code>Rule::unique()-&gt;ignore()</code> para excluir al estudiante que estamos editando. En este caso no disponemos del parámetro <code>Student $student</code> del controlador, así que obtendremos el ID del estudiante desde la ruta con <code>$this-&gt;route()</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="x">namespace App\Http\Requests;</span>
+
+<span class="x">use Illuminate\Foundation\Http\FormRequest;</span>
+<span class="x">use Illuminate\Validation\Rule;</span>
+
+<span class="x">class UpdateStudentRequest extends FormRequest</span>
+<span class="x">{</span>
+<span class="x">    public function authorize(): bool</span>
+<span class="x">    {</span>
+<span class="x">        return true;</span>
+<span class="x">    }</span>
+
+<span class="x">    public function rules(): array</span>
+<span class="x">    {</span>
+<span class="x">        return [</span>
+<span class="x">            &#39;name&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>
+<span class="x">            &#39;email&#39; =&gt; [</span>
+<span class="x">                &#39;required&#39;,</span>
+<span class="x">                &#39;email&#39;,</span>
+<span class="x">                &#39;max:255&#39;,</span>
+<span class="x">                Rule::unique(&#39;students&#39;, &#39;email&#39;)-&gt;ignore($this-&gt;route(&#39;student&#39;)),</span>
+<span class="x">            ],</span>
+<span class="x">            &#39;birth_date&#39; =&gt; [&#39;required&#39;, &#39;date&#39;],</span>
+<span class="x">            &#39;city&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>
+<span class="x">        ];</span>
+<span class="x">    }</span>
+<span class="x">}</span>
+</code></pre></div>
+<h3 id="3-simplificar-el-controlador">3. Simplificar el controlador</h3>
+<p>En <code>StudentController.php</code>, importa las dos clases nuevas y cambia el parámetro de los métodos <code>store()</code> y <code>update()</code>. Laravel ejecuta la validación automáticamente antes de llamar al método del controlador.</p>
+<div class="highlight"><pre><span></span><code><span class="x">use App\Http\Requests\StoreStudentRequest;</span>
+<span class="x">use App\Http\Requests\UpdateStudentRequest;</span>
+
+<span class="x">public function store(StoreStudentRequest $request)</span>
+<span class="x">{</span>
+<span class="x">    Student::create($request-&gt;validated());</span>
+
+<span class="x">    return to_route(&#39;students.index&#39;);</span>
+<span class="x">}</span>
+
+<span class="x">public function update(UpdateStudentRequest $request, Student $student)</span>
+<span class="x">{</span>
+<span class="x">    $student-&gt;update($request-&gt;validated());</span>
+
+<span class="x">    return to_route(&#39;students.show&#39;, $student)-&gt;with(&#39;status&#39;, &#39;Estudiante guardado.&#39;);</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>El método <code>validated()</code> devuelve el mismo array de datos validados que antes devolvía <code>$request-&gt;validate()</code>. Si la validación falla, Laravel devuelve al usuario al formulario igual que en el apartado anterior; el código Blade para mostrar los errores no cambia.</p>
+<h3 id="4-mensajes-y-atributos-en-la-propia-clase-opcional">4. Mensajes y atributos en la propia clase (opcional)</h3>
+<p>Si necesitas un mensaje o un atributo especial solo para una petición concreta, añade los métodos <code>messages()</code> o <code>attributes()</code> en la propia clase <code>FormRequest</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="x">public function messages(): array</span>
+<span class="x">{</span>
+<span class="x">    return [</span>
+<span class="x">        &#39;email.unique&#39; =&gt; &#39;Esa dirección de correo ya está registrada.&#39;,</span>
+<span class="x">    ];</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>En este proyecto, los nombres de los campos ya están centralizados en la sección <code>attributes</code> del archivo <code>lang/eu/validation.php</code>, válidos para todos los idiomas; por eso no es necesario añadir el método <code>attributes()</code> en cada FormRequest.</p>
 <h2 id="idioma">Idioma</h2>
 <h3 id="mensajes-de-validacion-en-euskera">Mensajes de validación en euskera</h3>
 <p>Al probar el formulario, los mensajes de validación aparecerán en inglés de forma predeterminada. Utilizaremos Laravel-Lang para instalar las traducciones al euskera de los mensajes de Laravel. <a href="https://laravel-lang.com/available-locales">Laravel-Lang · Idiomas disponibles</a></p>
@@ -3086,7 +3300,7 @@ APP_FALLBACK_LOCALE=en
 <span class="x">__(&#39;ui.save&#39;, [], &#39;es&#39;);</span>
 </code></pre></div>
 <p>En clase, pasa los textos de navegación y los títulos a sus claves correspondientes. El archivo en castellano es un ejemplo para añadir un segundo idioma. El idioma predeterminado de la interfaz del ejercicio es el euskera.</p>
-<p><a href="https://laravel.com/docs/13.x/pagination">Laravel 13 · Paginación</a> · <a href="https://laravel.com/docs/13.x/validation">Validación</a> · <a href="https://laravel.com/docs/13.x/localization">Idioma</a></p>
+<p><a href="https://laravel.com/docs/13.x/pagination">Laravel 13 · Paginación</a> · <a href="https://laravel.com/docs/13.x/validation">Validación</a> · <a href="https://laravel.com/docs/13.x/validation#form-request-validation">FormRequest</a> · <a href="https://laravel.com/docs/13.x/localization">Idioma</a></p>
 <p><a href="../erlazioak-n-m/">Anterior · Relación N:M y matrículas</a></p>
 
 

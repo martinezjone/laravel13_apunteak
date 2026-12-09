@@ -1945,6 +1945,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#balidazioa-formrequest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Balidazioa (FormRequest)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Balidazioa (FormRequest)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-formrequest-klaseak-sortu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. FormRequest klaseak sortu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-arauak-eraman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Arauak eraman
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-kontroladorea-sinplifikatu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Kontroladorea sinplifikatu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-mezuak-eta-atributuak-klasean-bertan-aukerakoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Mezuak eta atributuak klasean bertan (aukerakoa)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#hizkuntza" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2825,6 +2886,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#balidazioa-formrequest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Balidazioa (FormRequest)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Balidazioa (FormRequest)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-formrequest-klaseak-sortu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. FormRequest klaseak sortu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-arauak-eraman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Arauak eraman
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-kontroladorea-sinplifikatu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Kontroladorea sinplifikatu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-mezuak-eta-atributuak-klasean-bertan-aukerakoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Mezuak eta atributuak klasean bertan (aukerakoa)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#hizkuntza" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3032,6 +3154,98 @@
 @endif
 </code></pre></div>
 <p>Bistako <code>old('email', $student-&gt;email ?? '')</code> deiak azken bidalketako helbidea berreskuratzen du. Formularioa lehen aldiz irekitzean, ikaslearen helbidea erakusten du edizioan, eta hutsik uzten du ikasle berria sortzean.</p>
+<h2 id="balidazioa-formrequest">Balidazioa (FormRequest)</h2>
+<p>Laravelek gomendatzen duen eta praktikan gehien erabiltzen den modua <code>FormRequest</code> klaseak erabiltzea da, batez ere balidazio-arauak ugariak direnean edo <code>store()</code> eta <code>update()</code> artean errepikatzen direnean. Formulario sinple eta bakanetan, aurreko ataleko <code>$request-&gt;validate()</code> zuzena ere baliozkoa da.</p>
+<h3 id="1-formrequest-klaseak-sortu">1. FormRequest klaseak sortu</h3>
+<p>Terminaletik, exekutatu bi komando hauek proiektuaren erroan.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>make:request<span class="w"> </span>StoreStudentRequest
+php<span class="w"> </span>artisan<span class="w"> </span>make:request<span class="w"> </span>UpdateStudentRequest
+</code></pre></div>
+<p>Komandoek <code>app/Http/Requests/StoreStudentRequest.php</code> eta <code>UpdateStudentRequest.php</code> fitxategiak sortzen dituzte.</p>
+<h3 id="2-arauak-eraman">2. Arauak eraman</h3>
+<p><code>StoreStudentRequest</code> klasean, jarri <code>store()</code> metodoan genituen arau berberak.</p>
+<div class="highlight"><pre><span></span><code><span class="x">namespace App\Http\Requests;</span>
+
+<span class="x">use Illuminate\Foundation\Http\FormRequest;</span>
+
+<span class="x">class StoreStudentRequest extends FormRequest</span>
+<span class="x">{</span>
+<span class="x">    public function authorize(): bool</span>
+<span class="x">    {</span>
+<span class="x">        return true;</span>
+<span class="x">    }</span>
+
+<span class="x">    public function rules(): array</span>
+<span class="x">    {</span>
+<span class="x">        return [</span>
+<span class="x">            &#39;name&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>
+<span class="x">            &#39;email&#39; =&gt; [&#39;required&#39;, &#39;email&#39;, &#39;max:255&#39;, &#39;unique:students,email&#39;],</span>
+<span class="x">            &#39;birth_date&#39; =&gt; [&#39;required&#39;, &#39;date&#39;],</span>
+<span class="x">            &#39;city&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>
+<span class="x">        ];</span>
+<span class="x">    }</span>
+<span class="x">}</span>
+</code></pre></div>
+<p><code>authorize()</code> metodoak erabiltzaileak eskaera egiteko baimena duen ala ez kontrolatzen du. Baimenak normalean Policy bidez kudeatzen dira, horregatik hemen <code>true</code> itzuliko dugu beti.</p>
+<p><code>UpdateStudentRequest</code> klasean, erabili <code>Rule::unique()-&gt;ignore()</code> editatzen ari garen ikaslea baztertzeko. Kasu honetan ez dugu kontroladorearen <code>Student $student</code> parametrorik eskuragarri, beraz ikaslearen IDa ibilbidetik eskuratuko dugu <code>$this-&gt;route()</code> bidez.</p>
+<div class="highlight"><pre><span></span><code><span class="x">namespace App\Http\Requests;</span>
+
+<span class="x">use Illuminate\Foundation\Http\FormRequest;</span>
+<span class="x">use Illuminate\Validation\Rule;</span>
+
+<span class="x">class UpdateStudentRequest extends FormRequest</span>
+<span class="x">{</span>
+<span class="x">    public function authorize(): bool</span>
+<span class="x">    {</span>
+<span class="x">        return true;</span>
+<span class="x">    }</span>
+
+<span class="x">    public function rules(): array</span>
+<span class="x">    {</span>
+<span class="x">        return [</span>
+<span class="x">            &#39;name&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>
+<span class="x">            &#39;email&#39; =&gt; [</span>
+<span class="x">                &#39;required&#39;,</span>
+<span class="x">                &#39;email&#39;,</span>
+<span class="x">                &#39;max:255&#39;,</span>
+<span class="x">                Rule::unique(&#39;students&#39;, &#39;email&#39;)-&gt;ignore($this-&gt;route(&#39;student&#39;)),</span>
+<span class="x">            ],</span>
+<span class="x">            &#39;birth_date&#39; =&gt; [&#39;required&#39;, &#39;date&#39;],</span>
+<span class="x">            &#39;city&#39; =&gt; [&#39;required&#39;, &#39;string&#39;, &#39;max:100&#39;],</span>
+<span class="x">        ];</span>
+<span class="x">    }</span>
+<span class="x">}</span>
+</code></pre></div>
+<h3 id="3-kontroladorea-sinplifikatu">3. Kontroladorea sinplifikatu</h3>
+<p><code>StudentController.php</code> fitxategian, inportatu bi klase berriak eta aldatu <code>store()</code> eta <code>update()</code> metodoen parametroa. Laravelek automatikoki exekutatzen du balidazioa, kontroladorearen metodoa deitu aurretik.</p>
+<div class="highlight"><pre><span></span><code><span class="x">use App\Http\Requests\StoreStudentRequest;</span>
+<span class="x">use App\Http\Requests\UpdateStudentRequest;</span>
+
+<span class="x">public function store(StoreStudentRequest $request)</span>
+<span class="x">{</span>
+<span class="x">    Student::create($request-&gt;validated());</span>
+
+<span class="x">    return to_route(&#39;students.index&#39;);</span>
+<span class="x">}</span>
+
+<span class="x">public function update(UpdateStudentRequest $request, Student $student)</span>
+<span class="x">{</span>
+<span class="x">    $student-&gt;update($request-&gt;validated());</span>
+
+<span class="x">    return to_route(&#39;students.show&#39;, $student)-&gt;with(&#39;status&#39;, &#39;Ikaslea gorde da.&#39;);</span>
+<span class="x">}</span>
+</code></pre></div>
+<p><code>validated()</code> metodoak balidatutako datuen array bera itzultzen du, lehen <code>$request-&gt;validate()</code> deiak itzultzen zuena bezala. Balidazioak huts egiten badu, Laravelek erabiltzailea formulariora itzultzen du, aurreko atalean bezala; errore-mezuak erakusteko Bladeko kodea ez da aldatu behar.</p>
+<h3 id="4-mezuak-eta-atributuak-klasean-bertan-aukerakoa">4. Mezuak eta atributuak klasean bertan (aukerakoa)</h3>
+<p>Eskaera jakin baterako soilik mezu edo atributu bereziren bat behar baduzu, gehitu <code>messages()</code> edo <code>attributes()</code> metodoak <code>FormRequest</code> klasean bertan.</p>
+<div class="highlight"><pre><span></span><code><span class="x">public function messages(): array</span>
+<span class="x">{</span>
+<span class="x">    return [</span>
+<span class="x">        &#39;email.unique&#39; =&gt; &#39;Helbide elektroniko hori jadanik erregistratuta dago.&#39;,</span>
+<span class="x">    ];</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>Proiektu honetan eremuen izenak jada <code>lang/eu/validation.php</code> fitxategiko <code>attributes</code> atalean zentralizatuta ditugu, hizkuntza guztietarako balio dutenak; horregatik ez da <code>attributes()</code> metodoa gehitu behar FormRequest bakoitzean.</p>
 <h2 id="hizkuntza">Hizkuntza</h2>
 <h3 id="balidazio-mezuak-euskaraz">Balidazio-mezuak euskaraz</h3>
 <p>Formularioa probatzean, balidazio-mezuak ingelesez agertuko dira lehenetsita. Laravel-Lang erabiliko dugu Laravelen mezuen euskarazko itzulpenak instalatzeko. <a href="https://laravel-lang.com/available-locales">Laravel-Lang · Hizkuntzak</a></p>
@@ -3086,7 +3300,7 @@ APP_FALLBACK_LOCALE=en
 <span class="x">__(&#39;ui.save&#39;, [], &#39;es&#39;);</span>
 </code></pre></div>
 <p>Gelan, eraman nabigazioko testuak eta izenburuak dagozkien gakoetara. Gaztelaniazko fitxategia bigarren hizkuntza gehitzeko adibidea da. Ariketaren interfazearen lehenetsitako hizkuntza euskara da.</p>
-<p><a href="https://laravel.com/docs/13.x/pagination">Laravel 13 · Paginazioa</a> · <a href="https://laravel.com/docs/13.x/validation">Balidazioa</a> · <a href="https://laravel.com/docs/13.x/localization">Hizkuntza</a> </p>
+<p><a href="https://laravel.com/docs/13.x/pagination">Laravel 13 · Paginazioa</a> · <a href="https://laravel.com/docs/13.x/validation">Balidazioa</a> · <a href="https://laravel.com/docs/13.x/validation#form-request-validation">FormRequest</a> · <a href="https://laravel.com/docs/13.x/localization">Hizkuntza</a> </p>
 <p><a href="../erlazioak-n-m/">Aurrekoa · N:M erlazioa eta matrikulak</a></p>
 
 
