@@ -173,6 +173,123 @@ Errepikatu blokea gainerako eremuetan, `email` gakoaren ordez `name`, `birth_dat
 
 Bistako `old('email', $student->email ?? '')` deiak azken bidalketako helbidea berreskuratzen du. Formularioa lehen aldiz irekitzean, ikaslearen helbidea erakusten du edizioan, eta hutsik uzten du ikasle berria sortzean.
 
+## Balidazioa (FormRequest)
+
+Laravelek gomendatzen duen eta praktikan gehien erabiltzen den modua `FormRequest` klaseak erabiltzea da, batez ere balidazio-arauak ugariak direnean edo `store()` eta `update()` artean errepikatzen direnean. Formulario sinple eta bakanetan, aurreko ataleko `$request->validate()` zuzena ere baliozkoa da.
+
+### 1. FormRequest klaseak sortu
+
+Terminaletik, exekutatu bi komando hauek proiektuaren erroan.
+
+```bash
+php artisan make:request StoreStudentRequest
+php artisan make:request UpdateStudentRequest
+```
+
+Komandoek `app/Http/Requests/StoreStudentRequest.php` eta `UpdateStudentRequest.php` fitxategiak sortzen dituzte.
+
+### 2. Arauak eraman
+
+`StoreStudentRequest` klasean, jarri `store()` metodoan genituen arau berberak.
+
+```php
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreStudentRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:255', 'unique:students,email'],
+            'birth_date' => ['required', 'date'],
+            'city' => ['required', 'string', 'max:100'],
+        ];
+    }
+}
+```
+
+`authorize()` metodoak erabiltzaileak eskaera egiteko baimena duen ala ez kontrolatzen du. Baimenak normalean Policy bidez kudeatzen dira, horregatik hemen `true` itzuliko dugu beti.
+
+`UpdateStudentRequest` klasean, erabili `Rule::unique()->ignore()` editatzen ari garen ikaslea baztertzeko. Kasu honetan ez dugu kontroladorearen `Student $student` parametrorik eskuragarri, beraz ikaslearen IDa ibilbidetik eskuratuko dugu `$this->route()` bidez.
+
+```php
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class UpdateStudentRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:100'],
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('students', 'email')->ignore($this->route('student')),
+            ],
+            'birth_date' => ['required', 'date'],
+            'city' => ['required', 'string', 'max:100'],
+        ];
+    }
+}
+```
+
+### 3. Kontroladorea sinplifikatu
+
+`StudentController.php` fitxategian, inportatu bi klase berriak eta aldatu `store()` eta `update()` metodoen parametroa. Laravelek automatikoki exekutatzen du balidazioa, kontroladorearen metodoa deitu aurretik.
+
+```php
+use App\Http\Requests\StoreStudentRequest;
+use App\Http\Requests\UpdateStudentRequest;
+
+public function store(StoreStudentRequest $request)
+{
+    Student::create($request->validated());
+
+    return to_route('students.index');
+}
+
+public function update(UpdateStudentRequest $request, Student $student)
+{
+    $student->update($request->validated());
+
+    return to_route('students.show', $student)->with('status', 'Ikaslea gorde da.');
+}
+```
+
+`validated()` metodoak balidatutako datuen array bera itzultzen du, lehen `$request->validate()` deiak itzultzen zuena bezala. Balidazioak huts egiten badu, Laravelek erabiltzailea formulariora itzultzen du, aurreko atalean bezala; errore-mezuak erakusteko Bladeko kodea ez da aldatu behar.
+
+### 4. Mezuak eta atributuak klasean bertan (aukerakoa)
+
+Eskaera jakin baterako soilik mezu edo atributu bereziren bat behar baduzu, gehitu `messages()` edo `attributes()` metodoak `FormRequest` klasean bertan.
+
+```php
+public function messages(): array
+{
+    return [
+        'email.unique' => 'Helbide elektroniko hori jadanik erregistratuta dago.',
+    ];
+}
+```
+
+Proiektu honetan eremuen izenak jada `lang/eu/validation.php` fitxategiko `attributes` atalean zentralizatuta ditugu, hizkuntza guztietarako balio dutenak; horregatik ez da `attributes()` metodoa gehitu behar FormRequest bakoitzean.
+
 ## Hizkuntza
 
 ### Balidazio-mezuak euskaraz
@@ -255,6 +372,6 @@ Gelan, eraman nabigazioko testuak eta izenburuak dagozkien gakoetara. Gaztelania
 
 
 
-[Laravel 13 · Paginazioa](https://laravel.com/docs/13.x/pagination) · [Balidazioa](https://laravel.com/docs/13.x/validation) · [Hizkuntza](https://laravel.com/docs/13.x/localization) 
+[Laravel 13 · Paginazioa](https://laravel.com/docs/13.x/pagination) · [Balidazioa](https://laravel.com/docs/13.x/validation) · [FormRequest](https://laravel.com/docs/13.x/validation#form-request-validation) · [Hizkuntza](https://laravel.com/docs/13.x/localization) 
 
 [Aurrekoa · N:M erlazioa eta matrikulak](erlazioak-n-m.md)

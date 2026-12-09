@@ -173,6 +173,123 @@ Repite el bloque en los demás campos, sustituyendo `email` por `name`, `birth_d
 
 La llamada `old('email', $student->email ?? '')` de la vista recupera la dirección del último envío. Al abrir el formulario por primera vez, muestra la dirección del estudiante al editar y queda vacía al crear uno nuevo.
 
+## Validación (FormRequest)
+
+Lo que recomienda Laravel, y lo más habitual en la práctica, es usar clases `FormRequest`, sobre todo cuando hay muchas reglas o se repiten entre `store()` y `update()`. En un formulario sencillo y puntual, el `$request->validate()` directo del apartado anterior también es válido.
+
+### 1. Crear las clases FormRequest
+
+Desde la terminal, ejecuta estos dos comandos en la raíz del proyecto.
+
+```bash
+php artisan make:request StoreStudentRequest
+php artisan make:request UpdateStudentRequest
+```
+
+Los comandos crean los archivos `app/Http/Requests/StoreStudentRequest.php` y `UpdateStudentRequest.php`.
+
+### 2. Trasladar las reglas
+
+En la clase `StoreStudentRequest`, coloca las mismas reglas que teníamos en el método `store()`.
+
+```php
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreStudentRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:255', 'unique:students,email'],
+            'birth_date' => ['required', 'date'],
+            'city' => ['required', 'string', 'max:100'],
+        ];
+    }
+}
+```
+
+El método `authorize()` controla si el usuario tiene permiso para hacer la petición. Los permisos suelen gestionarse con Policies, por eso aquí devolveremos siempre `true`.
+
+En la clase `UpdateStudentRequest`, utiliza `Rule::unique()->ignore()` para excluir al estudiante que estamos editando. En este caso no disponemos del parámetro `Student $student` del controlador, así que obtendremos el ID del estudiante desde la ruta con `$this->route()`.
+
+```php
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class UpdateStudentRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:100'],
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('students', 'email')->ignore($this->route('student')),
+            ],
+            'birth_date' => ['required', 'date'],
+            'city' => ['required', 'string', 'max:100'],
+        ];
+    }
+}
+```
+
+### 3. Simplificar el controlador
+
+En `StudentController.php`, importa las dos clases nuevas y cambia el parámetro de los métodos `store()` y `update()`. Laravel ejecuta la validación automáticamente antes de llamar al método del controlador.
+
+```php
+use App\Http\Requests\StoreStudentRequest;
+use App\Http\Requests\UpdateStudentRequest;
+
+public function store(StoreStudentRequest $request)
+{
+    Student::create($request->validated());
+
+    return to_route('students.index');
+}
+
+public function update(UpdateStudentRequest $request, Student $student)
+{
+    $student->update($request->validated());
+
+    return to_route('students.show', $student)->with('status', 'Estudiante guardado.');
+}
+```
+
+El método `validated()` devuelve el mismo array de datos validados que antes devolvía `$request->validate()`. Si la validación falla, Laravel devuelve al usuario al formulario igual que en el apartado anterior; el código Blade para mostrar los errores no cambia.
+
+### 4. Mensajes y atributos en la propia clase (opcional)
+
+Si necesitas un mensaje o un atributo especial solo para una petición concreta, añade los métodos `messages()` o `attributes()` en la propia clase `FormRequest`.
+
+```php
+public function messages(): array
+{
+    return [
+        'email.unique' => 'Esa dirección de correo ya está registrada.',
+    ];
+}
+```
+
+En este proyecto, los nombres de los campos ya están centralizados en la sección `attributes` del archivo `lang/eu/validation.php`, válidos para todos los idiomas; por eso no es necesario añadir el método `attributes()` en cada FormRequest.
+
 ## Idioma
 
 ### Mensajes de validación en euskera
@@ -255,6 +372,6 @@ En clase, pasa los textos de navegación y los títulos a sus claves correspondi
 
 
 
-[Laravel 13 · Paginación](https://laravel.com/docs/13.x/pagination) · [Validación](https://laravel.com/docs/13.x/validation) · [Idioma](https://laravel.com/docs/13.x/localization)
+[Laravel 13 · Paginación](https://laravel.com/docs/13.x/pagination) · [Validación](https://laravel.com/docs/13.x/validation) · [FormRequest](https://laravel.com/docs/13.x/validation#form-request-validation) · [Idioma](https://laravel.com/docs/13.x/localization)
 
 [Anterior · Relación N:M y matrículas](erlazioak-n-m.md)
