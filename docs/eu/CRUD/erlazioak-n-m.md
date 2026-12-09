@@ -270,6 +270,145 @@ Egin aldaketa bera `Module` modeloko `students()` metodoan. `withPivot()`-i eske
 2. Prestatu ibilbidea, kontroladorearen metodoa eta Blade bista. Erakutsi ikaslearen izena eta, matrikula bakoitzeko, moduluaren izena eta nota. Nota `null` bada, erakutsi «Kalifikatu gabe». `0` baliozko nota da.
 3. Pantailatik nota editatzeko, prestatu formularioa eta gordetzeko metodoa. Egiaztatu modulua ikasleari esleituta dagoela, balidatu nota 0 eta 10 arteko zenbaki oso gisa eta erabili `updateExistingPivot()` dagoeneko existitzen den matrikularen nota eguneratzeko.
 
+### Urratsez urratseko ebazpena · Ikaslearen noten pantaila
+
+Abiapuntua `module_student` taulari `grade` zutabea gehitzen dion migrazioa eta `withPivot('grade')` duten erlazioak dira. Nota matrikula bakoitzari dagokio. Adibidez, ikasle berak nota desberdinak izan ditzake bi modulutan.
+
+#### 1. Ibilbideak gehitu
+
+`routes/web.php` fitxategian, matrikulen ibilbideen ondoan, gehitu `GET` ibilbidea pantaila irekitzeko eta `PUT` ibilbidea nota bat gordetzeko. Erabili lehendik dagoen `App\Http\Controllers\EnrollmentController` inportazioa.
+
+```php
+Route::get('/students/{student}/grades', [EnrollmentController::class, 'editGrades'])
+    ->name('students.grades.edit');
+
+Route::put('/students/{student}/modules/{module}/grade', [EnrollmentController::class, 'updateGrade'])
+    ->name('students.grades.update');
+```
+
+Lehen ibilbideak ikaslea jasotzen du. Bigarrenak modulua ere jasotzen du, ikaslearen eta moduluaren bikoteak matrikula identifikatzen duelako. Laravel-ek bi parametroei dagozkien modeloak kargatzen ditu. Gero kontroladoreak matrikula existitzen dela egiaztatzen du.
+
+#### 2. Pantaila ikaslearen fitxatik estekatu
+
+`resources/views/students/show.blade.php` fitxategian, gehitu esteka lehendik dauden ekintzen ondoan:
+
+```blade
+<a href="{{ route('students.grades.edit', $student) }}">Notak</a>
+```
+
+Adibidez, 7 identifikadorea duen ikaslearentzat, `route()` funtzioak `/students/7/grades` helbidea sortzen du.
+
+#### 3. Bista kontroladoretik ireki
+
+`app/Http/Controllers/EnrollmentController.php` fitxategian, gehitu metodo hau:
+
+```php
+public function editGrades(Student $student)
+{
+    return view('enrollments.grades', compact('student'));
+}
+```
+
+`compact('student')` deiak ikaslea Blade bistari pasatzen dio. Bistak `$student->modules` bilduma zeharkatzen du eta matrikula bakoitzaren nota `$module->pivot->grade` bidez irakurtzen du.
+
+#### 4. Blade bista sortu
+
+Sortu `resources/views/enrollments/grades.blade.php` fitxategia. Matrikula bakoitzak bere formularioa eta **Gorde** botoia ditu.
+
+```blade
+@extends('layouts.app')
+
+@section('title', 'Notak')
+
+@section('content')
+    <h1>{{ $student->name }} · Notak</h1>
+
+    @if (session('status'))
+        <p class="status">{{ session('status') }}</p>
+    @endif
+
+    @if ($errors->any())
+        <ul class="error" role="alert">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    @forelse ($student->modules as $module)
+        <form method="POST" action="{{ route('students.grades.update', [$student, $module]) }}">
+            @csrf
+            @method('PUT')
+
+            <label for="grade_{{ $module->id }}">
+                {{ $module->code }} · {{ $module->name }} ·
+                {{ $module->pivot->grade ?? 'Kalifikatu gabe' }}
+            </label>
+
+            <input
+                type="number"
+                id="grade_{{ $module->id }}"
+                name="grade"
+                min="0"
+                max="10"
+                step="1"
+                value="{{ $module->pivot->grade }}"
+            >
+
+            <button type="submit">Gorde</button>
+        </form>
+    @empty
+        <p>Ikaslea ez dago inongo modulutan matrikulatuta.</p>
+    @endforelse
+
+    <p>
+        <a href="{{ route('students.show', $student) }}">Itzuli fitxara</a>
+    </p>
+@endsection
+```
+
+- `?? 'Kalifikatu gabe'` adierazpenak testu hori erakusten du nota `null` denean. Nota `0` bada, `0` erakusten du.
+- `@csrf` direktibak formularioko tokena gehitzen du eta `@method('PUT')` direktibari esker Laravel-ek eskaera `PUT` gisa tratatzen du.
+- Eremu bakoitzak bere matrikulan gordetako nota erakusten du. Eremu guztiek `grade` izena dutenez, modulua bereizi gabe `old('grade')` erabiliz gero, errore baten ondoren balio bera ager liteke errenkada guztietan.
+
+#### 5. Nota balidatu eta eguneratu
+
+`EnrollmentController.php` fitxategian, egiaztatu inportazioak eta gehitu falta direnak bakarrik:
+
+```php
+use App\Models\Module;
+use App\Models\Student;
+use Illuminate\Http\Request;
+```
+
+Ondoren, gehitu nota gordetzeko metodoa:
+
+```php
+public function updateGrade(Request $request, Student $student, Module $module)
+{
+    $student->modules()
+        ->where('modules.id', $module->id)
+        ->firstOrFail();
+
+    $validated = $request->validate([
+        'grade' => ['present', 'nullable', 'integer', 'min:0', 'max:10'],
+    ]);
+
+    $student->modules()->updateExistingPivot($module->id, [
+        'grade' => $validated['grade'],
+    ]);
+
+    return to_route('students.grades.edit', $student)
+        ->with('status', 'Nota gorde da.');
+}
+```
+
+1. Kontsulta `$student->modules()` erlaziotik abiatzen da. Modulua existitzen bada baina ikaslea bertan matrikulatuta ez badago, `firstOrFail()` deiak `404` erantzuna ematen du.
+2. `present` arauak eskaeran `grade` eremua egotea eskatzen du. `nullable` arauak eremua hutsik uztea eta kalifikazioa kentzea ahalbidetzen du. Balioa badago, `0` eta `10` arteko zenbaki osoa izan behar du.
+3. `updateExistingPivot()` metodoak `module_student` taulan lehendik dagoen errenkadako nota eguneratzen du. Birbideraketak noten pantaila berriz irekitzen du eta baieztapen-mezua erakusten du.
+
+Adibidez, `0` gordetzean zero bat agertzen da, eremua hustean «Kalifikatu gabe» agertzen da eta `11` bidaltzean balidazio-errorea gertatzen da. Azken kasuan, aurreko nota mantentzen da.
+
 [Laravel 13 · N:M erlazioak](https://laravel.com/docs/13.x/eloquent-relationships#many-to-many)
 
 [Aurrekoa · 1:N erlazioa](erlazioak-1-n.md) | [Hurrengoa · Ikaslearen argazkia](ikaslearen-argazkia.md)

@@ -2006,6 +2006,78 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#solucion-paso-a-paso-pantalla-de-notas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solución paso a paso · Pantalla de notas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solución paso a paso · Pantalla de notas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-anadir-las-rutas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Añadir las rutas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-enlazar-la-pantalla-desde-la-ficha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Enlazar la pantalla desde la ficha
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-abrir-la-vista-desde-el-controlador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Abrir la vista desde el controlador
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-crear-la-vista-blade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Crear la vista Blade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-validar-y-actualizar-la-nota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Validar y actualizar la nota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2802,6 +2874,78 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#solucion-paso-a-paso-pantalla-de-notas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solución paso a paso · Pantalla de notas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solución paso a paso · Pantalla de notas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-anadir-las-rutas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Añadir las rutas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-enlazar-la-pantalla-desde-la-ficha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Enlazar la pantalla desde la ficha
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-abrir-la-vista-desde-el-controlador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Abrir la vista desde el controlador
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-crear-la-vista-blade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Crear la vista Blade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-validar-y-actualizar-la-nota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Validar y actualizar la nota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3045,6 +3189,118 @@
 <li>Prepara la ruta, el método del controlador y la vista Blade. Muestra el nombre del estudiante y, para cada matrícula, el nombre del módulo y la nota. Si la nota es <code>null</code>, muestra «Sin calificar». <code>0</code> es una nota válida.</li>
 <li>Para editar la nota desde la pantalla, prepara un formulario y un método para guardarla. Comprueba que el módulo está asignado al estudiante, valida la nota como un número entero entre 0 y 10 y usa <code>updateExistingPivot()</code> para actualizar la nota de una matrícula existente.</li>
 </ol>
+<h3 id="solucion-paso-a-paso-pantalla-de-notas">Solución paso a paso · Pantalla de notas</h3>
+<p>Partimos de la migración que añade <code>grade</code> a <code>module_student</code> y de las relaciones con <code>withPivot('grade')</code>. La nota pertenece a cada matrícula. Por ejemplo, dos módulos del mismo estudiante pueden tener notas distintas.</p>
+<h4 id="1-anadir-las-rutas">1. Añadir las rutas</h4>
+<p>En <code>routes/web.php</code>, junto a las rutas de matrículas, añade un <code>GET</code> para abrir la pantalla y un <code>PUT</code> para guardar una nota. Reutiliza el import de <code>App\Http\Controllers\EnrollmentController</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="x">Route::get(&#39;/students/{student}/grades&#39;, [EnrollmentController::class, &#39;editGrades&#39;])</span>
+<span class="x">    -&gt;name(&#39;students.grades.edit&#39;);</span>
+
+<span class="x">Route::put(&#39;/students/{student}/modules/{module}/grade&#39;, [EnrollmentController::class, &#39;updateGrade&#39;])</span>
+<span class="x">    -&gt;name(&#39;students.grades.update&#39;);</span>
+</code></pre></div>
+<p>La primera ruta recibe al estudiante. La segunda recibe también el módulo porque el par estudiante y módulo identifica la matrícula. Laravel resuelve ambos parámetros como modelos. El controlador comprueba después que existe la matrícula.</p>
+<h4 id="2-enlazar-la-pantalla-desde-la-ficha">2. Enlazar la pantalla desde la ficha</h4>
+<p>En <code>resources/views/students/show.blade.php</code>, añade el enlace junto a las acciones existentes:</p>
+<div class="highlight"><pre><span></span><code>&lt;a href=&quot;{{ route(&#39;students.grades.edit&#39;, $student) }}&quot;&gt;Notas&lt;/a&gt;
+</code></pre></div>
+<p>Por ejemplo, para el estudiante 7, <code>route()</code> genera <code>/students/7/grades</code>.</p>
+<h4 id="3-abrir-la-vista-desde-el-controlador">3. Abrir la vista desde el controlador</h4>
+<p>En <code>app/Http/Controllers/EnrollmentController.php</code>, añade este método:</p>
+<div class="highlight"><pre><span></span><code><span class="x">public function editGrades(Student $student)</span>
+<span class="x">{</span>
+<span class="x">    return view(&#39;enrollments.grades&#39;, compact(&#39;student&#39;));</span>
+<span class="x">}</span>
+</code></pre></div>
+<p><code>compact('student')</code> pasa el estudiante a Blade. La vista recorre <code>$student-&gt;modules</code> y lee la nota de cada matrícula mediante <code>$module-&gt;pivot-&gt;grade</code>.</p>
+<h4 id="4-crear-la-vista-blade">4. Crear la vista Blade</h4>
+<p>Crea <code>resources/views/enrollments/grades.blade.php</code>. Cada matrícula tiene su formulario y su propio botón <strong>Guardar</strong>.</p>
+<div class="highlight"><pre><span></span><code>@extends(&#39;layouts.app&#39;)
+
+@section(&#39;title&#39;, &#39;Notas&#39;)
+
+@section(&#39;content&#39;)
+    &lt;h1&gt;{{ $student-&gt;name }} · Notas&lt;/h1&gt;
+
+    @if (session(&#39;status&#39;))
+        &lt;p class=&quot;status&quot;&gt;{{ session(&#39;status&#39;) }}&lt;/p&gt;
+    @endif
+
+    @if ($errors-&gt;any())
+        &lt;ul class=&quot;error&quot; role=&quot;alert&quot;&gt;
+            @foreach ($errors-&gt;all() as $error)
+                &lt;li&gt;{{ $error }}&lt;/li&gt;
+            @endforeach
+        &lt;/ul&gt;
+    @endif
+
+    @forelse ($student-&gt;modules as $module)
+        &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#39;students.grades.update&#39;, [$student, $module]) }}&quot;&gt;
+            @csrf
+            @method(&#39;PUT&#39;)
+
+            &lt;label for=&quot;grade_{{ $module-&gt;id }}&quot;&gt;
+                {{ $module-&gt;code }} · {{ $module-&gt;name }} ·
+                {{ $module-&gt;pivot-&gt;grade ?? &#39;Sin calificar&#39; }}
+            &lt;/label&gt;
+
+            &lt;input
+                type=&quot;number&quot;
+                id=&quot;grade_{{ $module-&gt;id }}&quot;
+                name=&quot;grade&quot;
+                min=&quot;0&quot;
+                max=&quot;10&quot;
+                step=&quot;1&quot;
+                value=&quot;{{ $module-&gt;pivot-&gt;grade }}&quot;
+            &gt;
+
+            &lt;button type=&quot;submit&quot;&gt;Guardar&lt;/button&gt;
+        &lt;/form&gt;
+    @empty
+        &lt;p&gt;El estudiante no está matriculado en ningún módulo.&lt;/p&gt;
+    @endforelse
+
+    &lt;p&gt;
+        &lt;a href=&quot;{{ route(&#39;students.show&#39;, $student) }}&quot;&gt;Volver a la ficha&lt;/a&gt;
+    &lt;/p&gt;
+@endsection
+</code></pre></div>
+<ul>
+<li><code>?? 'Sin calificar'</code> usa ese texto cuando la nota es <code>null</code>. Una nota de <code>0</code> se muestra como <code>0</code>.</li>
+<li><code>@csrf</code> incluye el token del formulario y <code>@method('PUT')</code> permite que Laravel trate el envío como <code>PUT</code>.</li>
+<li>Cada campo muestra el valor guardado de su matrícula. Como todos se llaman <code>grade</code>, usar <code>old('grade')</code> sin distinguir el módulo podría mostrar el mismo valor en todas las filas tras un error.</li>
+</ul>
+<h4 id="5-validar-y-actualizar-la-nota">5. Validar y actualizar la nota</h4>
+<p>En <code>EnrollmentController.php</code>, comprueba los imports y añade solo los que falten:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use App\Models\Module;</span>
+<span class="x">use App\Models\Student;</span>
+<span class="x">use Illuminate\Http\Request;</span>
+</code></pre></div>
+<p>Después, añade el método que guarda una nota:</p>
+<div class="highlight"><pre><span></span><code><span class="x">public function updateGrade(Request $request, Student $student, Module $module)</span>
+<span class="x">{</span>
+<span class="x">    $student-&gt;modules()</span>
+<span class="x">        -&gt;where(&#39;modules.id&#39;, $module-&gt;id)</span>
+<span class="x">        -&gt;firstOrFail();</span>
+
+<span class="x">    $validated = $request-&gt;validate([</span>
+<span class="x">        &#39;grade&#39; =&gt; [&#39;present&#39;, &#39;nullable&#39;, &#39;integer&#39;, &#39;min:0&#39;, &#39;max:10&#39;],</span>
+<span class="x">    ]);</span>
+
+<span class="x">    $student-&gt;modules()-&gt;updateExistingPivot($module-&gt;id, [</span>
+<span class="x">        &#39;grade&#39; =&gt; $validated[&#39;grade&#39;],</span>
+<span class="x">    ]);</span>
+
+<span class="x">    return to_route(&#39;students.grades.edit&#39;, $student)</span>
+<span class="x">        -&gt;with(&#39;status&#39;, &#39;Se ha guardado la nota.&#39;);</span>
+<span class="x">}</span>
+</code></pre></div>
+<ol>
+<li>La consulta parte de <code>$student-&gt;modules()</code>. Si el módulo existe pero el estudiante no está matriculado en él, <code>firstOrFail()</code> devuelve un <code>404</code>.</li>
+<li><code>present</code> exige que la petición incluya el campo <code>grade</code>. <code>nullable</code> permite dejarlo vacío y quitar la calificación. Si hay un valor, debe ser un entero del <code>0</code> al <code>10</code>.</li>
+<li><code>updateExistingPivot()</code> actualiza la nota en la fila existente de <code>module_student</code>. La redirección vuelve a la pantalla de notas y muestra el mensaje de confirmación.</li>
+</ol>
+<p>Por ejemplo, guardar <code>0</code> muestra un cero, vaciar el campo muestra «Sin calificar» y enviar <code>11</code> provoca un error de validación. En ese último caso se conserva la nota anterior.</p>
 <p><a href="https://laravel.com/docs/13.x/eloquent-relationships#many-to-many">Laravel 13 · Relaciones N:M</a></p>
 <p><a href="../erlazioak-1-n/">Anterior · Relación 1:N</a> | <a href="../ikaslearen-argazkia/">Siguiente · Imagen del estudiante</a></p>
 

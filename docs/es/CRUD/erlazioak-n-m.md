@@ -270,6 +270,145 @@ Haz el mismo cambio en el método `students()` del modelo `Module`. Gracias a `w
 2. Prepara la ruta, el método del controlador y la vista Blade. Muestra el nombre del estudiante y, para cada matrícula, el nombre del módulo y la nota. Si la nota es `null`, muestra «Sin calificar». `0` es una nota válida.
 3. Para editar la nota desde la pantalla, prepara un formulario y un método para guardarla. Comprueba que el módulo está asignado al estudiante, valida la nota como un número entero entre 0 y 10 y usa `updateExistingPivot()` para actualizar la nota de una matrícula existente.
 
+### Solución paso a paso · Pantalla de notas
+
+Partimos de la migración que añade `grade` a `module_student` y de las relaciones con `withPivot('grade')`. La nota pertenece a cada matrícula. Por ejemplo, dos módulos del mismo estudiante pueden tener notas distintas.
+
+#### 1. Añadir las rutas
+
+En `routes/web.php`, junto a las rutas de matrículas, añade un `GET` para abrir la pantalla y un `PUT` para guardar una nota. Reutiliza el import de `App\Http\Controllers\EnrollmentController`.
+
+```php
+Route::get('/students/{student}/grades', [EnrollmentController::class, 'editGrades'])
+    ->name('students.grades.edit');
+
+Route::put('/students/{student}/modules/{module}/grade', [EnrollmentController::class, 'updateGrade'])
+    ->name('students.grades.update');
+```
+
+La primera ruta recibe al estudiante. La segunda recibe también el módulo porque el par estudiante y módulo identifica la matrícula. Laravel resuelve ambos parámetros como modelos. El controlador comprueba después que existe la matrícula.
+
+#### 2. Enlazar la pantalla desde la ficha
+
+En `resources/views/students/show.blade.php`, añade el enlace junto a las acciones existentes:
+
+```blade
+<a href="{{ route('students.grades.edit', $student) }}">Notas</a>
+```
+
+Por ejemplo, para el estudiante 7, `route()` genera `/students/7/grades`.
+
+#### 3. Abrir la vista desde el controlador
+
+En `app/Http/Controllers/EnrollmentController.php`, añade este método:
+
+```php
+public function editGrades(Student $student)
+{
+    return view('enrollments.grades', compact('student'));
+}
+```
+
+`compact('student')` pasa el estudiante a Blade. La vista recorre `$student->modules` y lee la nota de cada matrícula mediante `$module->pivot->grade`.
+
+#### 4. Crear la vista Blade
+
+Crea `resources/views/enrollments/grades.blade.php`. Cada matrícula tiene su formulario y su propio botón **Guardar**.
+
+```blade
+@extends('layouts.app')
+
+@section('title', 'Notas')
+
+@section('content')
+    <h1>{{ $student->name }} · Notas</h1>
+
+    @if (session('status'))
+        <p class="status">{{ session('status') }}</p>
+    @endif
+
+    @if ($errors->any())
+        <ul class="error" role="alert">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    @forelse ($student->modules as $module)
+        <form method="POST" action="{{ route('students.grades.update', [$student, $module]) }}">
+            @csrf
+            @method('PUT')
+
+            <label for="grade_{{ $module->id }}">
+                {{ $module->code }} · {{ $module->name }} ·
+                {{ $module->pivot->grade ?? 'Sin calificar' }}
+            </label>
+
+            <input
+                type="number"
+                id="grade_{{ $module->id }}"
+                name="grade"
+                min="0"
+                max="10"
+                step="1"
+                value="{{ $module->pivot->grade }}"
+            >
+
+            <button type="submit">Guardar</button>
+        </form>
+    @empty
+        <p>El estudiante no está matriculado en ningún módulo.</p>
+    @endforelse
+
+    <p>
+        <a href="{{ route('students.show', $student) }}">Volver a la ficha</a>
+    </p>
+@endsection
+```
+
+- `?? 'Sin calificar'` usa ese texto cuando la nota es `null`. Una nota de `0` se muestra como `0`.
+- `@csrf` incluye el token del formulario y `@method('PUT')` permite que Laravel trate el envío como `PUT`.
+- Cada campo muestra el valor guardado de su matrícula. Como todos se llaman `grade`, usar `old('grade')` sin distinguir el módulo podría mostrar el mismo valor en todas las filas tras un error.
+
+#### 5. Validar y actualizar la nota
+
+En `EnrollmentController.php`, comprueba los imports y añade solo los que falten:
+
+```php
+use App\Models\Module;
+use App\Models\Student;
+use Illuminate\Http\Request;
+```
+
+Después, añade el método que guarda una nota:
+
+```php
+public function updateGrade(Request $request, Student $student, Module $module)
+{
+    $student->modules()
+        ->where('modules.id', $module->id)
+        ->firstOrFail();
+
+    $validated = $request->validate([
+        'grade' => ['present', 'nullable', 'integer', 'min:0', 'max:10'],
+    ]);
+
+    $student->modules()->updateExistingPivot($module->id, [
+        'grade' => $validated['grade'],
+    ]);
+
+    return to_route('students.grades.edit', $student)
+        ->with('status', 'Se ha guardado la nota.');
+}
+```
+
+1. La consulta parte de `$student->modules()`. Si el módulo existe pero el estudiante no está matriculado en él, `firstOrFail()` devuelve un `404`.
+2. `present` exige que la petición incluya el campo `grade`. `nullable` permite dejarlo vacío y quitar la calificación. Si hay un valor, debe ser un entero del `0` al `10`.
+3. `updateExistingPivot()` actualiza la nota en la fila existente de `module_student`. La redirección vuelve a la pantalla de notas y muestra el mensaje de confirmación.
+
+Por ejemplo, guardar `0` muestra un cero, vaciar el campo muestra «Sin calificar» y enviar `11` provoca un error de validación. En ese último caso se conserva la nota anterior.
+
 [Laravel 13 · Relaciones N:M](https://laravel.com/docs/13.x/eloquent-relationships#many-to-many)
 
 [Anterior · Relación 1:N](erlazioak-1-n.md) | [Siguiente · Imagen del estudiante](ikaslearen-argazkia.md)
