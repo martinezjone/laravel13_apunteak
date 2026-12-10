@@ -203,7 +203,9 @@ Bi zerbitzariek `localhost` erabiltzen dute, baina ataka bakoitzak jatorri desbe
 php artisan config:publish cors
 ~~~
 
-`config/cors.php` fitxategiaren edukia:
+Komandoak `config/cors.php` fitxategia sortzen du balio lehenetsiekin. **Ireki `txurdigest-api/config/cors.php`, ordeztu eduki osoa hurrengo blokearekin eta gorde.**
+
+`return` bloke aktiboan, `allowed_origins` aukerak `http://localhost:5173` izan behar du eta `supports_credentials` aukerak `true` balioa. `//` ikurrekin hasten diren lerroak iruzkinak dira. Jatorriaren balioa `['*']` bada, nabigatzaileak kredentzialak daramatzaten Axios eskaerak blokeatzen ditu.
 
 ~~~php
 <?php
